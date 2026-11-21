@@ -47,7 +47,7 @@ Personal project; affiliation does not imply institutional endorsement. See [AUT
 
 ## Analysis workbench
 
-For the v0.4.0 release, the browser workbench will be at [ExperiAnalysis](analysis/app/index.html). Browser input is limited to 250 MiB per file and 5 million rows per DIA-NN report. For larger DIA-NN reports, XIC tables, native R MinProb/kNN imputation, or ranked GSEA, [download the ExperiAnalysis 0.2.0 local companion](https://github.com/heshuaihan/ExperiAnalysis/releases/download/experianalysis-v0.2.0/ExperiAnalysis-0.2.0-local.zip).
+The v0.4.0 release includes the browser workbench at [ExperiAnalysis](analysis/app/index.html). Browser input is limited to 250 MiB per file and 5 million rows per DIA-NN report. For larger DIA-NN reports, XIC tables, native R MinProb/kNN imputation, or ranked GSEA, [download the ExperiAnalysis 0.2.0 local companion](https://github.com/heshuaihan/ExperiTome/releases/download/experianalysis-v0.2.0/ExperiAnalysis-0.2.0-local.zip).
 
 ## Local use
 
@@ -71,3 +71,4 @@ Chinese detailed modules are the current editing source. Method versions, datase
 - Third-party material: original authors' rights and licenses.
 
 These licenses cover different material types, not alternative licensing choices for the same item. See [LICENSE](LICENSE), [license texts](LICENSES/) and [contribution guidance](CONTRIBUTING.md).
+

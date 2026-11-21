@@ -46,9 +46,10 @@ const ANNOTATIONS=new Set(['Protein.Ids','Protein.Names','Genes','First.Protein.
 export function parseTable(text,{mode='proteomics',scale='linear'}={}){
   const {header,rows}=delimitedRows(text,LIMITS.features+1);
   const idIndex=['Protein.Group','gene_id','Geneid','GeneID','Gene','ID','id','feature_id'].map(x=>header.indexOf(x)).find(x=>x>=0)??0;
-  const columns=header.map((name,i)=>({name,i})).filter(x=>x.i!==idIndex && !ANNOTATIONS.has(x.name));
+  const annotation = name => ANNOTATIONS.has(name) || (mode==='proteomics' && ['distinct_peptides','proteotypic_peptides'].includes(name));
+  const columns=header.map((name,i)=>({name,i})).filter(x=>x.i!==idIndex && !annotation(x.name));
   if(!columns.length)throw Error('没有识别到样本列；请保留 ID 和数值样本列。');
-  const d={mode,scale,featureIds:rows.map(r=>r[idIndex]),sampleIds:columns.map(x=>x.name),values:rows.map((r,ri)=>columns.map(c=>numeric(r[c.i],{allowMissing:mode!=='counts',label:`第 ${ri+2} 行／${c.name}`}))),metadata:{inputType:'matrix',idColumn:header[idIndex],ignoredAnnotationColumns:header.filter((x,i)=>i!==idIndex&&ANNOTATIONS.has(x))},audit:{sourceRows:rows.length,precursorFiltersApplied:false,notes:['矩阵不具备完整前体证据，不能重建主报告行过滤。']}};
+  const d={mode,scale,featureIds:rows.map(r=>r[idIndex]),sampleIds:columns.map(x=>x.name),values:rows.map((r,ri)=>columns.map(c=>numeric(r[c.i],{allowMissing:mode!=='counts',label:`第 ${ri+2} 行／${c.name}`}))),metadata:{inputType:'matrix',idColumn:header[idIndex],ignoredAnnotationColumns:header.filter((x,i)=>i!==idIndex&&annotation(x))},audit:{sourceRows:rows.length,precursorFiltersApplied:false,notes:['矩阵不具备完整前体证据，不能重建主报告行过滤。']}};
   return validateDataset(d);
 }
 export function validateDesign(d,design){
@@ -83,6 +84,32 @@ export function aggregateSamples(d,design,options={}){
   }));
   return {...d,sampleIds:samples,values,groups,technicalAvailable,technicalCV,technicalCounts:samples.map(s=>members.get(s).length),audit:{...d.audit,technicalCVDefinition:'sample SD / mean on positive linear technical-run quantities; unavailable for <2 observations',technicalAggregation:d.mode==='counts'?'sum raw counts':`${options.technicalAggregation==='median'?'median':'arithmetic mean'} on linear scale before log2`,nonpositiveLFQ:'retained in imported data; treated as missing before technical aggregation',technicalMembers:Object.fromEntries(samples.map(s=>[s,members.get(s).map(j=>d.sampleIds[j])])),excludedRuns:design.filter(x=>x.exclude).map(x=>x.run)}};
 }
+export function makeGroupedCountsDemo() {
+  let seed = 146;
+  const groups = ['Group 1', 'Group 2', 'Group 3'];
+  const design = groups.flatMap((group, index) => [1, 2, 3, 4].map(n => {
+    const sample = 'G' + (index + 1) + '_' + n;
+    return {run:sample, sample, group, exclude:false};
+  }));
+  const featureIds = Array.from({length:100}, (_, index) => 'DEMO_GENE_' + (index + 1));
+  const replicateEffects = [
+    [-.14, -.06, .20], [-.13, .21, -.08], [.16, -.19, .03], [.12, .03, -.15],
+  ];
+  const values = featureIds.map((_, index) => design.map(({group}, j) => {
+    seed = (1664525 * seed + 1013904223) >>> 0;
+    const base = 40 + 4 * index + (seed % 41) - 20;
+    if (index >= 45) return base;
+    const pattern = index % groups.length;
+    const effect = group === groups[pattern] ? 2 : 1;
+    return Math.round(base * effect * Math.exp(replicateEffects[j % 4][pattern]));
+  }));
+  return {
+    mode:'counts', scale:'linear', featureIds, sampleIds:design.map(({sample}) => sample), values,
+    metadata:{inputType:'synthetic demonstration', synthetic:true, design},
+    audit:{sourceRows:featureIds.length,notes:['人工合成演示数据，不代表实验观察。']},
+  };
+}
+
 export function makeDemo(mode='proteomics'){
   let seed=417;const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
   const featureIds=Array.from({length:240},(_,i)=>mode==='proteomics'?`DEMO_PROTEIN_${i+1}`:`DEMO_GENE_${i+1}`);

@@ -5,7 +5,11 @@ description: "从实际使用的方法库出发，逐步探索经验交流、AI 
 
 ## 当前可用
 
-中文详细版Protocol：两条实验路线、八个核心模块、试剂/配液/设备目录，以及独立的版本与依据页面。方法状态按各模块标识，尚不把文档整理视为完成实验室验证。Data入口下的ExperiAtlas本地v0.2原型待验收，尚未作为在线服务发布。
+[ExperiProtocol](protocols/index.qmd) 提供两条实验路线、八个核心模块，以及试剂、配液和设备目录。方法状态按各模块标识；文档整理与实验室验证分别记录。
+
+[ExperiAtlas](data/index.qmd) 的公开浏览器版为 v0.2.2，使用固定版本数据快照。来源、字段、许可和适用层级见 Data 页；后续扩展需逐项核验。
+
+[ExperiAnalysis](analysis/index.qmd) 提供 VCF、bulk RNA-seq counts 和 DIA-NN 定量结果的浏览器分析入口，并包含绘图工作室、分析指南和离线报告流程。
 
 ## 长期愿景
 
@@ -16,7 +20,7 @@ description: "从实际使用的方法库出发，逐步探索经验交流、AI 
 | 阶段 | 内容 | 完成标准 |
 |---|---|---|
 | Protocols | 补齐已有执行缺项；增加实际使用的实验方法 | 可独立执行、参数齐全、出处与方法版本明确 |
-| Data / ExperiAtlas | 本地跨物种数据工作台与精选数据导读；逐项确认拟收录数据 | 本地v0.2完成验收；来源、标识符、字段、版本与授权逐项确认后，再判断公开范围 |
+| Data / ExperiAtlas | 维护固定版本的公开参考数据与来源说明；评估后续候选资源 | 来源、标识符、字段、版本和许可逐项确认后，再判断是否纳入 |
 | Analysis | 与实际研究相连的分析流程 | 输入、环境、参数、输出、示例及限制可追溯 |
 | English | 在确定的中文内容上同步英文版 | 同一条目、版本与参数一致；不以未完成翻译替换中文主本 |
 
@@ -30,12 +34,13 @@ description: "从实际使用的方法库出发，逐步探索经验交流、AI 
 | 交流与协作平台 | 围绕条目交流经验，逐步探索审核、署名、权限和版本比较 | 团队是否有持续使用的需求，反馈是否能够落实到方法修订 |
 | 产品探索 | 根据实际使用反馈确定服务范围、部署方式与维护方式 | 工具是否持续解决真实问题，维护成本能否被支持 |
 
-目前可通过仓库 Issue / Pull Request（公开后）交流；尚无独立社区、用户资料上传服务或 AI 检索服务。整理工具应保留原文出处，待确认信息由研究者核对；方法文档和具体实验执行记录分别维护。
+目前可通过仓库 Issue / Pull Request 讨论反馈；尚无独立社区、用户资料上传服务或 AI 检索服务。整理工具应保留原文出处，待确认信息由研究者核对；方法文档和具体实验执行记录分别维护。
 
 ## 发布与存储
 
-页面与元信息先通过静态网站发布。GitHub Pages不提供运行中的服务器数据库或后端分析任务；需要这类功能时再单独设计服务。[GitHub Pages说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+页面与元信息先通过静态网站发布。GitHub Pages 不提供运行中的服务器数据库或后端分析任务；需要这类功能时再单独设计。[GitHub Pages 说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
-大型原始数据不直接作为普通仓库文件积累，保留正式数据存储地址；GitHub文件与仓库限制见[官方说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
+大型原始数据不直接作为普通仓库文件积累，保留正式数据存储地址；GitHub 文件与仓库限制见[官方说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
 
 [待完善事项](review/readiness.qmd) · [关于项目](about.qmd)
+

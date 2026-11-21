@@ -9,6 +9,13 @@ export async function runAnalysis(dataset,design,options={},onProgress=()=>{}){
   const d=aggregateSamples(dataset,design,clean);
   if(d.mode!=='expression'){
     const n=g=>d.groups.filter(x=>x===g).length;
+    const groups=[...new Set(d.groups)];
+    if (clean.fitScope==='all' && (groups.length<3 || groups.some(group=>n(group)<2))) {
+      throw Error('全组模型需要至少三组，且每组至少两个独立生物样本。');
+    }
+    if (clean.fitScope==='all' && d.mode==='proteomics' && clean.statisticalMethod==='welch') {
+      throw Error('蛋白组全组模型使用 limma；Welch 用于成对单独拟合。');
+    }
     if(options.caseGroup===options.controlGroup || n(options.caseGroup)<2 || n(options.controlGroup)<2)throw Error('请选择不同的处理/对照组，每组至少两个独立生物样本。');
   }
   if(!Number.isFinite(Number(options.alpha??.05)) || Number(options.alpha??.05)<=0 || Number(options.alpha??.05)>1)throw Error('FDR 阈值应在 0 到 1 之间。');
@@ -36,11 +43,13 @@ export async function runAnalysis(dataset,design,options={},onProgress=()=>{}){
 }
 export async function runEnrichment(result,options={},onProgress=()=>{}){
   onProgress('正在准备本地基因集与实际检验背景。');
+  const {enrich,prepareRanked}=await import('./enrichment.mjs');
   if(options.method==='ranked'){
-    const response=await runLocalJob({action:'enrichment',result,options},onProgress,options.signal);
-    return {...result,enrichment:response.rows,enrichmentAudit:response.audit};
+    const prepared=await prepareRanked(result,options);
+    options.signal?.throwIfAborted();
+    const response=await runLocalJob({action:'enrichment',result:prepared.result,options:prepared.options},onProgress,options.signal);
+    const rows=(response.rows??[]).map(row=>({...row,id:row.name,name:prepared.labels.get(row.name)??row.name}));
+    return {rows,audit:{...prepared.audit,...response.audit,ranking:prepared.audit.ranking}};
   }
-  const {enrich}=await import('./enrichment.mjs');
-  const {rows,audit}=await enrich(result,options);
-  return {...result,enrichment:rows,enrichmentAudit:audit};
+  return await enrich(result,options);
 }

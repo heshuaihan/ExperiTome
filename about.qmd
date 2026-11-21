@@ -3,7 +3,7 @@ title: "About ExperiTome"
 description: "项目定位、维护者与内容范围。"
 ---
 
-**ExperiTome** 是从实际研究经验出发，连接实验方法、数据资源与分析流程的开源项目，由维护者发起并维护。ExperiAtlas是其Data产品入口。
+**ExperiTome** 是从实际研究经验出发，连接实验方法、数据资源与分析流程的开源项目，由维护者发起并维护。ExperiAtlas 是其 Data 产品入口。
 
 **Built on experience. Made for discovery.**  
 源于实践，助力发现。
@@ -29,10 +29,10 @@ Protocols. Analysis. Data.
 | 入口 | 内容 | 当前状态 |
 |---|---|---|
 | [Protocols](protocols/index.qmd) | 可执行的实验步骤、配液、材料与设备 | 已有中文详细版；方法仍为草案 |
-| [Data / ExperiAtlas](data/index.qmd) | 本地跨物种数据工作台与精选数据导读 | v0.2本地原型待验收；本网站尚无正式公开数据集集合 |
-| [Analysis](analysis/index.qmd) | DIA-NN设置/filter、常规流程、常用包、实例习惯与绘图风格 | 6项方法草案、通用代码及模板 |
+| [Data / ExperiAtlas](data/index.qmd) | 基因、蛋白身份、同源关系与精选表达资源 | 公开浏览器版 v0.2.2 使用固定数据快照；新资源按来源与许可逐项核验 |
+| [Analysis](analysis/index.qmd) | VCF、蛋白组 LFQ、bulk RNA-seq 分析入口及方法指南 | 浏览器工作台、绘图工作室、本机辅助器和通用分析材料 |
 
-当前以线虫蛋白质组学、TurboID及相关制样为起点，后续根据实际研究需要增加内容。页面主体先维护中文，英文版在中文内容确定后逐步同步。
+当前以线虫蛋白质组学、TurboID 及相关制样为起点，后续根据实际研究需要增加内容。页面主体先维护中文，英文版在中文内容确定后逐步同步。
 
 ## 维护者
 

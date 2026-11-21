@@ -7,10 +7,10 @@ version: "0.6"
 created: "2026-09-29"
 last_reviewed: "2026-10-19"
 keywords: [trypsin, reduction, alkylation, TCEP, iodoacetamide, urea]
-description: "对已复溶蛋白进行还原、烷基化和胰酶消化，并酸化后交接 C18 脱盐。"
+description: "将复溶蛋白还原、烷基化并消化为肽段；酸化后交接 C18 脱盐。"
 order: 50
 layout_status: "中文详细版；正文与维护资料分离"
-presentation_updated: "2026-10-18"
+presentation_updated: "2026-11-21"
 body-classes: "protocol-detail"
 ---
 
@@ -18,12 +18,16 @@ body-classes: "protocol-detail"
 
 ::: {.module-summary}
 ::: {.summary-purpose}
-将复溶蛋白依次还原、烷基化并用 trypsin 消化，酸化后进入 C18 脱盐。
+把复溶蛋白转成酸化肽段，交接 C18 StageTip 脱盐。
 :::
 
 **输入：**8 M 尿素/100 mM Tris pH 8.5 复溶蛋白及 BCA 结果。
 
 **输出：**实测 pH 2–3 的肽段消化液。
+:::
+
+::: {.workflow-strip}
+[蛋白沉淀与复溶](MOD-PROT-002_蛋白沉淀.qmd) → [沉淀后 BCA 定量](MOD-PROT-001_蛋白定量与留样.qmd) → **还原、烷基化与胰酶消化** → [C18 StageTip 脱盐](MOD-PROT-004_C18-StageTip脱盐.qmd)
 :::
 
 ## 实验前准备
@@ -38,7 +42,7 @@ body-classes: "protocol-detail"
 | 其他 | 100 mM Tris pH 8.5、甲酸、37°C 孵育、pH 检测用品。 |
 
 ::: {.callout-note title="消化体系"}
-常规采用约 **2 M 尿素**；低尿素备选方案按 **1 M** 计算。TCEP/IAA 常规使用 1 M/500 mM 储液，也可成组改用 100 mM 工作液，按实际体积重算。
+**尿素条件：**常规总体系约 **2 M**；低尿素备选为 **1 M**。**TCEP/IAA 储液：**常规使用 1 M/500 mM，也可成组改用 100 mM 工作液；按实际体积重算。
 :::
 
 ### 材料与货号
@@ -79,7 +83,7 @@ body-classes: "protocol-detail"
 ::: {.protocol-step #step-4}
 ### [4]{.step-number} 选择并稀释尿素
 
-用 100 mM Tris pH 8.5 稀释，计入 TCEP、IAA、CaCl₂、甲胺和酶液体积。以**本模块实际剩余 20 µL、8 M 尿素样品**为例：常规总体系约 **80 µL（2 M）**；备选总体系约 **160 µL（1 M）**。若此前取走 BCA 小份或增加复溶液，应更新尿素物质量，不沿用原始 20 µL。
+根据实际进入本步骤的样品体积和尿素浓度计算目标体系，再用 100 mM Tris pH 8.5 稀释；TCEP、IAA、CaCl₂、甲胺和酶液均计入最终体积。以实际剩余 **20 µL、8 M 尿素样品**为例，常规体系约 **80 µL（2 M）**，备选体系约 **160 µL（1 M）**。若已取走 BCA 小份或另加复溶液，先更新尿素物质量，不沿用原始 20 µL。
 
 **目标总体系 = 进入本模块的尿素浓度 × 样品体积 ÷ 目标尿素浓度。**
 :::
@@ -99,7 +103,7 @@ CaCl₂ 目标约 **1 mM**；100 mM 储液按最终体积的 1/100 加入。甲�
 ::: {.protocol-step #step-7}
 ### [7]{.step-number} 酸化并交接
 
-甲酸经验用量 **0.5–1.0%（v/v）**，混匀后以**实测 pH 2–3**为终点，记录实际加入量。酸化后于 **4°C、12,000 rpm 离心 10 min**，取澄清上清进入[C18 脱盐](MOD-PROT-004_C18-StageTip脱盐.qmd)；已完成此步且上清澄清时，不重复离心。不能立即继续时 **−20°C** 冻存；解冻后检查澄清度。
+加入甲酸时可参考 **0.5–1.0%（v/v）**的经验用量；混匀后以**实测 pH 2–3**为终点，并记录实际加入量。酸化后于 **4°C、12,000 rpm 离心 10 min**，取澄清上清进入[C18 脱盐](MOD-PROT-004_C18-StageTip脱盐.qmd)。若上游已完成此离心且上清澄清，无需重复。不能立即继续时于 **−20°C** 冻存；解冻后检查澄清度。
 :::
 
 ## 完成与交接

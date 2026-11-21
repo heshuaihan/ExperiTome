@@ -1,0 +1,45 @@
+---
+title: "母工作区文档与本地 Analysis 图形维护"
+maintenance_id: "MAINT-20261029-01"
+date: "2026-10-29"
+search: false
+---
+
+## 目的与范围
+
+修正母工作区及网站工作区说明中已过时的兼容路径和公开版本信息，补充 Profile 项目目录说明，并记录 2026-10-29 Analysis 图形界面开发与发布边界。本轮手动编辑范围为文档与维护日志；按网站约定运行 build_indexes.py 时，也重建了网站生成的 DIA-NN starter ZIP（18,955 B）。未改软件代码、缓存、已发布快照或原始资料。
+
+## 整体变化
+
+| 领域 | 本次变化 | 入口/证据 |
+|---|---|---|
+| 母工作区 | 更正 protocol_library/current 已移除的事实，区分 v0.4.0 公开站点与本地 Analysis 开发。 | 母目录说明（本地档案，不随公开版提供）、工作区规则（本地档案，不随公开版提供） |
+| 网站工作区 | 将主站状态更正为 v0.4.0；记录 Analysis 本地制图变化仍待验证，未包含在公开版本中。 | 工作区目录说明（本地档案，不随公开版提供）、公开 README 模板（本地档案，不随公开版提供） |
+| Profile | 说明 site/ 是当前项目入口，保留并标识两份历史 HTML 原型。 | 母工作区 profile/README.md（本地维护说明） |
+| 整体审计 | 记录缓存字节、快照差异、Git 状态检查限制和保护范围；不执行清理。 | 母工作区 workspace/review-20261029/README.md（本地审计） |
+
+## 版本与验证边界
+
+实验方法和数据库版本均未变更，标准仍为 v0.2。主站公开版为 ExperiTome v0.4.0（2026-10-25 部署）；Analysis 公开浏览器工作台与本机助手为 v0.2.0。2026-10-29 工作区中的目标样本图、缺失率图、制图面板、SVG/PNG 导出配置及批量 SVG 导出属于本地开发，已通过本地功能与视觉验收，尚未发布。
+
+## 来源取得与访问限制
+
+本轮设计参考 CELLxGENE、Observable 和 Broad Morpheus 官方页面；三套品牌概念由图像生成辅助设计，并制作可编辑 SVG。依据母工作区 README、各项目 AGENTS/README、维护日志、现存文件和路径状态整理。未检查大型参考数据、.git 内部、node_modules、.venv、私有 analysis-sessions 或 profile/source_materials 内容。
+
+## 整理与恢复
+
+未删除或搬移文件。可再生缓存和临时构建的逻辑字节数约 6,356,828 B；同步盘 在线状态可能影响实际本机释放空间。Atlas/Profile 的 .wrangler 可能含本机状态，website/.quarto 按项目规则保留。三份同版 ZIP 哈希不同，且浏览器包文件长度有差异；所有快照保留，待清单比较后再决定。
+
+## 本轮实际检查
+
+维护文件编辑前尝试 Git 状态基线：母目录和 website/ 不是 Git worktree；ExperiAnalysis/ 与 ExperiAtlas/ 报告并非 worktree；profile/site/ 的仓库状态受 dubious ownership 拒绝，使用一次性 safe.directory 参数后仍不可用。未修改全局 Git 配置，也未读取 .git 内部。目标说明和生成索引文件在编辑前已记录 SHA-256。build_indexes.py 完成。check_maintenance.py：19 条维护记录，0 错误；check_protocol_standard.py：104 项材料、8 项设备照片记录、7 个模板，0 错误。对 45 个预先盘点的生成文档/索引文件进行前后 SHA-256 对比，只有 maintenance/index.qmd 与 CHANGELOG.md 内容变化；生成器另重建 18,955 字节的 DIA-NN starter ZIP，CRC 检查通过。三份 ExperiAnalysis 0.2.0 本机助手发布 ZIP 前后 SHA-256 一致。Analysis 39 项 JavaScript 测试、10 项本机助手测试和 130 个运行库文件完整性检查通过。合成 LFQ 分析生成 8 类图形；实际导出的 PNG 为 2400 × 1531 且透明通道有效，SVG 和两种 ZIP 均通过解析/CRC；HTML 与结果包包含 8 张图。桌面及 390px 手机布局已核对。Atlas 类型检查和静态构建通过；主站本地预览正在核对。
+
+## 未决事项与下一步
+
+- 本轮保留为本地审阅版本，公开部署待维护者明确要求。
+- 比较三个本机助手 ZIP 的清单和内容差异，再评估历史快照是否可归档。
+- 确认没有活动 Quarto/前端构建后，再考虑清理小型生成目录；不动 .wrangler、锁定的 .quarto、原始参考数据、私有会话和发布仓库。
+
+## 品牌与界面
+
+ExperiTome 使用层叠书页，ExperiAnalysis 使用分析柱与观测连线，ExperiAtlas 使用三节点连接图。三者使用森林绿、青绿、鼠尾草绿的同一色系，拥有独立 SVG 标志。Analysis 增加固定流程导航、折叠式辅助说明及制图工作室；Atlas 调整卡片与表格层次。统计方法和参考数据未改动。

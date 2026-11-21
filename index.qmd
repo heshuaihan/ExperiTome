@@ -1,11 +1,146 @@
 ---
 title: "ExperiTome"
 subtitle: "Built on experience. Made for discovery."
-description: "从实际研究经验出发，连接实验方法、数据与分析，建设可追溯、可复用的研究知识库。"
-body-classes: "library-home research-home"
+description: "从实际研究经验出发，连接实验方法、数据资源与分析流程，建设可追溯、可复用的研究知识库。"
+body-classes: "research-home"
+toc: false
+sidebar: false
+format:
+  html:
+    grid:
+      body-width: 1040px
 ---
 
-```{=html}
+<style>
+.research-home #title-block-header {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.research-home .home-hero {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.25rem);
+  margin: .4rem 0 1.4rem;
+  padding: clamp(.85rem, 2vw, 1.75rem);
+  background: #fffefa;
+  border: 1px solid #d9e4de;
+  border-radius: 16px;
+}
+.research-home .home-hero img { display: block; width: 100%; height: auto; }
+.research-home .home-hero p {
+  margin: 0; padding-left: 1.15rem; border-left: 3px solid #287a6b;
+  color: #234650; font-size: clamp(1.1rem, 1.9vw, 1.55rem); line-height: 1.65;
+}
+@media (max-width: 600px) {
+  .research-home .home-hero { grid-template-columns: 1fr; gap: .75rem; }
+  .research-home .home-hero p { font-size: 1rem; padding-left: .75rem; }
+}
+</style>
+
+~~~{=html}
+<div class="home-hero">
+  <img src="assets/experitome-hero.png" alt="手册、图表与数据沿着打开的书页连接起来。" width="1672" height="941">
+  <p>查阅实验方法，比较文献数据，分析自己的实验结果。</p>
+</div>
+~~~
+
+## 选择工作区
+
+::: {.route-grid .research-grid}
+::: {.route-card}
+::: {.route-card-kicker}
+<img class="route-mark" src="assets/experiprotocol-mark.svg" width="42" height="42" alt="">
+<span>实验方法</span>
+:::
+
+### ExperiProtocol
+
+查阅实验步骤、配液、试剂与设备等方法资源。
+
+[打开 ExperiProtocol →](protocols/index.qmd){.btn .btn-primary}
+:::
+
+::: {.route-card}
+::: {.route-card-kicker}
+<img class="route-mark" src="assets/experiatlas-mark.svg" width="42" height="42" alt="">
+<span>跨物种、多文献数据比对</span>
+:::
+
+### ExperiAtlas
+
+核对线虫、小鼠和人类的基因与蛋白映射，按研究来源对照表达证据。
+
+<p class="route-card-status">公开浏览器版 · v0.2.2 · 固定数据快照</p>
+
+[打开 ExperiAtlas →](atlas/index.html){.btn .btn-primary}
+:::
+
+::: {.route-card}
+::: {.route-card-kicker}
+<img class="route-mark" src="assets/experianalysis-mark.svg" width="42" height="42" alt="">
+<span>组学分析与单项作图</span>
+:::
+
+### ExperiAnalysis
+
+运行基因组、转录组或蛋白组分析并导出报告，也可直接导入一张表作图。
+
+[直接打开绘图工作室 →](analysis/app/index.html?view=plot){.home-card-secondary}
+
+[打开 ExperiAnalysis →](analysis/app/index.html){.btn .btn-primary}
+:::
+:::
+
+## 从经验到复用
+
+::: {.home-pillar-grid}
+::: {.home-pillar}
+### 可追溯的经验
+
+记录实际使用条件、适用范围、关键终点和来源；将实验经验、文献条件与待确认内容区分开。
+:::
+
+::: {.home-pillar}
+### 围绕方法交流
+
+围绕具体步骤、条件与版本交流反馈，让后续使用者能理解方法适用范围和已有依据。
+:::
+
+::: {.home-pillar}
+### 有出处的协同检索
+
+逐步探索资料关联与 AI 协同整理；保留原文出处，并把待确认信息交由研究者核对。
+:::
+:::
+
+独立交流平台、AI 检索及 Skill 仍属于后续规划。
+
+## 配套资源
+
+::: {.module-actions}
+[试剂与货号](materials/index.qmd)
+[配液](materials/buffers/index.qmd)
+[仪器](instruments/index.qmd)
+[来源](sources/index.qmd)
+[版本记录](review/versions/index.qmd)
+[绘图风格](analysis/plot-style.qmd)
+[ExperiAtlas 数据导读](data/index.qmd)
+:::
+
+由 **何帅涵（Shuaihan He）** 个人维护。
+
+[作者简介与简历](profile/index.qmd) · [About](about.qmd) · [Roadmap](roadmap.qmd) · [License & Attribution](licensing/index.qmd)
+
+~~~{=html}
 <section class="home-engagement" data-home-engagement data-counter-api="https://experitome-engagement.heshuaihan.chatgpt.site/api/engagement" aria-label="浏览与点赞" aria-describedby="engagement-scope" title="新增浏览与点赞由所有访客共享累计；显示值含初始基数，详见About。">
   <div class="engagement-intro"><span>研究经验，持续积累</span><p>内容对你有帮助？留下一个赞。</p></div>
   <div class="engagement-metrics">
@@ -23,87 +158,7 @@ body-classes: "library-home research-home"
 </section>
 <noscript><p>启用JavaScript后可使用点赞。</p></noscript>
 <script src="assets/engagement-shared.js" defer></script>
-```
+~~~
 
-::: {.brand-hero}
-![](assets/experitome-hero.png){fig-alt="ExperiTome。Built on experience. Made for discovery. 一本研究记录展开为实验方法、数据与分析三条主线。"}
-:::
 
-::: {.library-lead}
-ExperiTome 汇集实验方法、跨物种数据查询和分析工具。
-:::
 
-::: {.library-meta}
-Shuaihan He · 中文内容优先 · 持续维护
-:::
-
-## 选择工具
-
-::: {.route-grid .research-grid}
-::: {.route-card}
-### ExperiProtocol
-
-<img class="route-mark" src="assets/experiprotocol-mark.svg" width="42" height="42" alt="">
-
-从实验路线进入，查看编号步骤、配液、试剂与设备。
-
-**当前：**2条路线 · 8个核心模块 · 方法草案
-
-[打开 ExperiProtocol →](protocols/index.qmd){.btn .btn-primary}
-:::
-
-::: {.route-card}
-### ExperiAtlas
-
-<img class="route-mark" src="assets/experiatlas-mark.svg" width="42" height="42" alt="">
-
-查询线虫、小鼠和人类的基因与蛋白身份、直接同源关系和精选表达证据。
-
-**当前：**ExperiAtlas GitHub浏览器版 · 三物种数据工作台
-
-[打开 ExperiAtlas →](atlas/index.html){.btn .btn-primary}
-:::
-
-::: {.route-card}
-### ExperiAnalysis
-
-<img class="route-mark" src="assets/experianalysis-mark.svg" width="42" height="42" alt="">
-
-导入 LFQ 蛋白组或基础转录组数据，逐节点选择参数，查看结果并导出图形和复现代码。
-
-**浏览器工作台：**数据分析、质控与制图
-
-[打开 ExperiAnalysis →](analysis/app/index.html){.btn .btn-primary}
-
-[方法与使用说明](analysis/index.qmd)
-:::
-:::
-
-## 从经验到复用
-
-- **经验：**保留实际操作中的关键参数、适用条件、判断终点与使用反馈；注明哪些内容来自实践、文献或厂家说明。
-- **交流：**围绕具体方法和版本讨论问题，逐步积累能够帮助下一位使用者的经验。
-- **AI 协同检索：**探索帮助研究者查找、关联和核对资料的工具，保留来源并提示缺失信息。
-
-当前提供中文方法库与配套资源；独立交流平台、AI 检索及 Skill 属于后续规划。
-
-## 当前实验路线
-
-- [线虫总蛋白质组](protocols/worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd)：裂解 → BCA → 沉淀/复溶 → 消化 → 脱盐 → 肽段定量。
-- [TurboID](protocols/turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)：标记 → 裂解 → BCA → 亲和富集 → 沉淀/复溶 → 消化 → 脱盐 → 肽段定量。
-
-## 配套资源
-
-::: {.module-actions}
-[试剂与货号](materials/index.qmd)
-[配液](materials/buffers/index.qmd)
-[仪器](instruments/index.qmd)
-[来源](sources/index.qmd)
-[版本记录](review/versions/index.qmd)
-[绘图风格](analysis/plot-style.qmd)
-[ExperiAtlas数据入口](data/index.qmd)
-:::
-
-由 **何帅涵（Shuaihan He）** 个人维护。当前从线虫蛋白质组学与TurboID起步，按实际研究需要逐步扩展。
-
-[作者简介与简历](profile/index.qmd) · [About](about.qmd) · [Roadmap](roadmap.qmd) · [License & Attribution](licensing/index.qmd)

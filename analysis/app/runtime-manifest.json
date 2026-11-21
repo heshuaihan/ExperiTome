@@ -44,6 +44,18 @@
   },
   "files": [
     {
+      "path": "vendor/duckdb/LICENSE",
+      "bytes": 1072,
+      "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb",
+      "source": "https://registry.npmjs.org/@duckdb/duckdb-wasm/-/duckdb-wasm-1.32.0.tgz"
+    },
+    {
+      "path": "vendor/duckdb/NOTICE-apache-arrow.txt",
+      "bytes": 126188,
+      "sha256": "bd4f7c90f513e694761db416e51ef268c3d6980c95cd1bf0821c67f6d5e6de01",
+      "source": "https://registry.npmjs.org/@duckdb/duckdb-wasm/-/duckdb-wasm-1.32.0.tgz"
+    },
+    {
       "path": "vendor/duckdb/duckdb-browser-mvp.worker.js",
       "bytes": 844644,
       "sha256": "b0387027f174e2b60c2d5cfa31cecca9b89d8a9762346b6449a784cd1c4dde3c",
@@ -62,16 +74,10 @@
       "source": "https://registry.npmjs.org/@duckdb/duckdb-wasm/-/duckdb-wasm-1.32.0.tgz"
     },
     {
-      "path": "vendor/duckdb/LICENSE",
-      "bytes": 1072,
-      "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb",
-      "source": "https://registry.npmjs.org/@duckdb/duckdb-wasm/-/duckdb-wasm-1.32.0.tgz"
-    },
-    {
-      "path": "vendor/duckdb/NOTICE-apache-arrow.txt",
-      "bytes": 126188,
-      "sha256": "bd4f7c90f513e694761db416e51ef268c3d6980c95cd1bf0821c67f6d5e6de01",
-      "source": "https://registry.npmjs.org/@duckdb/duckdb-wasm/-/duckdb-wasm-1.32.0.tgz"
+      "path": "vendor/packages/bin/emscripten/contrib/4.6/PACKAGES",
+      "bytes": 1749,
+      "sha256": "0301a03c186c7f5f8f3e292afa26134db193b5fe879ea4178ca76966fb699122",
+      "source": "derived local PACKAGES index; exact source archives below"
     },
     {
       "path": "vendor/packages/bin/emscripten/contrib/4.6/edgeR_4.10.7.tgz",
@@ -104,16 +110,22 @@
       "source": "https://github.com/heshuaihan/ExperiAnalysis/actions/runs/39980577180"
     },
     {
-      "path": "vendor/packages/bin/emscripten/contrib/4.6/PACKAGES",
-      "bytes": 1749,
-      "sha256": "0301a03c186c7f5f8f3e292afa26134db193b5fe879ea4178ca76966fb699122",
-      "source": "derived local PACKAGES index; exact source archives below"
-    },
-    {
       "path": "vendor/packages/bin/emscripten/contrib/4.6/statmod_1.5.2.tgz",
       "bytes": 210245,
       "sha256": "9391546e8e5959c61b48c43e0d9dc92afbbc0198fa3681b611849b440cf4da02",
       "source": "https://repo.r-wasm.org/bin/emscripten/contrib/4.6/statmod_1.5.2.tgz"
+    },
+    {
+      "path": "vendor/pako/LICENSE",
+      "bytes": 1104,
+      "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+      "source": "https://registry.npmjs.org/pako/-/pako-2.2.0.tgz"
+    },
+    {
+      "path": "vendor/pako/pako.esm.mjs",
+      "bytes": 229698,
+      "sha256": "c704f219caa9c3ddbaa23b925c078cc4390ea8c7db105c3aed8acb18c5fb248a",
+      "source": "https://registry.npmjs.org/pako/-/pako-2.2.0.tgz"
     },
     {
       "path": "vendor/sources/locfit-build.json",
@@ -126,18 +138,6 @@
       "bytes": 207112,
       "sha256": "fa31b9d407f3557a6fcb7105cbd7b16a32a6fb868a7c60bc38a3e33cb7a39343",
       "source": "https://github.com/heshuaihan/ExperiAnalysis/actions/runs/39980577180"
-    },
-    {
-      "path": "vendor/webr/libRblas.so",
-      "bytes": 198205,
-      "sha256": "d831496cc1d1e2748519439a0ea509ba966b56db10d13132db52331a270aac74",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
-      "path": "vendor/webr/libRlapack.so",
-      "bytes": 1769888,
-      "sha256": "df8ca333754f0dd95715df437f6e6d633e4ffbff0176bcb11c15fe3e5dd4e387",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     },
     {
       "path": "vendor/webr/LICENSE",
@@ -155,6 +155,18 @@
       "path": "vendor/webr/R.wasm",
       "bytes": 18062845,
       "sha256": "5df459fb222d332e358cf08e4019c0e114398579ed8c62242bfcceeda81222ba",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/libRblas.so",
+      "bytes": 198205,
+      "sha256": "d831496cc1d1e2748519439a0ea509ba966b56db10d13132db52331a270aac74",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/libRlapack.so",
+      "bytes": 1769888,
+      "sha256": "df8ca333754f0dd95715df437f6e6d633e4ffbff0176bcb11c15fe3e5dd4e387",
       "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     },
     {
@@ -266,42 +278,6 @@
       "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     },
     {
-      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/demo.data.gz",
-      "bytes": 13086,
-      "sha256": "3e60f0210cb48d0c40a8c56436af980e2a71f0016ea66b7d95f1932ffea24762",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
-      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/demo.js.metadata",
-      "bytes": 359,
-      "sha256": "1128fef779f40452d0dd2b27b3974175fb4a341c3418d953d8b33540575117fd",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
-      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/help.data.gz",
-      "bytes": 562908,
-      "sha256": "8522582e2b3a3577c24f174bcccc7d75bebb9128131157d7b3712d28255baf71",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
-      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/help.js.metadata",
-      "bytes": 720,
-      "sha256": "f389834ad81b4db9bb4e8e89c254bb8c886da36b5c458cd661a1a4d5710809f1",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
-      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/html.data.gz",
-      "bytes": 2982,
-      "sha256": "99d1c6a3224b704237d427057549a1a9b863033bbf2e8c086fc6e200553621bb",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
-      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/html.js.metadata",
-      "bytes": 151,
-      "sha256": "bb82dd2024e800abf3d390c3f21f44e189ebe3df567a0de974e95206f7edef7d",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
       "path": "vendor/webr/vfs/usr/lib/R/library/grDevices/afm.data.gz",
       "bytes": 953823,
       "sha256": "bb0d88c8492ba397470152d6d90d82e055092dad73e1e864fe6b2ebf0b2bd52a",
@@ -383,6 +359,42 @@
       "path": "vendor/webr/vfs/usr/lib/R/library/grDevices/libs.js.metadata",
       "bytes": 103,
       "sha256": "f4b2da4dd2f93011eaa259f8dddc23c63dd144fecc8322fab7885341952e2b7b",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/demo.data.gz",
+      "bytes": 13086,
+      "sha256": "3e60f0210cb48d0c40a8c56436af980e2a71f0016ea66b7d95f1932ffea24762",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/demo.js.metadata",
+      "bytes": 359,
+      "sha256": "1128fef779f40452d0dd2b27b3974175fb4a341c3418d953d8b33540575117fd",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/help.data.gz",
+      "bytes": 562908,
+      "sha256": "8522582e2b3a3577c24f174bcccc7d75bebb9128131157d7b3712d28255baf71",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/help.js.metadata",
+      "bytes": 720,
+      "sha256": "f389834ad81b4db9bb4e8e89c254bb8c886da36b5c458cd661a1a4d5710809f1",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/html.data.gz",
+      "bytes": 2982,
+      "sha256": "99d1c6a3224b704237d427057549a1a9b863033bbf2e8c086fc6e200553621bb",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/graphics/html.js.metadata",
+      "bytes": 151,
+      "sha256": "bb82dd2024e800abf3d390c3f21f44e189ebe3df567a0de974e95206f7edef7d",
       "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     },
     {
@@ -602,12 +614,6 @@
       "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     },
     {
-      "path": "vendor/webr/vfs/usr/lib/R/library/translations/DESCRIPTION",
-      "bytes": 238,
-      "sha256": "ba7da3ac60466f5f466c4f706f50bcafbb924f94b0888d333bb410451b41afd2",
-      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
-    },
-    {
       "path": "vendor/webr/vfs/usr/lib/R/library/translations.data.gz",
       "bytes": 3061528,
       "sha256": "c8cac5071b8691cb1c960389b370b5007c5b8df752d98a5860bce505c234b9c2",
@@ -617,6 +623,12 @@
       "path": "vendor/webr/vfs/usr/lib/R/library/translations.js.metadata",
       "bytes": 35184,
       "sha256": "f62b1fa37f7cdff9aa0c9b7046366254411b7df6bb35d2017cbb531fd6ee3d4a",
+      "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
+    },
+    {
+      "path": "vendor/webr/vfs/usr/lib/R/library/translations/DESCRIPTION",
+      "bytes": 238,
+      "sha256": "ba7da3ac60466f5f466c4f706f50bcafbb924f94b0888d333bb410451b41afd2",
       "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     },
     {
@@ -824,5 +836,10 @@
       "source": "https://registry.npmjs.org/webr/-/webr-0.6.0.tgz"
     }
   ],
-  "totalBytes": 96023817
+  "totalBytes": 96254619,
+  "pako": {
+    "version": "2.2.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/pako/-/pako-2.2.0.tgz"
+  }
 }

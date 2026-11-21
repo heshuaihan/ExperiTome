@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: MIT
 import {BASIC_FILTERS,LIMITS,delimitedRows,parseTable,validateDataset} from './core.mjs';
-export async function importFile(file,options={},onProgress=()=>{}){
+import {diaQcSelect,summarizeDiaReportRows} from './dia-source-qc.mjs';
+export async function importFile(file,options={},onProgress=()=>{},signal){
+  signal?.throwIfAborted();
   if(file.size>LIMITS.fileBytes)throw Error('单个输入文件超过 250 MiB；请改用较小的蛋白/基因矩阵。');
   if(!/\.(csv|tsv|txt|parquet)$/i.test(file.name))throw Error('请选择 CSV、TSV、TXT 或 Parquet。');
   if(typeof Worker==='undefined')return importLocal(file,options,onProgress);
   return new Promise((resolve,reject)=>{
     const w=new Worker(new URL('./import-worker.mjs',import.meta.url),{type:'module'});
-    const timeout=setTimeout(()=>{w.terminate();reject(Error('读取超过 5 分钟，请使用更小的矩阵。'));},300000);
-    const finish=(err,data)=>{clearTimeout(timeout);w.terminate();err?reject(err):resolve(data);};
+    const abort=()=>finish(new DOMException('已取消本机文件读取。','AbortError'));
+    const timeout=setTimeout(()=>finish(Error('读取超过 5 分钟，请使用本机助手或较小的输入。')),300000);
+    const finish=(err,data)=>{clearTimeout(timeout);signal?.removeEventListener('abort',abort);w.terminate();err?reject(err):resolve(data);};
+    signal?.addEventListener('abort',abort,{once:true});
     w.onmessage=({data})=>{if(data.type==='progress')onProgress(data.message);if(data.type==='result')finish(null,data.dataset);if(data.type==='error')finish(Error(data.message));};
     w.onerror=e=>finish(Error(e.message||'文件读取线程失败。'));
     w.postMessage({file,options});
@@ -15,6 +19,7 @@ export async function importFile(file,options={},onProgress=()=>{}){
 }
 export async function importLocal(file,options={},onProgress=()=>{}){
   onProgress('正在本地读取文件与检查输入结构。');
+  if(options.inspectDIA)return readParquet(file,options,onProgress);
   let d;
   if(file.name.toLowerCase().endsWith('.parquet') || file.size>16*1024**2)d=await readParquet(file,options,onProgress);
   else{
@@ -82,6 +87,14 @@ async function readParquet(file,options,onProgress){
     conn=await db.connect();const source=isParquet?"read_parquet('input.parquet')":`read_csv('input.txt',header=true,all_varchar=true,delim='${firstLine.includes('\t')?'\\t':','}',nullstr='')`;
     const describe=(await conn.query(`DESCRIBE SELECT * FROM ${source}`)).toArray();const header=describe.map(x=>x.column_name);
     const n=Number((await conn.query(`SELECT count(*) AS n FROM ${source}`)).toArray()[0].n);
+    if (options.inspectDIA) {
+      const select=diaQcSelect(header);
+      if (n>LIMITS.reportRows) throw Error('主报告超过浏览器的 500 万行上限；可用本机助手直接读取。');
+      onProgress('正在汇总 DIA-NN 报告的各 Run 指标。');
+      const orderedSource=`(SELECT *, row_number() OVER () AS ea_qc_order FROM ${source})`;
+      const qcRows=(await conn.query(`SELECT ${select} FROM ${orderedSource} GROUP BY 1 ORDER BY min(ea_qc_order) LIMIT 501`)).toArray();
+      return summarizeDiaReportRows(qcRows,file.name,n);
+    }
     const report=header.includes('Run')&&header.includes('PG.MaxLFQ');
     if(n>(report?LIMITS.reportRows:LIMITS.features))throw Error('数据行数超过浏览器版上限。');
     onProgress(`正在读取 ${isParquet?'Parquet':'大表'}：${n.toLocaleString()} 行；仅提取需要的列。`);

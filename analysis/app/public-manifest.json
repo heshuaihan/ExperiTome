@@ -8,23 +8,23 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "bytes": 6783,
-      "sha256": "6eb5a15f988264e4ef4c2d2c8bd521ccae2ad45d52e64af0af9fd07cb2349449"
+      "bytes": 6947,
+      "sha256": "21e74c78208363c73fc75a2b453542635768d015ed103002098ca0db99e5a602"
     },
     {
       "path": "charts.mjs",
-      "bytes": 39330,
-      "sha256": "c52aa68c4ee9b184669efad337859ad3036f0f5c1d7a1a4af72305e0409c6f60"
+      "bytes": 52394,
+      "sha256": "f229f4821f423ed143fb568ed57bf06d4cb4e053580067a1b7684112cfd0e581"
     },
     {
       "path": "compute.mjs",
-      "bytes": 3906,
-      "sha256": "21ba8a85cb6f981fa8b5454fff0b2a63493baec0be90f805e60798f8c340a1d0"
+      "bytes": 4586,
+      "sha256": "9f1d57d36f61a20c1650ca8d800836c38f194074c28884254b36e18519a0401b"
     },
     {
       "path": "core.mjs",
-      "bytes": 9969,
-      "sha256": "45b6eeac0498fa6fd7561bab78b5170a4963a98ef02abae3f2deb02afb018ce6"
+      "bytes": 11413,
+      "sha256": "acf301c542ccc3d025a8f64a714053e452ecdf947a52ea64b699de7a23d7d205"
     },
     {
       "path": "data/manifest.json",
@@ -47,19 +47,44 @@
       "sha256": "e267e6bc910c32de86b0de1890eb6d3f7867ef1eb6011000d50dd5e2de76a7fb"
     },
     {
+      "path": "dia-source-qc.mjs",
+      "bytes": 7894,
+      "sha256": "1ede77bf4d2409f48bb8c4dcbc70b881dcdd56e3fe141a5269a389cd9afc3650"
+    },
+    {
       "path": "enrichment.mjs",
-      "bytes": 4701,
-      "sha256": "cd8c1375e2c3eb9b0a6514dd12e03017d92ad43fbd3aee12b0ee6dcf47b7ce87"
+      "bytes": 9352,
+      "sha256": "6989149036c564d6264ed9dcbd125ff948a87aa238d49c0f5e8bb9c9d3b76728"
     },
     {
       "path": "export.mjs",
-      "bytes": 8417,
-      "sha256": "472ebabf871b4f7856feeb0e3472739f3bd96f206a958d43ee8a1c2a23cd4c62"
+      "bytes": 10522,
+      "sha256": "d61a24674588e25593e09b98a5f2a96ec8fe63bf0997ac138c0c44175207678e"
+    },
+    {
+      "path": "fastq-qc.mjs",
+      "bytes": 6592,
+      "sha256": "32ae1be0d17a5797d3f7e6fe39d88743e8ff9312f441861fc2e4b80deae86a0e"
     },
     {
       "path": "figure-export.mjs",
       "bytes": 11700,
       "sha256": "e4d16645e912f2e8e0f5a1f071ab48bd0841def341b86383a968cccc17e4dd44"
+    },
+    {
+      "path": "genome-ui.mjs",
+      "bytes": 12554,
+      "sha256": "e98e91a22fa2db264edae2d6f9d98d6b5bcc3a2ec1ffe014453ded2693ee26c9"
+    },
+    {
+      "path": "genome.mjs",
+      "bytes": 9476,
+      "sha256": "e27f4affbcbe727ebb966b6c513475cf1113ec4b3211a04474306d1a2d08da30"
+    },
+    {
+      "path": "gzip-stream.mjs",
+      "bytes": 1541,
+      "sha256": "64c959bc50632e2bbe7001231eb6cf9f8963badcdbe9e2d571e4c0bbc4d6b65d"
     },
     {
       "path": "import-worker.mjs",
@@ -68,13 +93,13 @@
     },
     {
       "path": "import.mjs",
-      "bytes": 14835,
-      "sha256": "038e75129426f01cf8d4ecd131a05c2aab563cd1770980a9e6be297e0187d42d"
+      "bytes": 15906,
+      "sha256": "070de2e644a669c959f580d3cd22498aabb1276ea1b22a6ba366abbcf5f1956f"
     },
     {
       "path": "index.html",
-      "bytes": 36717,
-      "sha256": "db3ac543d06baaa9038ba4e61a29b035eaaf1930b9f2303bf52376fdd8da0436"
+      "bytes": 44265,
+      "sha256": "5d5cb52f6ff6a71619d3aaa36f5c5e9a53404f11691f9dd9aeddb1b575cd56ab"
     },
     {
       "path": "local-helper-client.mjs",
@@ -87,29 +112,74 @@
       "sha256": "aa385aaf1a6d5b0bf353680ada35ebc437e39b6ea86221e7f92c98191161b851"
     },
     {
+      "path": "ms-source-qc.mjs",
+      "bytes": 16435,
+      "sha256": "831889064be1096d71b3d64d797cfb43a3c0de5e87a79cc4096a050d34aa982f"
+    },
+    {
+      "path": "pathway-chart.mjs",
+      "bytes": 8073,
+      "sha256": "8ea3036c763e15ee0278a95cea99871ebb1e5c7f436c77f8e791fe50be106347"
+    },
+    {
       "path": "pipeline.mjs",
-      "bytes": 1922,
-      "sha256": "806471a4a34a9715ed2b2b5b49b13c93913885029ff6f16133857480c0fae171"
+      "bytes": 2017,
+      "sha256": "79821e46813be68b52acbd5dac09367243ab5f8c597c45b65961bb86a63d02bb"
+    },
+    {
+      "path": "plot-data.mjs",
+      "bytes": 30345,
+      "sha256": "75bf8aa80643c9af929ba4cf730ba09a8748b069f3a539b9f509367bc520ccb6"
+    },
+    {
+      "path": "plot-studio.mjs",
+      "bytes": 9545,
+      "sha256": "74110134f9cb0174128670b36c86f4f4805971c74fcaafd0a6fb3a45e4ac4090"
+    },
+    {
+      "path": "plot.css",
+      "bytes": 4660,
+      "sha256": "2b8bed2d04ba9caca013583d2fb2eda9e301a15f708f54617c779e1917526776"
+    },
+    {
+      "path": "plot.html",
+      "bytes": 3162,
+      "sha256": "af0862cc77a107b121d062634dea6eb5a80b4077dda70cae6a35143586728cfb"
+    },
+    {
+      "path": "report.mjs",
+      "bytes": 15304,
+      "sha256": "140addbba389ad8b51f758f10efa6d8296fa12d00f5d05a4d04e2ca25b1d9aa2"
     },
     {
       "path": "runtime-manifest.json",
-      "bytes": 35719,
-      "sha256": "a52679bb5987af6ea1927f65ec8c4316ece0a1bb535445a5c7934b379c8e5905"
+      "bytes": 36317,
+      "sha256": "3a80937bfb55dd6c28a30dd21500c738ed5a4a1e2d459190b5876ae864d2ba02"
+    },
+    {
+      "path": "sequence-qc-exports.mjs",
+      "bytes": 40885,
+      "sha256": "b8bb7ecdbbecd51d475542bed141c31ae932ff449b961c457f9f4e8bb3d11f80"
+    },
+    {
+      "path": "source-qc.mjs",
+      "bytes": 21206,
+      "sha256": "bafc5b6653d0358dd9990042e4b2eaf624a5ebc70bd56a40dc15db8c0197de90"
     },
     {
       "path": "statistics.R",
-      "bytes": 13612,
-      "sha256": "27ba1bc5d13d88f798d6897018da5a0c89b462c77a5a50729307eee82f06fddb"
+      "bytes": 21130,
+      "sha256": "b48d73441e250e9770fd5a7ef67928b90f97c058a95d7f2a95e168a11b9b1f0d"
     },
     {
       "path": "styles.css",
-      "bytes": 29420,
-      "sha256": "0b340ee22fa7dc6b650b174422399f4276bd9afef0acb7b12b86a7252b9024a2"
+      "bytes": 37376,
+      "sha256": "b51d04b70d6fbccf3229332d33386aa16ecc70ae4281f5f1e1331444a16838dc"
     },
     {
       "path": "ui.mjs",
-      "bytes": 113785,
-      "sha256": "b13e704a0f696a5ef9cd4bbcd94df058bdbdc78375bed927eca603db8956580c"
+      "bytes": 134611,
+      "sha256": "86a22eb5bc4557747d7178cb5920dfd297c59adb41d12637440e6111029ef027"
     },
     {
       "path": "vendor/duckdb/LICENSE",
@@ -170,6 +240,16 @@
       "path": "vendor/packages/bin/emscripten/contrib/4.6/statmod_1.5.2.tgz",
       "bytes": 210245,
       "sha256": "9391546e8e5959c61b48c43e0d9dc92afbbc0198fa3681b611849b440cf4da02"
+    },
+    {
+      "path": "vendor/pako/LICENSE",
+      "bytes": 1104,
+      "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
+    },
+    {
+      "path": "vendor/pako/pako.esm.mjs",
+      "bytes": 229698,
+      "sha256": "c704f219caa9c3ddbaa23b925c078cc4390ea8c7db105c3aed8acb18c5fb248a"
     },
     {
       "path": "vendor/sources/locfit-build.json",

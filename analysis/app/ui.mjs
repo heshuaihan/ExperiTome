@@ -1,11 +1,16 @@
 import * as core from './core.mjs';
 import { runAnalysis, runEnrichment } from './compute.mjs';
+import { drawPathway } from './pathway-chart.mjs';
 import { importFile } from './import.mjs';
 import { LocalHelperClient } from './local-helper-client.mjs';
 import {
   drawCorrelation, drawDistributions, drawHeatmap, drawMA, drawPca, drawVolcano, drawFeatureAbundance, drawMissingness,
 } from './charts.mjs';
 import { serializeFigure, exportFigurePng } from './figure-export.mjs';
+import { buildExpressionReport, comparisonCounts, reportTable } from './report.mjs';
+import { initGenomeUi } from './genome-ui.mjs';
+import { initSourceQc, addSourceQc, updateSourceQc, sourceQcSection, sourceQcFiles } from './source-qc.mjs';
+import { diaImportQc, summarizeDiaReportRows } from './dia-source-qc.mjs';
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -21,6 +26,7 @@ const state = {
   helperController: null,
   design: [],
   results: null,
+  comparisons: [],
   analysisOptions: null,
   controller: null,
   running: false,
@@ -28,8 +34,25 @@ const state = {
   enrichBusy: false,
 };
 
+const WORKSPACES = {
+  genome:{name:'基因组', note:'从读段质控到变异与覆盖', steps:[
+    ['genome-source-qc','读段与比对质控'], ['genome-area','导入变异与覆盖'], ['genomeResults','基因组报告与下载'],
+  ]},
+  counts:{name:'转录组',note:'从读段、比对到表达分析',steps:[
+    ['rna-source-qc','读段与计数质控'], ['data-stage','导入基因表达'], ['design-stage','样本设计'],
+    ['analysis-stage','表达分析'], ['results-stage','转录组报告与下载'],
+  ]},
+  proteomics:{name:'蛋白组',note:'从质谱采集、鉴定到定量比较',steps:[
+    ['proteomics-source-qc','采集与原报告质控'], ['data-stage','导入蛋白定量'], ['design-stage','样本设计'],
+    ['analysis-stage','定量分析'], ['results-stage','蛋白组报告与下载'],
+  ]},
+};
+const expressionStates = new Map();
+const expressionStateKeys = ['dataset','file','dataSource','design','results','comparisons','analysisOptions','selectedFeature','demoGmt'];
+let workspace = 'proteomics', mountedExpression = 'proteomics', initialExpression;
+
 const CHART_IDS = {
-  correlation: 'correlationChart', pca: 'pcaChart', distributions: 'distributionChart',
+  pca: 'pcaChart', correlation: 'correlationChart', distributions: 'distributionChart',
   volcano: 'volcanoChart', ma: 'maChart', heatmap: 'heatmapChart', abundance: 'abundanceChart', missingness: 'missingnessChart',
 };
 
@@ -279,6 +302,8 @@ function sessionControls() {
   const values = Object.fromEntries(ids.map((id) => [id, $(id).value]));
   values.requireProteotypicGroup = $('requireProteotypicGroup').checked;
   values.upstreamConfirmed = $('upstreamConfirmed').checked;
+  values.comparisonPlan = $('comparisonPlan').value;
+  values.fitScope = $('fitScope').value;
   values.caseGroup = $('caseGroup').value;
   values.controlGroup = $('controlGroup').value;
   return values;
@@ -332,8 +357,13 @@ async function loadSessionSettings() {
     if (expectedRuns.some((run) => !designByRun.has(run))) throw new Error('设置文件中的 Run 名称与当前输入不完全匹配。');
     const design = expectedRuns.map((run) => designByRun.get(run));
     const groups = new Set(design.filter((row) => !row.exclude).map((row) => row.group));
-    if (state.dataset.mode !== 'expression' && (!groups.has(String(controls.caseGroup)) || !groups.has(String(controls.controlGroup)) || controls.caseGroup === controls.controlGroup)) {
-      throw new Error('设置文件中的处理组/对照组与当前样本设计不匹配。');
+    const plan = controls.comparisonPlan ?? 'single';
+    if (!['single', 'reference', 'pairs'].includes(plan)) throw new Error('设置文件中的比较范围不受支持。');
+    if (state.dataset.mode !== 'expression' && plan !== 'pairs' && !groups.has(String(controls.controlGroup))) {
+      throw new Error('设置文件中的对照组与当前样本设计不匹配。');
+    }
+    if (state.dataset.mode !== 'expression' && plan === 'single' && (!groups.has(String(controls.caseGroup)) || controls.caseGroup === controls.controlGroup)) {
+      throw new Error('设置文件中的处理组与当前样本设计不匹配。');
     }
     const selectIds = ['dataMode', 'dataScale', 'expressionUnit', 'peptideScope', 'featureColumn', 'quantityColumn', 'duplicatePolicy', 'technicalAggregation', 'statisticalMethod', 'pAdjust', 'normalization', 'imputation', 'imputationScope'];
     for (const id of selectIds) {
@@ -352,6 +382,8 @@ async function loadSessionSettings() {
     $('upstreamConfirmed').checked = Boolean(controls.upstreamConfirmed);
     renderDesign();
     renderGroupChoices();
+    $('comparisonPlan').value = plan;
+    $('fitScope').value = controls.fitScope === 'all' ? 'all' : 'pairwise';
     $('caseGroup').value = String(controls.caseGroup ?? '');
     $('controlGroup').value = String(controls.controlGroup ?? '');
     if (state.dataset.metadata && state.dataset.mode === 'expression') state.dataset.metadata.expressionUnit = controls.expressionUnit;
@@ -406,18 +438,63 @@ function designValidationMessage(dataset, design) {
   return '';
 }
 
+function buildComparisons(design, options, plan) {
+  const groups = new Map();
+  for (const row of design) {
+    if (row.exclude || !row.group || !row.sample) continue;
+    if (!groups.has(row.group)) groups.set(row.group, new Set());
+    groups.get(row.group).add(row.sample);
+  }
+  const order = [...groups.keys()];
+  if (options.fitScope === 'all') {
+    if (order.length < 3 || [...groups.values()].some(samples => samples.size < 2)) {
+      throw new Error('全组共享拟合要求至少三组，每组至少两个独立生物样本。');
+    }
+    if (activeMode() === 'proteomics' && options.statisticalMethod === 'welch') {
+      throw new Error('全组共享拟合请选 limma。Welch 可用于每个比较单独拟合。');
+    }
+  }
+  let pairs = [[options.caseGroup, options.controlGroup]];
+  if (plan === 'reference') {
+    if (!groups.has(options.controlGroup)) throw new Error('请选择用于全部比较的对照组。');
+    pairs = order.filter(group => group !== options.controlGroup).map(group => [group, options.controlGroup]);
+  } else if (plan === 'pairs') {
+    if (order.length > 4) throw new Error('全部两两比较支持最多四组。也可选择共同对照。');
+    pairs = order.flatMap((control, index) => order.slice(index + 1).map(group => [group, control]));
+  }
+  if (pairs.length > 6) throw new Error('每次最多运行六项比较。');
+  if (!pairs.length) throw new Error('请先设置有效组别。');
+  return pairs.map(([caseGroup, controlGroup]) => {
+    if (caseGroup === controlGroup || groups.get(caseGroup)?.size < 2 || groups.get(controlGroup)?.size < 2 ||
+        !groups.has(caseGroup) || !groups.has(controlGroup)) {
+      throw new Error('参与比较的每组需要至少两个独立生物样本。');
+    }
+    return {...options, caseGroup, controlGroup};
+  });
+}
+
+function selectedFitScope() {
+  return $('comparisonPlan').value === 'single' ? 'pairwise' : $('fitScope').value;
+}
+
 function updateRunButton() {
   const dataReady = Boolean(state.dataset);
-  const caseGroup = $('caseGroup').value;
-  const controlGroup = $('controlGroup').value;
   const exploration = activeMode() === 'expression';
-  const validGroups = exploration || Boolean(caseGroup && controlGroup && caseGroup !== controlGroup);
+  const plan = $('comparisonPlan').value;
+  show('fitScopeField', !exploration && plan !== 'single');
+  show('caseGroupField', plan === 'single');
+  show('controlGroupField', plan !== 'pairs');
   const confirmed = $('upstreamConfirmed').checked;
   const design = currentDesign();
   const validation = dataReady ? designValidationMessage(state.dataset, design) : '';
-  const ready = dataReady && validGroups && confirmed && !state.running && !validation;
+  let comparisonIssue = '';
+  if (dataReady && !validation && !exploration) {
+    try { buildComparisons(design, {caseGroup: $('caseGroup').value, controlGroup: $('controlGroup').value, fitScope:selectedFitScope(), statisticalMethod:$('statisticalMethod').value}, plan); }
+    catch (error) { comparisonIssue = error.message; }
+  }
+  const ready = dataReady && !comparisonIssue && confirmed && !state.running && !validation;
   $('runButton').disabled = !ready;
-  $('runProgress').textContent = !dataReady ? '请先导入数据或载入合成示例。' : state.running ? '正在运行分析…' : !confirmed ? '请确认上游处理状态。' : !validGroups ? '请填写至少两个有效组别，并选择处理组和对照组。' : validation || (exploration ? '表达探索已就绪；仍需为保留样本填写生物样本与组别。' : '样本设计与主要参数已就绪。');
+  $('runProgress').textContent = !dataReady ? '请先导入数据或载入合成示例。' : state.running ? '正在运行分析…' : !confirmed ? '请确认上游处理状态。' : comparisonIssue || validation || (exploration ? '表达探索已就绪；仍需为保留样本填写生物样本与组别。' : '样本设计与主要参数已就绪。');
   setAlert('designAlert', validation);
   if (dataReady) $('enrichButton').disabled = activeMode() === 'expression' || state.enrichBusy || state.running || !state.results;
 }
@@ -539,10 +616,27 @@ function updateProcessingRuntimeNote() {
   show('processingRuntimeNote', true);
 }
 
-function updateModeControls() {
+function updateModeControls({resetData=true}={}) {
   const mode = activeMode();
   const exploration = mode === 'expression';
   const proteomics = mode === 'proteomics';
+  for (const option of $('dataMode').options) {
+    option.hidden = option.disabled = proteomics !== (option.value === 'proteomics');
+  }
+  show('dataModeWrap', !proteomics);
+  show('dataScaleWrap', mode !== 'counts');
+  if (mode === 'counts') $('dataScale').value='linear';
+  show('helperCard', proteomics);
+  show('processingNode', proteomics);
+  $('data-stage-label').textContent=proteomics?'蛋白组':'转录组';
+  $('data-heading').textContent=proteomics?'导入蛋白定量':'导入基因表达';
+  $('data-source-help').textContent=proteomics
+    ? '选择 DIA-NN 主报告或蛋白定量矩阵。矩阵第一列为蛋白或蛋白组 ID，列名为样本。'
+    : mode==='counts'
+      ? '第一列是基因 ID，后续列为样本。RNA-seq counts 需要非负原始整数。'
+      : '第一列是基因 ID，后续列为样本。请选择 TPM 或 FPKM 及文件当前尺度。';
+  $('methodRecommended').textContent=proteomics?'limma · BH':'edgeR · TMM';
+  $('downloadHtmlButton').textContent='下载'+(proteomics?'蛋白组':'转录组')+' HTML';
   show('proteomicsFilters', proteomics);
   show('helperReportOptions', proteomics);
   show('normalizationWrap', proteomics);
@@ -550,7 +644,7 @@ function updateModeControls() {
   show('imputationAdvanced', proteomics);
   show('statisticalMethodWrap', proteomics);
   show('pAdjustWrap', !exploration);
-  show('minimumObservedWrap', !exploration);
+  show('minimumObservedWrap', proteomics);
   show('technicalAggregationWrap', mode !== 'counts');
   show('aggregationNode', true);
   show('statisticsNode', !exploration);
@@ -563,7 +657,7 @@ function updateModeControls() {
   $('analysisOptionsHelp').textContent = exploration
     ? '表达探索按所选单位与矩阵尺度处理数据；此模式不进行差异显著性分析。'
     : mode === 'counts'
-      ? 'RNA counts 保留原有 edgeR 计数流程；LFQ 专属归一化、插补与统计方法不会应用于 RNA counts。'
+      ? 'RNA counts 使用 edgeR。先按设计检查计数和 TMM 归一化，再运行所选组间比较。'
       : 'limma、Welch 与 BH/BY 选项会写入方法记录；阈值只控制结果判定。查看阈值仅改变展示。';
   $('designHelp').textContent = exploration
     ? 'TPM/FPKM 探索无需选择 case/control 对比；每行仍需填写生物样本与组别，用于合并技术重复和标注样本 QC。'
@@ -574,13 +668,22 @@ function updateModeControls() {
   if (exploration) $('enrichButton').disabled = true;
   updateProcessingRuntimeNote();
   updateHelperControls();
-  if (state.dataset) clearLoadedData('数据类型已更改，请重新导入。');
+  if (resetData && state.dataset) clearLoadedData('数据类型已更改，请重新导入。');
 }
 
 function clearLoadedData(message = '请先导入或载入合成示例数据。') {
   if (state.running) state.controller?.abort();
-  state.dataset = null; state.file = null; state.dataSource = null; state.results = null; state.analysisOptions = null; state.design = []; state.selectedFeature = '';
+  state.dataset = null; state.file = null; state.dataSource = null; state.results = null; state.comparisons = []; state.analysisOptions = null; state.design = []; state.selectedFeature = '';
   $('upstreamConfirmed').checked = false;
+  $('comparisonPlan').value = 'single';
+  $('fitScope').value = 'all';
+  $('heatmapFeatures').value = 'significant';
+  if (state.demoGmt && $('gmtText').value === state.demoGmt) {
+    $('gmtText').value = '';
+    $('enrichAfterRun').checked = false;
+  }
+  state.demoGmt = null;
+  $('enrichmentStatus').textContent = '';
   $('normalization').value = 'none';
   $('technicalAggregation').value = 'mean';
   $('minimumObserved').value = '2';
@@ -611,6 +714,7 @@ function invalidateResults(message = '分析设置已更改，请重新运行。
   if (state.running) state.controller?.abort();
   if (!state.results && !state.running) return;
   state.results = null;
+  state.comparisons = [];
   state.analysisOptions = null;
   show('results-stage', false);
   $('enrichButton').disabled = true;
@@ -675,6 +779,7 @@ function updateHelperControls() {
   $('helperComparePath').disabled = !reportConfigActive || busy;
   $('helperComparePickButton').disabled = !canInspect || busy || !mainReport;
   $('helperCompareRegisterButton').disabled = !canInspect || busy || !mainReport || !$('helperComparePath').value.trim();
+  $('helperRawQcButton').disabled = !connected || !client.supports('dia_qc') || !mainReport || activeMode()!=='proteomics' || busy;
   $('helperImportButton').disabled = !connected || !client.supports('import') || !mainReport || activeMode() !== 'proteomics' || activeScale() !== 'linear' || busy;
   for (const id of ['filterLibPeptidoformQValue', 'filterQuantityQuality', 'filterPgMaxLfqQuality', 'requireProteotypicGroup', 'featureColumn', 'quantityColumn', 'duplicatePolicy']) {
     $(id).disabled = !reportConfigActive || busy;
@@ -708,15 +813,18 @@ function updateHelperControls() {
 }
 
 function updateEnrichmentControls() {
-  const supported = Boolean(state.helperClient?.available && state.helperClient.supports('enrichment'));
-  const ranked = $('enrichmentMethod').value === 'ranked';
-  $('rankedEnrichmentOption').disabled = !supported;
-  $('rankedEnrichmentOption').textContent = supported ? '排序富集（本机 R）' : '排序富集（需连接本机 R）';
+  const available = state.helperClient.available && state.helperClient.supports('enrichment');
+  const method = $('enrichmentMethod').value;
+  const ranked = method === 'ranked' || method === 'both';
+  const gmt = Boolean($('gmtText').value.trim());
+  $('rankedEnrichmentOption').disabled = !available;
+  $('bothEnrichmentOption').disabled = !available;
+  $('rankedEnrichmentOption').textContent = available ? '排序富集（GSEA / fgsea）' : '排序富集（需本机 R / fgsea）';
   show('rankedEnrichmentOptions', ranked);
-  show('enrichmentSpeciesWrap', !ranked);
-  const noResults = !state.results || !Array.isArray(state.results.differential) || !state.results.differential.length;
-  $('enrichButton').disabled = activeMode() === 'expression' || noResults || state.enrichBusy || (ranked && !supported);
-  if (ranked && !supported && state.results) $('enrichmentStatus').textContent = '排序富集需要连接支持该方法的本机分析助手。';
+  show('oraDirectionWrap',method!=='ranked');
+  show('oraEffectWrap',method!=='ranked');
+  show('enrichmentSpeciesWrap',!gmt);
+  $('enrichButton').disabled = activeMode() === 'expression' || !state.results || state.enrichBusy || state.running || (ranked && !available);
 }
 
 async function refreshHelperStatus() {
@@ -809,6 +917,19 @@ async function refreshOrRegisterHelperFile(slot = 'main', usePicker = false) {
   if (!registered) return;
   try { registerHelperResult(registered, slot); }
   catch (error) { setAlert('helperAlert', error?.message || String(error)); }
+}
+
+async function inspectRegisteredDiaReport() {
+  if (!helperReportType(state.helperFile)) return;
+  const result=await runHelperTask('正在读取原报告的逐 Run 指标…',(progress,signal)=>
+    state.helperClient.runJobRequest({action:'dia_qc',fileId:state.helperFile.id},progress,signal));
+  if (!result) return;
+  try {
+    const key=addSourceQc('proteomics',summarizeDiaReportRows(result.rows,result.name,result.sourceRows));
+    updateSourceQc('proteomics',key);
+    $('helperProgress').textContent='已汇总到蛋白组的采集与原报告质控。';
+    $('proteomics-source-qc').scrollIntoView({behavior:'smooth',block:'start'});
+  } catch (error) { setAlert('helperAlert',error?.message||String(error)); }
 }
 
 async function importHelperReport() {
@@ -1019,6 +1140,7 @@ async function loadSelectedFile() {
   catch (error) { setAlert('dataAlert', error?.message || String(error)); return; }
   setAlert('dataAlert', '');
   clearLoadedData('正在导入所选文件…');
+  state.loading=true;
   $('loadButton').disabled = true;
   $('demoButton').disabled = true;
   for (const id of ['dataMode', 'dataScale', 'dataFile', 'expressionUnit', 'filterQValue', 'filterGlobalQValue', 'filterPgQValue', 'filterGlobalPgQValue', 'minimumPeptides', 'peptideScope', 'contaminantText']) $(id).disabled = true;
@@ -1047,10 +1169,20 @@ async function loadSelectedFile() {
     $('loadProgress').textContent = '导入未完成。';
     setStatus('导入失败', 'warning');
   } finally {
+    state.loading=false;
     $('loadButton').disabled = false;
     $('demoButton').disabled = false;
     for (const id of ['dataMode', 'dataScale', 'dataFile', 'expressionUnit', 'filterQValue', 'filterGlobalQValue', 'filterPgQValue', 'filterGlobalPgQValue', 'minimumPeptides', 'peptideScope', 'contaminantText']) $(id).disabled = false;
   }
+}
+
+function demoGeneSets(featureIds, counts) {
+  const names = counts ? ['Set A', 'Set B', 'Set C'] : ['Set A', 'Set B'];
+  const members = counts
+    ? names.map((_, i) => featureIds.slice(0,45).filter((__,j)=>j%3===i))
+    : [featureIds.slice(0,40),featureIds.slice(40,80)];
+  return [...names,'Set D','Set E'].map((name,i)=>
+    [name,name,...(members[i]??(i===names.length?featureIds.slice(80,100):featureIds.filter((_,j)=>j%4===0)))].join('\t')).join('\n');
 }
 
 function loadDemo() {
@@ -1058,7 +1190,8 @@ function loadDemo() {
   setAlert('dataAlert', '');
   try {
     if (typeof core.makeDemo !== 'function') throw new Error('合成示例数据暂不可用。');
-    const dataset = core.makeDemo(activeMode());
+    const countsDemo = activeMode() === 'counts';
+    const dataset = countsDemo ? core.makeGroupedCountsDemo() : core.makeDemo(activeMode());
     if (!dataset || !Array.isArray(dataset.sampleIds) || !Array.isArray(dataset.featureIds) || !Array.isArray(dataset.values)) {
       throw new Error('合成示例未返回有效的数据矩阵。');
     }
@@ -1068,8 +1201,28 @@ function loadDemo() {
     state.results = null;
     $('upstreamConfirmed').checked = false;
     if (dataset.scale) $('dataScale').value = dataset.scale;
-    renderDatasetSummary(dataset, '本地合成数据');
+    if (!countsDemo) {
+      dataset.sampleIds = dataset.sampleIds.map((_,i)=>'G'+(i<3?1:2)+'_'+(i%3+1));
+      dataset.metadata.design.forEach((row,i)=>{
+        row.run = row.sample = dataset.sampleIds[i];
+        row.group = 'Group '+(i<3?1:2);
+      });
+    }
+    renderDatasetSummary(dataset, '合成示例');
     initializeDesign(dataset);
+    if (countsDemo) {
+      $('comparisonPlan').value = 'reference';
+      $('controlGroup').value = 'Group 2';
+      updateRunButton();
+    }
+    if (dataset.mode !== 'expression') {
+      state.demoGmt = demoGeneSets(dataset.featureIds, countsDemo);
+      $('gmtText').value = state.demoGmt;
+      $('enrichAfterRun').checked = true;
+      $('enrichmentScope').value = 'all';
+      $('enrichmentMethod').value = 'ora';
+      updateEnrichmentControls();
+    }
     setStatus('示例已就绪', 'ready');
     $('loadProgress').textContent = '示例由程序生成，仅用于检查工作流，不代表真实实验结果。';
   } catch (error) {
@@ -1095,6 +1248,7 @@ function currentRunOptions() {
   return {
     mode,
     scale: activeScale(),
+    fitScope: exploration ? 'pairwise' : selectedFitScope(),
     caseGroup: $('caseGroup').value,
     controlGroup: $('controlGroup').value,
     alpha: exploration ? .05 : alpha,
@@ -1127,15 +1281,26 @@ async function run() {
   const validation = designValidationMessage(state.dataset, state.design);
   if (validation) { setAlert('runAlert', validation); return; }
   let options;
-  try { options = currentRunOptions(); }
+  let comparisons;
+  try {
+    options = currentRunOptions();
+    comparisons = options.mode === 'expression' ? [options] : buildComparisons(state.design, options, $('comparisonPlan').value);
+    if (comparisons.length > 1 && state.dataset.sampleIds.length * state.dataset.featureIds.length * comparisons.length > 3000000) {
+      throw new Error('此矩阵的多比较结果超出内存预算。请缩小输入或逐项比较。');
+    }
+  }
   catch (error) { setAlert('runAlert', error?.message || String(error)); return; }
   setAlert('runAlert', '');
   setAlert('resultAlert', '');
   state.results = null;
+  state.comparisons = [];
+  const dataset = state.dataset;
+  const design = state.design;
   state.controller = new AbortController();
   options.signal = state.controller.signal;
   state.analysisOptions = { ...options, signal: undefined };
   state.running = true;
+  $('comparisonPlan').disabled = true;
   show('results-stage', false);
   show('cancelButton', true);
   $('runButton').disabled = true;
@@ -1144,10 +1309,27 @@ async function run() {
   show('progressTrack', true);
   runProgress('准备运行分析…');
   try {
-    const results = await runAnalysis(state.dataset, state.design, options, runProgress);
-    if (state.controller.signal.aborted) throw new DOMException('分析已取消。', 'AbortError');
-    if (!results || !Array.isArray(results.differential)) throw new Error('分析未返回差异结果表。');
-    state.results = results;
+    const entries = [];
+    for (const [i, comparison] of comparisons.entries()) {
+      const label = options.mode === 'expression' ? '表达探索' : comparison.caseGroup + ' − ' + comparison.controlGroup;
+      const result = await runAnalysis(dataset, design, { ...comparison, signal: options.signal }, (value) => {
+        if (comparisons.length === 1) { runProgress(value); return; }
+        const detail = normalizeProgress(value);
+        const fraction = (i + (detail.progress ?? 10) / 100) / comparisons.length;
+        runProgress({ progress: fraction, message: (i + 1) + '/' + comparisons.length + ' · ' + label + ' · ' + detail.message });
+      });
+      if (options.signal.aborted) throw new DOMException('分析已取消。', 'AbortError');
+      if (!result || !Array.isArray(result.differential)) throw new Error('分析未返回差异结果表。');
+      entries.push({label,result});
+    }
+    state.comparisons = entries;
+    $('resultComparison').replaceChildren(...entries.map((entry,i)=>new Option(entry.label,String(i))));
+    selectResultComparison();
+    if (options.mode !== 'expression') {
+      $('viewMetric').value = 'FDR';
+      $('viewThreshold').value = String(Math.max(.0001,options.alpha));
+      $('viewThresholdLabel').textContent = '≤ ' + options.alpha;
+    }
     $('progressBar').style.width = '100%';
     $('runProgress').textContent = activeMode() === 'expression'
       ? '分析完成。请检查样本 QC、表达模式图和方法记录。'
@@ -1166,12 +1348,14 @@ async function run() {
     }
   } finally {
     state.running = false;
+    $('comparisonPlan').disabled = false;
     state.controller = null;
     show('cancelButton', false);
     show('progressTrack', false);
     updateRunButton();
-    $('enrichButton').disabled = !state.results || state.enrichBusy || activeMode() === 'expression';
+    updateEnrichmentControls();
   }
+  if (state.results && activeMode() !== 'expression' && $('enrichAfterRun').checked) await enrich();
 }
 
 function cancelRun() { state.controller?.abort(); }
@@ -1331,7 +1515,25 @@ function updateAtlasLink() {
 }
 
 function currentView() {
-  return { metric: $('viewMetric').value, threshold: Number($('viewThreshold').value), lfcThreshold: Number(state.analysisOptions?.lfcThreshold) || 0, target: state.selectedFeature, maxFeatures: Number($('heatmapRows').value) };
+  return {metric:$('viewMetric').value, threshold:Number($('viewThreshold').value), lfcThreshold:Number(state.analysisOptions?.lfcThreshold)||0,
+    target:state.selectedFeature, maxFeatures:Number($('heatmapRows').value), featureFilter:$('heatmapFeatures').value,
+    scope:$('heatmapScope').value, cluster:$('heatmapCluster').checked, labels:$('volcanoLabels').checked};
+}
+
+function comparisonTitle(result) {
+  return result.options?.caseGroup && result.options?.controlGroup ?
+    result.options.caseGroup + ' − ' + result.options.controlGroup : '';
+}
+
+function heatmapOptions(result, view) {
+  const omnibus = view.featureFilter === 'omnibus' && result.omnibus;
+  const title = omnibus ? 'Overall group test · expression patterns' : result.mode==='expression'
+    ? 'Gene expression patterns' : (comparisonTitle(result) || 'Differential features') + ' · expression heatmap';
+  return {...view,mode:omnibus?'omnibus':result.mode,title};
+}
+
+function selectedPca(qc) {
+  return $('pcaFeatures').value==='variable' && qc.pcaTopVariable ? qc.pcaTopVariable : qc.pca;
 }
 
 function renderCharts() {
@@ -1362,7 +1564,12 @@ function renderCharts() {
   $('heatmapHelp').textContent = exploration
     ? '按行标准化后的 TPM/FPKM 表达模式图，仅用于颜色展示；不表示差异检验结果；灰色单元格表示缺失。'
     : '热图按 feature 行标准化后显示相对模式，仅用于颜色展示；灰色单元格表示缺失。';
-  show('enrichmentResultsBlock', !exploration && Boolean(state.results.enrichment?.length));
+  show('enrichmentResultsBlock', !exploration);
+  show('heatmapFeatureField',!exploration);
+  show('heatmapScopeField',!exploration && currentView().featureFilter!=='omnibus');
+  show('volcanoLabelsField',!exploration);
+  $('heatmapFeatures').querySelector('option[value=omnibus]').disabled = !state.results.omnibus;
+  if (!state.results.omnibus && $('heatmapFeatures').value==='omnibus') $('heatmapFeatures').value='significant';
   $('enrichButton').disabled = exploration || !state.results?.differential?.length || state.enrichBusy;
   const samples = resultSamples();
   const qc = state.results.qc || {};
@@ -1374,14 +1581,26 @@ function renderCharts() {
     renderCharts();
     renderDifferentialTable();
   };
-  drawCorrelation($('correlationChart'), samples, qc.correlation);
-  drawPca($('pcaChart'), qc.pca, samples, state.design);
-  drawDistributions($('distributionChart'), samples, qc.distributions, state.design);
+  show('pcaFeaturesField',Boolean(qc.pcaTopVariable));
+  show('correlationMethodField',Boolean(qc.spearman));
+  const method = $('correlationMethod').value==='spearman' && qc.spearman ? 'spearman' : 'pearson';
+  drawCorrelation($('correlationChart'), samples, method==='spearman'?qc.spearman:qc.correlation, state.design,
+    {cluster:$('correlationCluster').checked,zoom:$('correlationScale').value==='data',method});
+  const pca=selectedPca(qc);
+  const title=(activeMode()==='proteomics'?'Proteome':'Transcriptome')+' sample PCA' + (pca===qc.pcaTopVariable && pca!==qc.pca?' · top variable features':'');
+  drawPca($('pcaChart'), pca, samples, state.design, {ellipses:$('pcaEllipses').checked,labels:$('pcaLabels').checked,title});
+  const distributionLabel=activeMode()==='counts'?'TMM-normalized log₂ CPM'
+    : activeMode()==='expression'?(state.dataset?.scale==='linear'?'log₂('+ $('expressionUnit').value+' + 1)':'log₂ '+$('expressionUnit').value)
+      :'log₂ protein abundance';
+  drawDistributions($('distributionChart'), samples, qc.distributions, state.design, {
+    title:activeMode()==='proteomics'?'Protein abundance by sample':'Gene expression by sample',
+    yLabel:distributionLabel,
+  });
   if (!exploration) {
-    drawVolcano($('volcanoChart'), state.results.differential, { ...view, onSelect: selectFeature });
+    drawVolcano($('volcanoChart'), state.results.differential, { ...view, title:comparisonTitle(state.results)+' · volcano plot',onSelect:selectFeature });
     drawMA($('maChart'), state.results, { ...view, onSelect: selectFeature });
   }
-  drawHeatmap($('heatmapChart'), state.results, state.design, { ...view, mode: activeMode(), onSelect: selectFeature });
+  drawHeatmap($('heatmapChart'), state.results, state.design, {...heatmapOptions(state.results,view),onSelect:selectFeature});
   drawMissingness($('missingnessChart'), samples, state.results, state.design);
   drawFeatureAbundance($('abundanceChart'), state.selectedFeature, state.results, samples, state.design);
   renderTargetSummary();
@@ -1495,26 +1714,93 @@ function renderDifferentialTable() {
   for (const id of ids.slice(0, 3000)) { const option = document.createElement('option'); option.value = String(id); datalist.append(option); }
 }
 
+const directionNames = {up:'上调',down:'下调',pooled:'合并'};
+function completedEnrichments(result) {
+  return result?.enrichments ?? [];
+}
+
+function pathwayFigures(result) {
+  return completedEnrichments(result).flatMap(({method,rows,audit})=>{
+    const sections = method === 'ranked' ? [{label:'排序富集 · GSEA',title:'GSEA pathway enrichment',rows}]
+      : (audit.directions??[]).map(({direction})=>({label:'ORA · '+directionNames[direction],title:'ORA · '+({up:'higher',down:'lower',pooled:'pooled'}[direction]??direction),rows:rows.filter(row=>row.direction===direction)}));
+    return sections.map(({label,title,rows:shown})=>{
+      const host=document.createElement('div');
+      const contextTitle = [comparisonTitle(result),title].filter(Boolean).join(' · ');
+      drawPathway(host,shown,{method,title:contextTitle,alpha:audit.alpha??result.options?.alpha??.05});
+      return {label, node:host.querySelector('svg'), wide:true};
+    });
+  });
+}
+
+function enrichmentTable(method, rows) {
+  if (method==='ranked') return reportTable(['集合','大小','NES','P value','FDR','Leading edge'],
+    rows.map(r=>[r.name??r.id,r.size,r.NES,r.PValue,r.FDR,r.leadingEdge]));
+  return reportTable(['方向','集合','命中数','Gene ratio','富集倍数','P value','FDR','命中成员'],
+    rows.map(r=>[directionNames[r.direction]??r.direction,r.name??r.id,r.overlap,r.ratio,r.score,r.PValue,r.FDR,r.genes]));
+}
+
+function enrichmentSummary(method, audit, rows) {
+  const hit = rs => rs.filter(r=>Number.isFinite(r.FDR)&&r.FDR<(audit.alpha??.05)).length;
+  if (method==='ranked') return 'fgseaMultilevel · 排名 '+(audit.rankedFeatures??'—')+' 个基因 · 检验 '+rows.length+' 个集合 · '+hit(rows)+' 个达到 FDR 阈值';
+  return (audit.directions??[]).map(item=>directionNames[item.direction]+' · 背景 '+item.backgroundSize+' · 候选 '+item.foregroundSize+
+    ' · 检验 '+item.testedSets+' · 达到 FDR 阈值 '+hit(rows.filter(row=>row.direction===item.direction))+(item.testedSets>0?'':' · '+(item.status??''))).join(' / ');
+}
+
 function renderEnrichment() {
-  const expressionMode = activeMode() === 'expression';
-  const enrichment = Array.isArray(state.results?.enrichment) ? state.results.enrichment : [];
-  const ranked = state.results?.enrichmentAudit?.method === 'ranked' || enrichment.some((item) => item && typeof item === 'object' && ('NES' in item || 'leadingEdge' in item));
-  $('enrichmentSetHead').textContent = ranked ? '基因集' : '集合';
-  $('enrichmentDescriptionHead').textContent = ranked ? '大小' : '描述';
-  $('enrichmentOverlapHead').textContent = ranked ? 'NES' : '命中数';
-  $('enrichmentScoreHead').textContent = ranked ? 'P value' : '富集分数';
-  show('enrichmentLeadingEdgeHead', ranked);
-  const body = $('enrichmentRows'); body.replaceChildren();
-  for (const item of enrichment) {
-    const row = document.createElement('tr');
-    const leading = Array.isArray(item.leadingEdge) ? `${item.leadingEdge.slice(0, 30).join(', ')}${item.leadingEdge.length > 30 ? ` …（另有 ${item.leadingEdge.length - 30}）` : ''}` : item.leadingEdge ?? '—';
-    const values = ranked
-      ? [item.name ?? item.id ?? item.pathway ?? '—', item.size ?? '—', item.NES ?? '—', item.PValue ?? item.pvalue ?? '—', item.FDR ?? item.fdr ?? item.padj ?? '—', leading]
-      : [item.name ?? item.id ?? item.pathway ?? '—', item.description ?? '—', item.overlap ?? item.hitCount ?? item.n ?? '—', item.score ?? item.enrichmentScore ?? '—', item.FDR ?? item.fdr ?? item.padj ?? '—'];
-    for (const value of values) { const cell = document.createElement('td'); cell.textContent = typeof value === 'number' ? formatNumber(value, 5) : String(value); row.append(cell); }
-    body.append(row);
+  const result=state.results;
+  const entries=completedEnrichments(result);
+  const container=$('enrichmentPanels');
+  container.replaceChildren();
+  $('enrichmentResultSummary').textContent = entries.length ? comparisonTitle(result) : '选择基因集后，可运行本比较或批量运行全部比较。';
+  $('downloadEnrichment').disabled = !entries.length;
+  const figures=pathwayFigures(result);
+  for (const {label,node} of figures) {
+    const card=document.createElement('figure');
+    card.className='chart-card pathway-figure';
+    const caption=document.createElement('figcaption');
+    caption.textContent=label;
+    if (node) {
+      const actions=document.createElement('span');
+      actions.className='chart-actions';
+      for (const format of ['svg','png']) {
+        const button=document.createElement('button');
+        button.type='button'; button.textContent=format.toUpperCase();
+        button.addEventListener('click',async()=>{
+          try {
+            const markup=serializeFigure(node,{background:'white'});
+            const blob=format==='svg'?new Blob([markup],{type:'image/svg+xml'}):await exportFigurePng(node,{width:2400,background:'white'});
+            saveBlob(blob,label+'.'+format);
+          } catch(error) { setAlert('resultAlert',error.message); }
+        });
+        actions.append(button);
+      }
+      caption.append(actions);
+    }
+    card.append(caption);
+    if (node) card.append(node);
+    container.append(card);
   }
-  show('enrichmentResultsBlock', !expressionMode && enrichment.length > 0);
+  for (const {method, rows, audit} of entries) {
+    const block=document.createElement('div');
+    const source=audit.source?.type??audit.source?.name??audit.source?.version??'所选基因集';
+    const mapped=audit.mappedFeatures!=null?' · '+audit.testedFeatures+' 个受检特征中 '+audit.mappedFeatures+' 个映射至集合背景':'';
+    block.innerHTML='<p class="field-help">'+core.escapeHTML(source+mapped+' · '+enrichmentSummary(method,audit,rows))+'</p>'+
+      '<details><summary>展开'+(method==='ranked'?' GSEA':' ORA')+'全表 · '+rows.length+' 条</summary>'+enrichmentTable(method,rows)+'</details>';
+    container.append(block);
+  }
+}
+
+function renderOmnibus(result) {
+  const overall=result?.omnibus;
+  show('omnibusBlock',Boolean(overall));
+  if (!overall) return;
+  const rows=overall.rows??[];
+  const passed=rows.filter(row=>row.status==='tested'&&row.FDR!=null&&row.FDR<result.options.alpha);
+  $('omnibusStatus').textContent=(overall.groups??[]).join(' / ')+' · '+overall.testedFeatures+' 个有效检验 · '+passed.length+
+    ' 个达到 FDR 阈值。用各项成对比较查看方向和效应量。';
+  const best=rows.filter(row=>row.status==='tested').toSorted((a,b)=>a.FDR-b.FDR||a.PValue-b.PValue).slice(0,20);
+  $('omnibusTable').innerHTML='<details><summary>查看整体检验前 '+best.length+' 项</summary>'+
+    reportTable(['ID','F 统计量','P value','FDR'],best.map(row=>[row.id,row.statistic,row.PValue,row.FDR]))+'</details>';
 }
 
 function warningMessage(value) {
@@ -1540,8 +1826,23 @@ function renderResultWarnings() {
   show('resultWarnings', true);
 }
 
+function selectResultComparison() {
+  const entry = state.comparisons[Number($('resultComparison').value)];
+  if (!entry) return;
+  state.results = entry.result;
+  state.analysisOptions = entry.result.options;
+}
+
 function renderResults() {
   const result = state.results;
+  renderOmnibus(result);
+  show('comparisonResultControls', state.comparisons.length > 1);
+  if (state.comparisons.length > 1) {
+    $('comparisonOverview').innerHTML = reportTable(['差异方向','有效检验','上调','下调'],state.comparisons.map(({label,result})=>{
+      const {tested,up,down} = comparisonCounts(result);
+      return [label,tested,up,down];
+    }));
+  }
   const tested = result?.audit?.testedFeatures ?? 0;
   $('resultOverview').textContent = `${result.sampleIds.length} 个生物样本 · ${result.featureIds.length.toLocaleString()} 个特征${result.mode === 'expression' ? ' · 仅表达探索' : ` · ${tested.toLocaleString()} 个有效检验`}。技术重复已按样本汇总，原始观测与插补标记随结果包保留。`;
   $('methodSummary').textContent = methodSummary();
@@ -1567,57 +1868,65 @@ async function readGmtFile() {
   try {
     $('gmtText').value = await file.text();
     $('enrichmentStatus').textContent = `已读取 ${file.name}；内容保留在本页。`;
+    updateEnrichmentControls();
   } catch (error) {
     $('enrichmentStatus').textContent = error?.message || String(error);
   }
 }
 
 async function enrich() {
-  if (activeMode() === 'expression') { $('enrichmentStatus').textContent = 'TPM/FPKM 模式仅作表达探索，不能运行差异富集分析。'; return; }
-  if (!state.results || !Array.isArray(state.results.differential)) return;
-  if (typeof runEnrichment !== 'function') { $('enrichmentStatus').textContent = '当前分析版本未提供富集分析实现。'; return; }
-  const gmtText = $('gmtText').value.trim();
-  const method = $('enrichmentMethod').value;
-  const minSize = Number($('enrichmentMinSize').value);
-  const maxSize = Number($('enrichmentMaxSize').value);
-  const seed = Number($('enrichmentSeed').value);
-  if (method === 'ranked') {
-    if (!state.helperClient.available || !state.helperClient.supports('enrichment')) {
-      $('enrichmentStatus').textContent = '排序富集需要连接支持该方法的本机分析助手。';
-      updateEnrichmentControls(); return;
-    }
-    if (!gmtText) { $('enrichmentStatus').textContent = '排序富集需要提供 GMT 基因集文件或粘贴 GMT 内容。'; return; }
-    if (!Number.isInteger(minSize) || minSize < 5 || !Number.isInteger(maxSize) || maxSize < minSize || maxSize > 10000) {
-      $('enrichmentStatus').textContent = '基因集大小需为整数：最小值至少 5，最大值不小于最小值且不超过 10,000。'; return;
-    }
-    if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2147483647) {
-      $('enrichmentStatus').textContent = '随机种子须为 0 至 2147483647 的整数。'; return;
-    }
+  if (!state.results || state.enrichBusy || state.running || activeMode()==='expression') return;
+  const status=$('enrichmentStatus');
+  const method=$('enrichmentMethod').value;
+  const methods=method==='both'?['ora','ranked']:[method];
+  const gmtText=$('gmtText').value.trim(), species=$('enrichmentSpecies').value;
+  const minSize=Number($('enrichmentMinSize').value), maxSize=Number($('enrichmentMaxSize').value), seed=Number($('enrichmentSeed').value);
+  if (!gmtText && !species) { status.textContent='请选择 Reactome 物种，或提供 GMT。';return; }
+  if (!Number.isInteger(minSize)||minSize<1||!Number.isInteger(maxSize)||maxSize<minSize||maxSize>10000) {
+    status.textContent='集合大小须为 1–10,000 内的整数，最大值不得小于最小值。';return;
   }
-  const options = {
-    method,
-    species: $('enrichmentSpecies').value,
-    gmtText,
-    alpha: Number(state.analysisOptions?.alpha) || .05,
-    lfcThreshold: Number(state.analysisOptions?.lfcThreshold) || 0,
-    minSize, maxSize, seed,
-  };
-  state.enrichBusy = true;
-  $('enrichButton').disabled = true;
-  $('enrichmentStatus').textContent = method === 'ranked' ? '正在本机运行排序富集…' : '正在本地计算过度表示富集…';
+  if (methods.includes('ranked') && (!state.helperClient.available || !state.helperClient.supports('enrichment'))) {
+    status.textContent='GSEA 需要连接本机 R / fgsea；浏览器可直接运行 ORA。';return;
+  }
+  if (methods.includes('ranked') && (!Number.isSafeInteger(seed)||seed<0||seed>2147483647)) {
+    status.textContent='随机种子须为 0 至 2147483647 的整数。';return;
+  }
+  const entries=state.comparisons;
+  const requested = $('enrichmentScope').value==='all'?entries:entries.filter(({result})=>result===state.results);
+  const errors=[];
+  let finished=0;
+  state.enrichBusy=true;
+  updateEnrichmentControls();
   try {
-    const updated = await runEnrichment(state.results, options, (value) => {
-      $('enrichmentStatus').textContent = normalizeProgress(value).message;
-    });
-    if (updated) state.results = updated;
-    renderEnrichment();
-    $('methodSummary').textContent = methodSummary();
-    const count = state.results?.enrichment?.length || 0;
-    $('enrichmentStatus').textContent = `${method === 'ranked' ? '排序富集' : '过度表示富集'}完成；返回 ${count.toLocaleString()} 个集合。`;
-  } catch (error) {
-    $('enrichmentStatus').textContent = error?.message || String(error);
+    for (const entry of requested) {
+      for (const kind of methods) {
+        if (state.comparisons!==entries) return;
+        const options={method:kind,species,gmtText,direction:$('enrichmentDirection').value,minSize,maxSize,seed,
+          alpha:Number(entry.result.options?.alpha)||.05,
+          lfcThreshold:$('oraEffectFilter').checked?Number(entry.result.options?.lfcThreshold)||0:0};
+        const heading=entry.label+' · '+(kind==='ranked'?'GSEA':'ORA');
+        status.textContent=heading+' · 正在计算…';
+        try {
+          const {rows,audit}=await runEnrichment(entry.result,options,progress=>{
+            if (state.comparisons===entries) status.textContent=heading+' · '+normalizeProgress(progress).message;
+          });
+          if (state.comparisons!==entries) return;
+          const workflows=completedEnrichments(entry.result).filter(result=>result.method!==kind);
+          const enrichment={method:kind,rows:Array.isArray(rows)?rows:[],audit:{...audit,alpha:options.alpha}};
+          workflows.push(enrichment);
+          const selected=state.results===entry.result;
+          entry.result={...entry.result,enrichments:workflows};
+          if (selected) state.results=entry.result;
+          finished++;
+        } catch(error) { errors.push(heading+' '+(error.message||String(error))); }
+      }
+    }
+    if (state.comparisons===entries && state.results) {
+      status.textContent='完成 '+finished+' 项富集'+(errors.length?'。'+errors.join('；'):'。');
+      renderEnrichment();
+    }
   } finally {
-    state.enrichBusy = false;
+    state.enrichBusy=false;
     updateEnrichmentControls();
   }
 }
@@ -1676,10 +1985,6 @@ const figureTitles = {};
 function chartNode(id) { return $(CHART_IDS[id])?.querySelector('svg'); }
 function availableCharts() { return Object.keys(CHART_IDS).filter(id => chartNode(id) && !$(CHART_IDS[id]).closest('.hidden')); }
 function figureOptions(id, studio = false) { return {width: studio ? Number($('studioWidth').value) : undefined, background: studio ? $('studioBackground').value : 'white', title: studio ? ($('studioTitleInput').value.trim() || undefined) : undefined}; }
-function chartSvgMarkup(id) {
-  const svg=chartNode(id); if(!svg) throw new Error('请先选择目标或生成此图。');
-  return serializeFigure(svg, {background:'white'});
-}
 async function downloadChart(id, format, studio = false) {
   try {
     const svg=chartNode(id); if(!svg) throw new Error('请先选择目标或生成此图。');
@@ -1722,17 +2027,169 @@ async function downloadAllFigures() {
     saveBlob(zipStore(files),'experianalysis_figures.zip'); $('studioStatus').textContent=`已打包 ${records.length} 张 SVG 与制图设置。`;
   } catch(error){$('studioStatus').textContent=error.message;}
 }
-function syncNavigation() {
-  document.querySelectorAll('.rail-nav a,.step-nav a').forEach(link=>{
-    const section=document.querySelector(link.getAttribute('href'));
-    link.setAttribute('aria-disabled',String(!section||section.classList.contains('hidden')));
-  });
+function navigationItems() { return WORKSPACES[workspace].steps; }
+
+function setActiveNavigation(id) {
+  for (const link of document.querySelectorAll('[data-workspace-navigation] a')) {
+    const active=link.dataset.target===id;
+    link.classList.toggle('is-active',active);
+    if (active) link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+  }
 }
-function initializeWorkspace() {
+
+function setWorkspaceMessage(message='') {
+  const status=$('workspaceReportStatus');
+  if (status) status.textContent=message;
+}
+
+function syncNavigation() {
+  for (const link of document.querySelectorAll('[data-workspace-navigation] a')) {
+    const section=$(link.dataset.target);
+    const disabled=!section||Boolean(section.closest('.hidden'));
+    link.setAttribute('aria-disabled',String(disabled));
+    link.tabIndex=disabled?-1:0;
+  }
+  const reportEnabled=workspace==='genome' ? !$('genomeResults').classList.contains('hidden') :
+    Boolean(state.results) && !$('results-stage').classList.contains('hidden');
+  $('workspaceHtml').disabled=!reportEnabled || state.exporting;
+  setWorkspaceMessage(state.exporting?'正在准备报告…':reportEnabled?'':'分析完成后可下载');
+}
+
+function buildNavigation() {
+  for (const nav of document.querySelectorAll('[data-workspace-navigation]')) {
+    nav.replaceChildren(...navigationItems().map(([id,label],index)=>{
+      const link=document.createElement('a'), number=document.createElement('span');
+      link.href='#'+id; link.dataset.target=id;
+      number.textContent=String(index+1).padStart(2,'0');
+      link.append(number,document.createTextNode(label));
+      if (nav.classList.contains('rail-nav')) {
+        const mark=document.createElement('b'); mark.textContent='↗'; mark.setAttribute('aria-hidden','true'); link.append(mark);
+      }
+      return link;
+    }));
+  }
   syncNavigation();
-  document.querySelectorAll('.rail-nav a,.step-nav a').forEach(link=>link.addEventListener('click',event=>{if(link.getAttribute('aria-disabled')==='true')event.preventDefault();}));
-  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){document.querySelectorAll('.rail-nav a').forEach(a=>{const active=a.getAttribute('href')===`#${entry.target.id}`;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});}}},{rootMargin:'-5% 0px -65% 0px'});
-  document.querySelectorAll('main>.panel').forEach(panel=>{observer.observe(panel);new MutationObserver(syncNavigation).observe(panel,{attributes:true,attributeFilter:['class']});});
+  setActiveNavigation(navigationItems()[0][0]);
+}
+
+function readExpressionState() {
+  const controls={};
+  const details=Object.fromEntries([...$('expression-workspace').querySelectorAll('details[id]')].map(node=>[node.id,node.open]));
+  for (const node of $('expression-workspace').querySelectorAll('input[id], select[id], textarea[id]')) {
+    if (node.id.startsWith('helper')||node.id==='sessionFile') continue;
+    controls[node.id]=node.type==='file'?[...node.files]:node.type==='checkbox'?node.checked:node.value;
+  }
+  return {controls, details, values:Object.fromEntries(expressionStateKeys.map(key=>[key,state[key]]))};
+}
+
+function restoreControl(id,value) {
+  const node=$(id);
+  if (node.type==='file') {
+    const transfer=new DataTransfer();
+    for (const file of value) transfer.items.add(file);
+    node.files=transfer.files;
+  } else if (node.type==='checkbox') node.checked=value;
+  else node.value=value;
+}
+
+function restoreExpressionState(key) {
+  const saved=expressionStates.get(key);
+  const baseline=saved??initialExpression;
+  Object.assign(state,baseline.values);
+  for (const [id,value] of Object.entries(baseline.controls)) {
+    if (!['caseGroup','controlGroup','resultComparison','dataMode'].includes(id)) restoreControl(id,value);
+  }
+  for (const [id,open] of Object.entries(baseline.details)) $(id).open=open;
+  $('dataMode').value=saved?.controls.dataMode??key;
+  updateModeControls({resetData:false});
+  if (!state.dataset) {
+    clearLoadedData();
+    $('loadProgress').textContent='';
+    return;
+  }
+  const label=state.dataset.metadata?.filename??state.file?.name??(state.dataSource==='demo'?'合成示例':'已保存数据');
+  renderDatasetSummary(state.dataset,label);
+  renderDesign();
+  for (const id of ['caseGroup','controlGroup']) {
+    if ([...$(id).options].some(option=>option.value===baseline.controls[id])) restoreControl(id,baseline.controls[id]);
+  }
+  setStatus(state.dataSource==='demo'?'示例已就绪':'数据已就绪','ready');
+  $('loadProgress').textContent='已恢复此工作区的输入与样本分组。';
+  setAlert('dataAlert',''); setAlert('runAlert',''); setAlert('resultAlert','');
+  show('results-stage',Boolean(state.results));
+  if (state.results) {
+    $('resultComparison').replaceChildren(...state.comparisons.map((entry,i)=>new Option(entry.label,String(i))));
+    $('resultComparison').value=baseline.controls.resultComparison||'0';
+    selectResultComparison();
+    renderResults();
+  }
+  updateRunButton();
+}
+
+function showWorkspace(requested,{writeAddress=true, force=false}={}) {
+  if (!Object.hasOwn(WORKSPACES,requested)) requested='proteomics';
+  if (requested===workspace && !force) return;
+  if (!force && (state.loading||state.running||state.helperBusy||state.enrichBusy||state.exporting)) {
+    setWorkspaceMessage('请等待当前任务完成，或取消后切换。');
+    return;
+  }
+  if (requested!=='genome' && mountedExpression!==requested) {
+    expressionStates.set(mountedExpression,readExpressionState());
+    mountedExpression=requested;
+    restoreExpressionState(requested);
+  }
+  workspace=requested;
+  show('genome-workspace',workspace==='genome');
+  show('expression-workspace',workspace!=='genome');
+  show('rna-source-qc',workspace==='counts');
+  show('proteomics-source-qc',workspace==='proteomics');
+  const meta=WORKSPACES[workspace];
+  $('workspaceTitle').textContent=$('railWorkspaceTitle').textContent=meta.name+'工作区';
+  $('workspaceModeNote').textContent=meta.note;
+  $('workspaceHtml').textContent='下载'+meta.name+' HTML';
+  for (const button of document.querySelectorAll('[data-omics]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.omics===workspace));
+  }
+  if (writeAddress) {
+    const address=new URL(location.href);
+    address.searchParams.set('omics',workspace);
+    if (!navigationItems().some(([id])=>'#'+id===address.hash)) address.hash='';
+    history.replaceState(null,'',address);
+  }
+  buildNavigation();
+}
+
+function initializeWorkspace() {
+  initialExpression=readExpressionState();
+  const hash=location.hash.slice(1);
+  const current=new URL(location.href).searchParams.get('omics');
+  const inferred=hash.startsWith('genome')?'genome':hash.startsWith('rna-')?'counts':workspace;
+  showWorkspace(current??inferred,{writeAddress:false,force:true});
+  if (navigationItems().some(([id])=>id===hash)) requestAnimationFrame(()=>$(hash).scrollIntoView());
+  for (const nav of document.querySelectorAll('[data-workspace-navigation]')) {
+    nav.addEventListener('click',event=>{
+      const link=event.target.closest('a[data-target]');
+      if (!link) return;
+      if (link.getAttribute('aria-disabled')==='true') event.preventDefault();
+      else setActiveNavigation(link.dataset.target);
+    });
+  }
+  const ids=new Set(Object.values(WORKSPACES).flatMap(m=>m.steps.map(([id])=>id)));
+  const observer=new MutationObserver(syncNavigation);
+  for (const id of ids) observer.observe($(id),{attributes:true,attributeFilter:['class']});
+  let pending=false;
+  window.addEventListener('scroll',()=>{
+    if (pending) return;
+    pending=true;
+    requestAnimationFrame(()=>{
+      pending=false;
+      const available=navigationItems().map(([id])=>$(id)).filter(node=>!node.closest('.hidden'));
+      const target=available.filter(node=>node.getBoundingClientRect().top<=Math.max(150,innerHeight*.23)).at(-1)??available[0];
+      if (target) setActiveNavigation(target.id);
+    });
+  },{passive:true});
+
   $('openStudioButton').addEventListener('click',()=>openStudio());
   $('closeStudioButton').addEventListener('click',()=>$('figureStudio').close());
   $('studioForm').addEventListener('submit',event=>event.preventDefault());
@@ -1748,81 +2205,81 @@ function initializeWorkspace() {
   }
 }
 
-function reportHtml() {
-  const exploration = activeMode() === 'expression';
-  const method = escapeHtml(methodSummary());
-  const chartIds = Object.keys(CHART_IDS).filter((id) => !exploration || !['volcano', 'ma'].includes(id));
-  const chartLabels = { abundance:'目标表达 · 各生物样本',missingness:'样本观测与缺失', correlation: '样本相关性', pca: 'PCA', distributions: '样本分布', volcano: 'Volcano plot', ma: 'MA plot', heatmap: exploration ? 'TPM/FPKM 表达模式热图' : '差异 feature 热图' };
-  const charts = chartIds.map((id) => {
-    let markup = '';
-    try { markup = chartSvgMarkup(id); } catch { /* This chart is unavailable for the current result. */ }
-    return markup ? `<figure><figcaption>${escapeHtml(chartLabels[id] || id)}</figcaption>${markup}</figure>` : '';
-  }).filter(Boolean).join('\n');
-  const rows = differentialRecords().map((row) => exploration
-    ? `<tr><td>${escapeHtml(featureId(row))}</td><td>仅表达探索；未运行差异检验</td></tr>`
-    : `<tr><td>${escapeHtml(featureId(row))}</td><td>${escapeHtml(row.logFC ?? row.log2FC ?? '')}</td><td>${escapeHtml(row.PValue ?? row.pValue ?? '')}</td><td>${escapeHtml(row.FDR ?? row.fdr ?? '')}</td><td>${escapeHtml(row.status ?? '')}</td><td>${escapeHtml(row.nCase ?? '')}</td><td>${escapeHtml(row.nControl ?? '')}</td></tr>`).join('\n');
-  const design = state.design.map((row) => `<tr><td>${escapeHtml(row.run)}</td><td>${escapeHtml(row.sample)}</td><td>${escapeHtml(row.group)}</td><td>${row.exclude ? '是' : '否'}</td></tr>`).join('\n');
-  const qc = state.results?.qc || {};
-  const samples = resultSamples();
-  const counts = metricArray(qc.counts, samples);
-  const missing = metricArray(qc.missing, samples);
-  const medians = metricArray(qc.medians, samples);
-  const technicalCV = Array.isArray(state.results?.technicalCV) ? state.results.technicalCV : [];
-  const cvMedians = samples.map((_, sampleIndex) => {
-    const values = technicalCV.map((row) => row?.[sampleIndex]).filter((value) => value != null && Number.isFinite(Number(value))).map(Number).sort((a, b) => a - b);
-    if (!values.length) return null;
-    const middle = Math.floor(values.length / 2);
-    return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+function inlinePng(blob) {
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
   });
-  const groups = designGroupBySample();
-  const qcRows = samples.map((sample, i) => `<tr><td>${escapeHtml(sample)}</td><td>${escapeHtml(groups.get(String(sample)) || '—')}</td><td>${escapeHtml(formatNumber(counts[i], 0))}</td><td>${escapeHtml((Number.isFinite(missing[i]) ? formatNumber(missing[i] * 100, 1) + '%' : '—'))}</td><td>${escapeHtml(formatNumber(medians[i], 4))}</td><td>${escapeHtml(Number.isFinite(cvMedians[i]) ? `${formatNumber(cvMedians[i] * 100, 1)}%` : '—')}</td></tr>`).join('\n');
-  const enrichment = Array.isArray(state.results?.enrichment) ? state.results.enrichment : [];
-  const rankedEnrichment = state.results?.enrichmentAudit?.method === 'ranked' || enrichment.some((item) => item && typeof item === 'object' && ('NES' in item || 'leadingEdge' in item));
-  const enrichmentColumns = rankedEnrichment
-    ? '<th>基因集</th><th>大小</th><th>NES</th><th>P value</th><th>FDR</th><th>Leading edge</th>'
-    : '<th>集合</th><th>描述</th><th>命中数</th><th>分数</th><th>FDR</th>';
-  const enrichmentRows = enrichment.map((item) => {
-    const leading = Array.isArray(item.leadingEdge) ? item.leadingEdge.join(', ') : item.leadingEdge ?? '';
-    const values = rankedEnrichment
-      ? [item.name ?? item.id ?? item.pathway ?? '', item.size ?? '', item.NES ?? '', item.PValue ?? item.pvalue ?? '', item.FDR ?? item.fdr ?? item.padj ?? '', leading]
-      : [item.name ?? item.id ?? item.pathway ?? '', item.description ?? '', item.overlap ?? item.hitCount ?? item.n ?? '', item.score ?? item.enrichmentScore ?? '', item.FDR ?? item.fdr ?? item.padj ?? ''];
-    return `<tr>${values.map((value) => `<td>${escapeHtml(value)}</td>`).join('')}</tr>`;
-  }).join('\n');
-  const enrichmentReport = enrichmentRows && !exploration ? `<h2>富集结果</h2><table><thead><tr>${enrichmentColumns}</tr></thead><tbody>${enrichmentRows}</tbody></table>` : '';
-  const warnings = (Array.isArray(state.results?.warnings) ? state.results.warnings : state.results?.warnings ? [state.results.warnings] : []).map(warningMessage).filter(Boolean);
-  const warningReport = warnings.length ? `<h2>分析提醒</h2><ul>${[...new Set(warnings)].map((message) => `<li>${escapeHtml(message)}</li>`).join('')}</ul>` : '';
-  const resultTableTitle = exploration ? '表达探索结果（完整表）' : '差异结果（完整表）';
-  const resultColumns = exploration
-    ? '<th>基因 ID</th><th>分析说明</th>'
-    : '<th>蛋白组 / 基因 ID</th><th>log2FC</th><th>P value</th><th>FDR</th><th>状态</th><th>Case n</th><th>Control n</th>';
-  const generated = new Date().toLocaleString();
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ExperiAnalysis 结果报告</title><style>
-body{margin:28px auto;padding:0 20px;max-width:1180px;color:#173c3c;background:#fff;font:15px/1.55 Inter,"Segoe UI","Microsoft YaHei UI",sans-serif}h1{font-size:32px}h2{margin-top:34px;border-top:1px solid #d8e4e1;padding-top:18px}pre{white-space:pre-wrap;font:inherit;font-size:14px;background:#f5faf9;border-left:3px solid #087e78;padding:14px;color:#486867}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid #d8e4e1;text-align:left}th{background:#f5f9f8;position:sticky;top:0}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0;padding:12px;border:1px solid #d8e4e1;border-radius:9px;overflow:auto}figure:last-child:nth-child(odd){grid-column:1/-1}figcaption{font-weight:700;margin-bottom:8px}svg{display:block;width:100%;height:auto;min-width:340px}small{color:#607b79}@media(max-width:700px){.chart-grid{grid-template-columns:1fr}}</style></head><body>
-<p><a href="https://heshuaihan.github.io/ExperiTome/">ExperiAnalysis · by ExperiTome</a></p><h1>分析结果报告</h1><small>报告生成时间：${escapeHtml(generated)} · 本地处理 · 结果需结合实验设计与原始记录复核</small>
-<h2>方法与审计</h2><pre>${method}</pre>${warningReport}<h2>样本设计</h2><table><thead><tr><th>输入 run</th><th>生物样本</th><th>组别</th><th>排除</th></tr></thead><tbody>${design}</tbody></table>
-<h2>质量检查汇总</h2><table><thead><tr><th>样本</th><th>组别</th><th>检测特征数</th><th>缺失比例</th><th>中位数</th><th>技术重复 CV 中位数</th></tr></thead><tbody>${qcRows}</tbody></table><h2>${exploration ? '质量检查与表达模式图' : '质量检查与差异图表'}</h2><div class="chart-grid">${charts}</div><h2>${resultTableTitle}</h2><table><thead><tr>${resultColumns}</tr></thead><tbody>${rows}</tbody></table>
-${enrichmentReport}
-</body></html>`;
 }
 
-function downloadHtml() {
-  saveBlob(new Blob([reportHtml()], { type: 'text/html;charset=utf-8' }), 'experianalysis_report.html');
+async function reportChart(id,node) {
+  const figure={label:FIGURE_LABELS[id], id, wide:['heatmap','distributions','missingness','pca','correlation','volcano'].includes(id)};
+  // Rasterize dense copies at the same coordinates. Individual chart downloads remain SVG or PNG.
+  if (['volcano','ma'].includes(id) && node.querySelectorAll('circle[data-feature-id]').length>1600) {
+    try { return {...figure,png:await inlinePng(await exportFigurePng(node,{width:1600,background:'white'}))}; }
+    catch { /* Vector export is still available if this device cannot rasterize the chart. */ }
+  }
+  return {...figure,svg:serializeFigure(node,{background:'white'})};
 }
 
-async function downloadZip() {
-  if (typeof core.makeResultZip !== 'function') { setAlert('resultAlert', '完整结果包导出功能暂不可用。'); return; }
-  $('downloadZipButton').disabled = true;
-  $('downloadZipButton').textContent = '正在打包…';
+async function reportHtml() {
+  const {comparisons:entries,design,results,dataset}=state;
+  const view=currentView();
+  const sourceQc=sourceQcSection(mountedExpression,{synthetic:Boolean(dataset?.metadata?.synthetic),extra:[diaImportQc(dataset)]});
+  const pca=selectedPca(results.qc??{});
+  const ellipseNote=$('pcaEllipses').checked;
+  const active=Object.fromEntries(availableCharts().map(id=>[id,chartNode(id)]));
+  const qcIds=['correlation','pca','distributions','missingness','abundance',...(results.mode==='expression'?['heatmap']:[])];
+  const qc=qcIds.filter(id=>active[id]).map(id=>reportChart(id,active[id]));
+  const figures=entries.map(({result})=>{
+    if (result.mode==='expression') return [];
+    if (result===results) return ['volcano','ma','heatmap'].filter(id=>active[id]).map(id=>reportChart(id,active[id]));
+    const host=document.createElement('div');
+    const charts=[
+      ['volcano',()=>drawVolcano(host,result.differential,{...view,title:comparisonTitle(result)+' · volcano plot'})],
+      ['ma',()=>drawMA(host,result,view)],
+      ['heatmap',()=>drawHeatmap(host,result,design,heatmapOptions(result,view))],
+    ];
+    return charts.flatMap(([id,draw])=>{
+      draw();
+      const node=host.querySelector('svg');
+      return node?[reportChart(id,node)]:[];
+    });
+  });
+  const enrichmentFigures=entries.map(({result})=>pathwayFigures(result).filter(figure=>figure.node).map(({node,...figure})=>
+    ({...figure,svg:serializeFigure(node,{background:'white'})})));
+  const [qcFigures,comparisonFigures]=await Promise.all([Promise.all(qc),Promise.all(figures.map(items=>Promise.all(items)))]);
+  return buildExpressionReport(entries,{design,figures:qcFigures,comparisonFigures,enrichmentFigures,sourceQc,pca,ellipseNote,
+    viewNote:'导出图采用查看参数 '+view.metric+' ≤ '+view.threshold+' 与 |log₂FC| ≥ '+view.lfcThreshold+'。上调和下调计数按分析时阈值。'});
+}
+
+async function downloadExpressionReport(all=false) {
+  if (state.exporting || !state.results) return;
+  const {results,dataset,design,analysisOptions,comparisons}=state;
+  const mode=mountedExpression;
+  const htmlButton=$('downloadHtmlButton'), zipButton=$('downloadZipButton');
+  state.exporting=true;
+  htmlButton.disabled=zipButton.disabled=true;
+  syncNavigation();
   try {
-    const blob = await core.makeResultZip(state.results, state.dataset, state.design, state.analysisOptions || {});
-    if (!(blob instanceof Blob)) throw new Error('结果打包器未返回可下载文件。');
-    saveBlob(blob, 'experianalysis_results.zip');
-    setAlert('resultAlert', '完整结果包已生成。', true);
+    const sourceFiles=all ? sourceQcFiles(mode,{synthetic:Boolean(dataset?.metadata?.synthetic),extra:[diaImportQc(dataset)]}) : {};
+    const report=await reportHtml();
+    if (all) {
+      const blob=await core.makeResultZip(results,dataset,design,analysisOptions||{}, {report,comparisons,sourceFiles});
+      if (!(blob instanceof Blob)) throw new Error('结果打包器未返回可下载文件。');
+      saveBlob(blob,'ExperiAnalysis_'+mode+'_results.zip');
+      setAlert('resultAlert','完整结果包已生成。',true);
+    } else {
+      saveBlob(new Blob([report],{type:'text/html;charset=utf-8'}),'ExperiAnalysis_'+mode+'.html');
+    }
   } catch (error) {
-    setAlert('resultAlert', error?.message || String(error));
+    setAlert('resultAlert',error?.message||String(error));
   } finally {
-    $('downloadZipButton').disabled = false;
-    $('downloadZipButton').textContent = '下载完整结果包';
+    state.exporting=false;
+    htmlButton.disabled=zipButton.disabled=false;
+    syncNavigation();
   }
 }
 
@@ -1834,7 +2291,41 @@ function updateView() {
 }
 
 function bindEvents() {
-  $('dataMode').addEventListener('change', updateModeControls);
+  initSourceQc(saveBlob);
+  initGenomeUi(saveBlob);
+  for (const button of document.querySelectorAll('[data-omics]')) {
+    button.addEventListener('click',()=>showWorkspace(button.dataset.omics));
+  }
+  $('workspaceHtml').addEventListener('click',()=>{
+    if (workspace==='genome') $('genomeHtml').click();
+    else if (state.results) void downloadExpressionReport();
+  });
+  $('dataMode').addEventListener('change',()=>updateModeControls());
+
+  for(const id of ['pcaEllipses','pcaLabels','pcaFeatures','correlationMethod','correlationCluster','correlationScale','heatmapFeatures','heatmapScope','heatmapCluster','volcanoLabels']){
+    $(id).addEventListener('change',renderCharts);
+  }
+  $('openEnrichmentSettings').addEventListener('click',()=>{
+    $('enrichmentOptions').open=true;
+    $('enrichmentOptions').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('gmtText').addEventListener('input',updateEnrichmentControls);
+  $('downloadOmnibus').addEventListener('click',()=>{
+    const rows=state.results?.omnibus?.rows;
+    if (rows?.length) saveBlob(new Blob([core.tableToTSV(rows)],{type:'text/tab-separated-values;charset=utf-8'}),'omnibus.tsv');
+  });
+  $('downloadEnrichment').addEventListener('click',()=>{
+    const rows=completedEnrichments(state.results).flatMap(({method,rows})=>rows.map(row=>({
+      method,direction:row.direction??'',id:row.id??row.name,name:row.name,overlap:row.overlap??'',setSize:row.setSize??row.size,
+      ratio:row.ratio??'',foldEnrichment:row.score??'',NES:row.NES??'',PValue:row.PValue,FDR:row.FDR,members:row.genes??row.leadingEdge??'',
+    })));
+    if(rows.length) saveBlob(new Blob([core.tableToTSV(rows)],{type:'text/tab-separated-values;charset=utf-8'}),'enrichment.tsv');
+  });
+  for(const id of ['comparisonPlan','fitScope']) $(id).addEventListener('change',()=>{invalidateResults();updateRunButton();});
+  $('resultComparison').addEventListener('change', () => {
+    selectResultComparison();
+    if (state.results) renderResults();
+  });
   $('dataScale').addEventListener('change', () => { if (state.dataset) clearLoadedData('矩阵尺度已更改，请重新导入。'); });
   $('expressionUnit').addEventListener('change', () => { if (state.dataset) clearLoadedData('表达量单位已更改，请重新导入。'); });
   $('dataFile').addEventListener('change', () => { if (state.dataset) clearLoadedData('所选文件已更改，请重新导入。'); });
@@ -1853,6 +2344,7 @@ function bindEvents() {
   $('helperComparePickButton').addEventListener('click', () => refreshOrRegisterHelperFile('compare', true));
   $('helperCompareRegisterButton').addEventListener('click', () => refreshOrRegisterHelperFile('compare', false));
   $('helperImportButton').addEventListener('click', importHelperReport);
+  $('helperRawQcButton').addEventListener('click', inspectRegisteredDiaReport);
   $('helperTargetButton').addEventListener('click', queryHelperTarget);
   $('helperXicButton').addEventListener('click', queryHelperXic);
   $('helperCompareButton').addEventListener('click', compareHelperReports);
@@ -1895,8 +2387,8 @@ function bindEvents() {
   $('enrichButton').addEventListener('click', enrich);
   $('downloadCsvButton').addEventListener('click', () => downloadTable(',', 'csv', 'text/csv'));
   $('downloadTsvButton').addEventListener('click', () => downloadTable('\t', 'tsv', 'text/tab-separated-values'));
-  $('downloadHtmlButton').addEventListener('click', downloadHtml);
-  $('downloadZipButton').addEventListener('click', downloadZip);
+  $('downloadHtmlButton').addEventListener('click',()=>void downloadExpressionReport());
+  $('downloadZipButton').addEventListener('click',()=>void downloadExpressionReport(true));
   document.querySelectorAll('[data-chart][data-format]').forEach((button) => button.addEventListener('click', () => downloadChart(button.dataset.chart, button.dataset.format)));
   document.querySelectorAll('[data-field="sample"], [data-field="group"], [data-field="exclude"]').forEach((input) => input.addEventListener('change', () => { syncDesignFromDom(); invalidateResults(); renderGroupChoices(); updateRunButton(); }));
 }

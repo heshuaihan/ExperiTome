@@ -11,6 +11,7 @@ The MIT license in `LICENSE` applies only to original ExperiAnalysis code. It do
 | WebR JavaScript runtime code | MIT unless an individual source file says otherwise | [WebR source repository](https://github.com/r-wasm/webr) · [release downloads](https://github.com/r-wasm/webr/releases) |
 | WebR binary distribution and included GPL components | GNU GPL v3 for the distributed WebR binaries, as stated in the vendored WebR notice | Preserve [`vendor/webr/LICENSE`](vendor/webr/LICENSE) · [WebR source repository](https://github.com/r-wasm/webr) |
 | R runtime and R's bundled packages | R is GNU GPL version 2 and version 3; bundled packages may have their own licenses | [R source and licenses](https://www.r-project.org/Licenses/) · [WebR release downloads](https://github.com/r-wasm/webr/releases) |
+| pako 2.2.0 (streaming gzip reader) | MIT | [Versioned npm package](https://registry.npmjs.org/pako/-/pako-2.2.0.tgz) · [upstream notice](vendor/pako/LICENSE) |
 | DuckDB WebAssembly client | MIT | [DuckDB WASM source repository](https://github.com/duckdb/duckdb-wasm) |
 | `limma` 3.68.5 | GPL-2 or later | [Versioned source archive](https://bioc-release.r-universe.dev/src/contrib/limma_3.68.5.tar.gz) · [Bioconductor package page](https://bioconductor.org/packages/limma/) |
 | `edgeR` 4.10.7 | GPL-2 or later | [Versioned source archive](https://bioc-release.r-universe.dev/src/contrib/edgeR_4.10.7.tar.gz) · [Bioconductor package page](https://bioconductor.org/packages/edgeR/) |

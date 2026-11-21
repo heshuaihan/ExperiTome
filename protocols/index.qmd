@@ -1,49 +1,47 @@
 ---
 title: "ExperiProtocol"
-subtitle: "实验方法与工作流 · 中文详细版"
-description: "总蛋白质组与 TurboID 两条路线，八个操作模块。"
+subtitle: "生命科学实验方法库"
+description: "按实验目的浏览完整路线，查找操作步骤、方法依据与配套资料。"
 body-classes: "library-home protocol-home"
 ---
 
-::: {.library-lead}
-从实验路线进入，按编号步骤完成操作；配方、来源与版本记录随时可查。
-:::
-
-::: {.library-meta}
-2 条路线 · 8 个模块 · 中文详细版 · 方法草案
-:::
-
-## 选择实验路线
+## 实验路线
 
 ::: {.route-grid}
 ::: {.route-card}
-### 01 · 总蛋白质组
+### 线虫培养与传代
 
-从线虫裂解液出发，制备适合 LC-MS/MS 分析的肽段。
+从配制普通 NGM 平板到日常传代，核对培养条件与虫株记录。
 
-裂解 → BCA → 沉淀/复溶 → 消化 → 脱盐 → 肽段定量
-
-[查看总蛋白工作流 →](worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd)
+[查看线虫培养方法 →](worm/culture.qmd)
 :::
 
 ::: {.route-card}
-### 02 · TurboID
+### 线虫 CRISPR 与品系鉴定
 
-标记邻近蛋白，经链霉亲和素富集后接入共用制样路线。
+了解内源标签的编辑路线，按家系整理候选、分型与测序证据。
 
-标记 → 裂解 → BCA → 亲和富集 → 沉淀/复溶 → 消化 → 脱盐 → 肽段定量
+[查看 CRISPR 方法 →](worm/crispr.qmd)
+:::
 
-[查看 TurboID 工作流 →](turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)
+::: {.route-card}
+### 总蛋白质组制样
+
+从线虫收集与裂解开始，依次完成定量、蛋白处理和肽段制备，交接 LC-MS/MS。
+
+[查看总蛋白质组路线 →](worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd)
+:::
+
+::: {.route-card}
+### TurboID 富集质谱
+
+适用于已完成 TurboID 生物素标记的样品。先富集生物素化蛋白，再接入共用的蛋白处理和肽段制备步骤。
+
+[查看 TurboID 路线 →](turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)
 :::
 :::
 
-## 操作模块
-
-每页依次提供输入/输出、准备、编号步骤和交接要求。核心内容已完成一轮初审；[待完善事项](../review/readiness.qmd)集中记录执行缺项。
-
-::: {.module-index}
-{{< include _modules.md >}}
-:::
+已在处理样品？[按样品状态查找蛋白质组制样步骤 →](preparation.qmd)
 
 ## 配套资料
 
@@ -55,5 +53,3 @@ body-classes: "library-home protocol-home"
 [来源](../sources/index.qmd)
 [版本记录](../review/versions/index.qmd)
 :::
-
-执行记录注明方法版本和实际条件。页面完成整理、官方资料复查和实验室验证分别登记。

@@ -1,36 +1,63 @@
 ---
 title: "ExperiAnalysis 浏览器工作台：范围与使用说明"
-description: "ExperiAnalysis 0.2.0 浏览器工作台与本机辅助器的管线节点、数据范围和验证边界。"
+description: "ExperiAnalysis 的组学入口、参数选择、数据范围和报告导出。"
 ---
 
 ## 浏览器工作台入口
 
-ExperiAnalysis 0.2.0 提供 LFQ 与 bulk RNA-seq 浏览器分析。ExperiTome 主站 v0.4.0 仍待发布部署；发布后可从此页打开浏览器工作台。ExperiAnalysis 源代码仓库仍为私有仓库。
+打开工作台后，选择相应组学。左侧显示当前工作区的步骤，切换时会保留每个工作区各自的输入和结果。分析后可从顶部或结果区下载离线 HTML。
 
 ::: {.callout-note}
 **浏览器工作台**
 
 [打开 ExperiAnalysis 浏览器工作台](app/index.html){.btn .btn-primary}
 
-浏览器版在当前标签页中处理所选文件，不会把文件上传到远端。单个输入文件上限为 250 MiB；DIA-NN 报告上限为 500 万行。
+浏览器版在当前标签页中处理所选文件，不会把文件上传到远端。表达数据单文件上限为 250 MiB，DIA-NN 浏览器报告上限为 500 万行。
 :::
 
 ## 本机辅助器
 
-[下载 ExperiAnalysis 0.2.0 本机辅助器](https://github.com/heshuaihan/ExperiAnalysis/releases/download/experianalysis-v0.2.0/ExperiAnalysis-0.2.0-local.zip)
+[下载 ExperiAnalysis 0.2.0 本机辅助器](https://github.com/heshuaihan/ExperiTome/releases/download/experianalysis-v0.2.0/ExperiAnalysis-0.2.0-local.zip)
 
 本机辅助器适合大型 DIA-NN 报告、已导出的 XIC 表、本机原生 R MinProb/kNN 插补和 ranked GSEA。按下载包内说明启动；原生 R 分析与插补需要本机可用的 Rscript。
+
+## 原始数据与上游质控
+
+| 工作区 | 原始数据与质控输入 | 可查看的输出 |
+|---|---|---|
+| 基因组 | FASTQ/FQ（含 gzip）、FastQC、fastp、samtools flagstat / coverage、染色体或区间深度 CSV | 逐循环读段质量、比对统计、覆盖宽度、深度分布及窗口曲线 |
+| 转录组 | FASTQ/FQ（含 gzip）、FastQC、fastp、STAR、featureCounts、Rsubread 或样本质控表 | 读段质量、比对与分配比例、链向、rRNA 与线粒体计数比例、文库大小及 TMM 因子（以文件现有字段为准） |
+| 蛋白组 | mzML（含 gzip）、DIA-NN .stats.tsv、报告 Parquet/TSV | mzML 的扫描范围与 MS1 TIC/BPC、DIA-NN 的鉴定数量和峰宽、RT、离子迁移、可用质量指标及逐步筛选审计 |
+
+FASTQ 以文件起始的 1 万、5 万或 10 万条读段为检查范围，解压后的扫描量上限 128 MiB。完整测序质控可使用上游 FastQC / fastp 输出。mzML 查看逐谱元数据，最多读 64 MiB 解压后 XML，并标注读到的范围与缺失字段。
+
+在质控区可先下载质控 HTML。完成后续分析时，已导入的真实质控会进入相同工作区的结果 HTML 和 ZIP。格式说明见 [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) · [samtools coverage](https://www.htslib.org/doc/samtools-coverage.html) · [mzML](https://github.com/HUPO-PSI/mzML) · [DIA-NN](https://github.com/vdemichev/DiaNN)。
 
 ## 支持的分析
 
 | 类型 | 主要输入 | 分析范围 |
 |---|---|---|
+| 基因组变异 | VCF 4.x 或 gzip VCF，可另附区间平均深度 TSV | 统计短变异、Ti/Tv、QUAL、样本 DP/GQ、基因型和现有 ANN 注释。默认纳入 PASS。深度采用区间长度加权。 |
 | 蛋白组 LFQ | 蛋白丰度矩阵、样本表，或本机 DIA-NN 报告 | 合并同一生物样本的技术重复后分析；默认 limma。 |
-| Bulk RNA-seq | 基因 × 样本原始计数矩阵和分组信息 | 两组差异分析使用 edgeR。 |
+| Bulk RNA-seq | 基因 × 样本原始计数矩阵和分组信息 | 成对差异分析使用 edgeR。 |
 | TPM / FPKM | 基因 × 样本表达矩阵 | 仅作探索性描述与绘图，不作为差异检验输入。 |
 | 已导出的 XIC 表 | 本机 Parquet 表（该路径已实际核对） | 可按前体查询色谱轨迹；不会读取厂商原始仪器文件。 |
 
-主要推断分析面向两个独立组，且每组至少有 2 个生物学样本。每组少于 3 个生物学样本时会显示提醒；配对、时间序列、多因素或其他复杂模型不在当前范围内。
+转录组和蛋白组的每项比较至少需要两组各 2 个生物学样本。可以指定一组作为共同对照，或让最多四组全部两两比较。多组可选全组共享模型或逐项单独拟合。前者给出整体 F 检验与预先指定的对比，并各自校正。整体检验回答各组是否存在差异。上调、下调和效应量从具体对比读取。配对、时间序列和多因素设计需要另外建模。
+
+## 图像示例
+
+示例使用 Group 1、Group 2 和 Group 3。可从工作台加载合成数据，体验质控、差异比较、富集和图形导出。图内默认使用英文，样本名和组名沿用输入。
+
+| 图 | 可以查看什么 |
+|---|---|
+| PCA | 分组点形、样本得分和解释方差；可切换全部可用特征或高变异前 500。 |
+| 样本相关性热图 | Pearson 或 Spearman 相关、分组色带、层次聚类与数值色标。 |
+| 表达热图 | 当前比较或全部样本组的行标准化表达。可按差异或整体检验排名选行。 |
+| 火山图与 MA 图 | 各比较的方向、效应量与显著性。 |
+| 富集图 | ORA 的命中比例与 FDR，以及 GSEA 的正负 NES。 |
+
+PCA 虚线是样本得分的 95% 正态参考轮廓。每个椭圆需要至少 3 个非共线样本。表达热图按行标准化，颜色范围为 ±2.5 SD，灰格表示缺失。
 
 ## 共用管线与节点选择
 
@@ -42,18 +69,19 @@ ExperiAnalysis 0.2.0 提供 LFQ 与 bulk RNA-seq 浏览器分析。ExperiTome �
 | 设计 | LFQ 技术重复按线性尺度算术平均后再取 log2；原始 count 技术重复求和 | LFQ 可选中位数聚合；每个生物样本须对应同一组别。 |
 | 处理 | 默认不额外归一化、不插补 | LFQ 可选 median 或 quantile 归一化；MinProb 和 kNN 插补仅由本机原生 R 辅助器执行，可选择用于展示、模型或两者。 |
 | 统计 | LFQ 使用 limma、BH 校正；每组至少 2 个有效观测 | 可选 Welch 检验、BY 校正；样本数少时显示稳定性提醒。RNA count 使用 edgeR。 |
-| 富集与展示 | 浏览器版提供 Reactome 过度富集分析 | 可使用自备 GMT；本机辅助器还支持 ranked GSEA；富集与图形不替代实验验证。 |
+| 富集与展示 | 浏览器 ORA 默认将上调与下调分开检验。背景为该比较中受检、可唯一映射且有集合注释的条目 | 内置 Reactome 或导入自备 GMT。连接本机 R 与 fgsea 后可运行排序 GSEA；可对所有比较批量执行并随 HTML、TSV 导出。 |
 
 ## 输入限制与本机数据处理
 
-- 浏览器导入单文件仍限制为 250 MiB，DIA-NN 报告限制为 500 万行。
+- 基因组每个文本输入上限为 64 MiB，gzip 按解压后的文本检查。VCF 工作台从已有变异记录开始。
+- 表达数据单文件上限为 250 MiB，DIA-NN 浏览器报告上限为 500 万行。
 - 本机辅助器直接从原路径读取报告，不受浏览器的 250 MiB 单文件上限或 DIA-NN 报告行数上限约束。汇总矩阵仍限制为 50,000 个特征、100 个 runs 和 500 万个单元格；本机计算资源也会影响可处理规模。
 - 浏览器在当前本机标签页处理文件。本机辅助器只绑定 loopback，使用进程级随机令牌，并通过本机连接传递所需矩阵与审计记录；原始选中文件以只读方式访问，不上传到远端，也不进行遥测。
-- RNA-seq 工作流继续保留。原始质谱仪器文件和测序 FASTQ 不受支持；XIC 功能仅接受已导出的表格。
+- FASTQ 和 mzML 入口用于质控。比对、RNA 定量、变异调用、厂商原始质谱转换及 DIA-NN 搜库使用各自的上游工具。XIC 读取已导出的轨迹表格。
 
 ## 输出与复核
 
-结果 ZIP 可包含结果表、图形、管线设置、审计记录、R 复现脚本和运行该 R 脚本的 Python 启动器。复现输入对应技术重复聚合后的矩阵；原始报告过滤阶段另保存在审计记录中。请同时保留输入文件说明、样本分组和本机分析记录。
+离线 HTML 内嵌图表、摘要和可下载的长表。结果 ZIP 可包含全表、图形、上游质控、管线设置、审计记录、R 复现脚本和运行该 R 脚本的 Python 启动器。复现输入对应技术重复聚合后的矩阵；原始报告过滤阶段另保存在审计记录中。请同时保留输入文件说明、样本分组和本机分析记录。
 
 本机验证记录中，辅助器实际查询过一个约 4,760 万行的 XIC 表，并返回有界轨迹结果。这是对该本机输入路径的单次软件检查，不表示生物学验证，也不构成所有设备上的性能承诺。软件检查与实验验证分别记录。
 
@@ -62,5 +90,6 @@ ExperiAnalysis 0.2.0 提供 LFQ 与 bulk RNA-seq 浏览器分析。ExperiTome �
 准备 DIA-NN 数据时，先阅读[数据分析设置怎么选](diann-settings.qmd)，再阅读[DIA-NN 报告 filter](diann-filter.qmd)。使用矩阵导入时，已丢失的前体筛选信息不能从矩阵恢复。
 
 [常规蛋白组分析流程](proteomics-workflow.qmd) · [绘图风格](plot-style.qmd) · [分析计划空表](../templates/proteomics-analysis-plan.md.txt)
+
 
 

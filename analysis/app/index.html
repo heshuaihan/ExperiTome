@@ -9,57 +9,82 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#data-stage">跳到数据导入</a>
+  <a class="skip-link" href="#omics-choices">跳到组学工作流</a>
   <aside class="workspace-rail" aria-label="ExperiAnalysis 导航">
     <a class="workspace-brand" href="#"><img src="./logo.svg" alt="" width="32" height="32"><span>ExperiAnalysis<small>AN EXPERITOME WORKSPACE</small></span></a>
-    <div class="rail-label">ANALYSIS / 分析工作区</div>
-    <nav class="rail-nav">
-      <a href="#data-stage" class="is-active"><span>01</span> 导入数据 <b>↗</b></a>
-      <a href="#design-stage" aria-disabled="true"><span>02</span> 样本设计 <b>↗</b></a>
-      <a href="#analysis-stage" aria-disabled="true"><span>03</span> 设置分析 <b>↗</b></a>
-      <a href="#results-stage" aria-disabled="true"><span>04</span> 结果与制图 <b>↗</b></a>
-    </nav>
+    <p class="rail-label" id="railWorkspaceTitle">蛋白组工作区</p>
+    <nav class="rail-nav" data-workspace-navigation aria-label="当前工作区"></nav>
     <div class="rail-label rail-tools">EXPLORE / 更多工具</div>
     <a class="rail-link" href="https://heshuaihan.github.io/ExperiTome/atlas/" target="_blank" rel="noopener">ExperiAtlas <span>↗</span></a>
-    <a class="rail-link" href="https://heshuaihan.github.io/ExperiTome/" target="_blank" rel="noopener">实验知识库 <span>↗</span></a>
-    <div class="rail-foot"><span class="privacy-dot"></span> 本地处理 · 文件不上传<small>让分析可探索，让结果可回查。</small></div>
+    <a class="rail-link" href="https://heshuaihan.github.io/ExperiTome/" target="_blank" rel="noopener">ExperiTome 总站 <span>↗</span></a>
+    <div class="rail-foot"><span class="privacy-dot"></span> 本地处理 · 文件不上传</div>
   </aside>
   <header class="site-header">
-    <div class="brand-row"><span class="breadcrumb">ExperiTome <span>/</span> Analysis workspace</span><span class="draft-badge">LFQ proteomics & RNA</span></div>
+    <div class="brand-row"><span class="breadcrumb">ExperiTome <span>/</span> Analysis workspace</span><span class="draft-badge">基因组 · 转录组 · 蛋白组</span></div>
     <div class="hero-layout">
-      <div class="hero-copy"><p class="eyebrow">FROM DATA TO DISCOVERY</p><h1>从数据出发，<br><span>让结果清晰可见。</span></h1><p class="lede">整理样本，探索差异，制作图表。<br>一条连贯的分析流程，由你选择每一步。</p><a class="hero-start" href="#data-stage">开始分析 <span>↓</span></a></div>
-      <div class="workflow-art" aria-label="分析流程：导入、质控、比较、制图">
-        <div class="workflow-art-top"><span>YOUR ANALYSIS, CONNECTED</span><span class="art-index">01 — 04</span></div>
-        <div class="art-flow"><span class="art-node"><b>01</b>数据</span><i></i><span class="art-node"><b>02</b>设计</span><i></i><span class="art-node"><b>03</b>分析</span></div>
-        <div class="art-output"><span class="art-star">✳</span><div><small>EXPLORE. REFINE. EXPORT.</small><strong>从一个问题，到一组清晰的图。</strong></div><span>↗</span></div>
-        <div class="art-formats"><span>PCA</span><span>Volcano</span><span>Heatmap</span><span>SVG / PNG</span></div>
-      </div>
+      <div class="hero-copy"><p class="eyebrow">EXPERIANALYSIS</p><h1>多组学分析工作台</h1><p class="lede">从原始质控开始，导入变异或定量结果，比较组别并下载离线 HTML。</p><div class="hero-actions"><a class="button button-primary" href="#omics-choices">运行组学分析</a><a class="hero-start" href="./plot.html">单独画一张图 <span>↗</span></a></div></div>
+      <a class="figure-entry" href="./plot.html?kind=pca"><div><small>FIGURE STUDIO</small><strong>单项作图</strong><span>从样本矩阵绘制 PCA ↗</span></div><div id="galleryPca" aria-hidden="true"></div></a>
     </div>
-    <details class="scope-note"><summary>支持哪些数据？<span>LFQ · DIA-NN · RNA counts · TPM / FPKM</span></summary><p>浏览器可分析准备好的矩阵。较大的 DIA-NN 报告、XIC 数据和需要 R 的插补可使用 Windows 本机助手；不处理仪器原始文件或 FASTQ。文件在本地读取，不上传到远程服务。</p></details>
+    <details class="scope-note"><summary>支持哪些数据？<span>VCF · RNA counts · DIA-NN / LFQ</span></summary><p>基因组和转录组可以先检查 FASTQ 或导入质控工具导出，再读取 VCF 或表达矩阵。蛋白组可以先检查 mzML、DIA-NN 运行统计或原报告，再导入定量矩阵。</p></details>
   </header>
 
   <main class="page-shell">
-    <nav class="step-nav" aria-label="工作流程">
-      <a href="#data-stage"><span>01</span> 导入数据</a>
-      <a href="#design-stage"><span>02</span> 样本设计</a>
-      <a href="#analysis-stage"><span>03</span> 设置分析</a>
-      <a href="#results-stage"><span>04</span> 结果与制图</a>
-    </nav>
-
+    <section class="omics-choices" id="omics-choices" aria-label="选择组学工作流">
+      <button type="button" data-omics="genome" aria-pressed="false"><strong>基因组</strong><span>FASTQ、覆盖与短变异</span></button>
+      <button type="button" data-omics="counts" aria-pressed="false"><strong>转录组</strong><span>读段、比对与差异表达</span></button>
+      <button type="button" data-omics="proteomics" aria-pressed="true"><strong>蛋白组</strong><span>采集、DIA-NN 与差异定量</span></button>
+    </section>
+    <section class="workspace-bar" aria-label="当前工作区与导出">
+      <div><strong id="workspaceTitle">蛋白组工作区</strong><p id="workspaceModeNote">采集质控、定量与组间比较</p></div>
+      <div class="workspace-report">
+        <button type="button" class="button button-primary" id="workspaceHtml" disabled>下载蛋白组 HTML</button>
+        <span id="workspaceReportStatus" role="status">分析完成后可下载</span>
+      </div>
+    </section>
+    <nav class="step-nav workspace-steps" data-workspace-navigation aria-label="当前工作区步骤"></nav>
+    <div id="genome-workspace" class="hidden">
+    <section class="panel source-qc-panel" id="genome-source-qc" data-source-qc="genome"></section>
+    <section class="panel" id="genome-area" aria-labelledby="genome-title">
+      <div class="panel-heading"><div><p class="section-kicker">基因组</p><h2 id="genome-title">检查变异与覆盖</h2></div></div>
+      <p>导入短变异 VCF 4.x，可选导入区间深度 TSV。页面读取已有调用和注释结果，输入文件由浏览器本地处理。</p>
+      <form id="genomeForm">
+        <div class="form-grid">
+          <label class="field"><span>VCF 文件</span><input id="vcfFile" type="file" accept=".vcf,.vcf.gz,.vcf.bgz"></label>
+          <label class="field"><span>区间深度 TSV（可选）</span><input id="depthFile" type="file" accept=".tsv,.txt,.tsv.gz"></label>
+        </div>
+        <p class="field-help">深度表需包含 contig、start、end、mean_depth。坐标从 0 起算，起点包含、终点不含。</p>
+        <div class="action-row">
+          <label class="checkbox-label"><input id="includeUnfiltered" type="checkbox"><span>计入 FILTER=.</span></label>
+          <label class="checkbox-label"><input id="includeNonPass" type="checkbox"><span>计入未通过过滤的记录</span></label>
+        </div>
+        <div class="action-row"><button type="submit" class="button button-primary" id="runGenome">生成基因组概览</button><button type="button" class="button button-secondary" id="demoGenome">使用合成示例</button></div>
+      </form>
+      <p id="genomeStatus" class="field-help" role="status"></p>
+    </section>
+    <section id="genomeResults" class="panel hidden" aria-labelledby="genome-report-heading">
+      <div class="panel-heading qc-report-heading"><h2 id="genome-report-heading">基因组报告与下载</h2>
+        <div class="action-row compact-actions"><button type="button" class="button button-primary" id="genomeHtml">下载基因组 HTML</button><button type="button" class="button button-secondary" id="genomeZip">下载统计与图形 ZIP</button></div>
+      </div>
+      <div id="genomeOutput" class="genome-output"></div>
+    </section>
+    </div>
+    <div id="expression-workspace">
+    <section class="panel source-qc-panel hidden" id="rna-source-qc" data-source-qc="counts"></section>
+    <section class="panel source-qc-panel" id="proteomics-source-qc" data-source-qc="proteomics"></section>
     <section class="panel" id="data-stage" aria-labelledby="data-heading">
       <div class="panel-heading">
-        <div><p class="section-kicker">第一步 · 数据</p><h2 id="data-heading">把数据带进来。</h2></div>
+        <div><p class="section-kicker" id="data-stage-label">蛋白组</p><h2 id="data-heading">导入蛋白定量</h2></div>
         <span id="dataStatus" class="status-pill">等待导入</span>
       </div>
       <div class="form-grid form-grid-main">
-        <label class="field"><span>数据类型</span>
+        <label class="field" id="dataModeWrap"><span>数据类型</span>
           <select id="dataMode">
             <option value="proteomics">LFQ 蛋白定量</option>
             <option value="counts">RNA-seq counts</option>
             <option value="expression">TPM / FPKM</option>
           </select>
         </label>
-        <label class="field"><span>矩阵尺度</span>
+        <label class="field" id="dataScaleWrap"><span>矩阵尺度</span>
           <select id="dataScale">
             <option value="linear">线性尺度</option>
             <option value="log2">已转换为 log2</option>
@@ -72,9 +97,9 @@
           <input id="dataFile" type="file" accept=".csv,.tsv,.txt,.parquet,text/csv,text/tab-separated-values,text/plain,application/octet-stream">
         </label>
       </div>
-      <p class="field-help">第一列应为 Protein.Group 或基因 ID，后续列为样本。导入前请核对尺度；工作台不会猜测或自动转换线性值与 log2 值。</p>
+      <p class="field-help" id="data-source-help"></p>
 
-            <details class="local-helper-card"><summary class="helper-disclosure">大文件与 DIA-NN 深入检查 <span>展开本机助手 ↗</span></summary><div class="helper-body">
+            <details class="local-helper-card" id="helperCard"><summary class="helper-disclosure">大文件与 DIA-NN 深入检查 <span>展开本机助手 ↗</span></summary><div class="helper-body">
         <div class="helper-title-row">
           <div><p class="section-kicker">节点 01 · 本机文件与检查</p><h3 id="helper-heading">本机分析助手（可选）</h3></div>
           <div class="helper-status-actions"><span id="helperStatus" class="status-pill">正在检查本机分析助手</span><button class="button button-small" id="helperRefreshButton" type="button">检查连接</button></div>
@@ -90,6 +115,7 @@
         <div class="action-row helper-actions">
           <button class="button button-secondary" id="helperPickButton" type="button" disabled>从本机选择文件</button>
           <button class="button button-secondary" id="helperRegisterButton" type="button" disabled>登记并检查</button>
+          <button class="button button-secondary" id="helperRawQcButton" type="button" disabled>检查已登记原报告</button>
           <button class="button button-primary" id="helperImportButton" type="button" disabled>导入已登记报告</button>
           <button class="button button-danger hidden" id="helperCancelButton" type="button" disabled>取消本机任务</button>
           <span id="helperProgress" class="progress-copy" role="status" aria-live="polite"></span>
@@ -209,8 +235,11 @@
         </div>
       </section>
       <div class="form-grid contrast-grid" id="contrastGrid">
-        <label class="field"><span>处理组（case）</span><select id="caseGroup"><option value="">先填写组别</option></select></label>
-        <label class="field"><span>对照组（control）</span><select id="controlGroup"><option value="">先填写组别</option></select></label>
+        <label class="field"><span>分组与比较</span><select id="comparisonPlan"><option value="single">两组 · 指定处理与对照</option><option value="reference">多组 · 分别与共同对照比较</option><option value="pairs">多组 · 全部两两比较</option></select></label>
+        <label class="field hidden" id="fitScopeField"><span>多组模型</span><select id="fitScope"><option value="all">全组共享拟合与整体检验</option><option value="pairwise">每个比较单独拟合</option></select></label>
+        <p id="comparisonPlanHelp" class="field-help">每组至少两个独立生物样本。全组模型使用同一拟合做整体检验和指定比较，分别校正各个检验族。</p>
+        <label class="field" id="caseGroupField"><span>处理组（case）</span><select id="caseGroup"><option value="">先填写组别</option></select></label>
+        <label class="field" id="controlGroupField"><span>对照组（control）</span><select id="controlGroup"><option value="">先填写组别</option></select></label>
       </div>
       <div id="designAlert" class="inline-alert hidden" role="alert"></div>
     </section>
@@ -221,12 +250,12 @@
         <span class="muted-label">方法与参数会写入结果记录</span>
       </div>
       <div class="confirm-box">
-        <label class="checkbox-label"><input id="upstreamConfirmed" type="checkbox"><span>我已确认输入表的上游处理状态与矩阵尺度。</span></label>
+        <label class="checkbox-label"><input id="upstreamConfirmed" type="checkbox"><span>我已核对输入数据的类型与处理状态。</span></label>
         <p>请参考上游软件记录确认归一化与过滤。工作台不会额外重复做上游归一化；蛋白组的中位数归一化是单独的可选分析步骤。</p>
       </div>
       <p class="pipeline-intro">固定顺序：样本与重复汇总 → 归一化与缺失处理 → 差异检验 → 结果检查与导出。每个节点的推荐选项可直接使用，高级设置单独展开。</p>
       <div class="pipeline-stack">
-        <section class="pipeline-node" aria-labelledby="processing-heading">
+        <section class="pipeline-node" id="processingNode" aria-labelledby="processing-heading">
           <div class="node-title-row"><div><p class="section-kicker">节点 04 · 归一化与缺失值</p><h3 id="processing-heading">数据处理</h3></div><span class="recommended-tag">推荐：不重复归一化、不插补</span></div>
           <div class="form-grid node-controls">
             <label class="field" id="normalizationWrap"><span>归一化</span><select id="normalization"><option value="none">无额外归一化（推荐）</option><option value="median">中位数</option><option value="quantile">分位数</option></select></label>
@@ -242,7 +271,7 @@
           </details>
         </section>
         <section class="pipeline-node" id="statisticsNode" aria-labelledby="statistics-heading">
-          <div class="node-title-row"><div><p class="section-kicker">节点 05 · 差异检验</p><h3 id="statistics-heading">比较与判定</h3></div><span class="recommended-tag">推荐：limma · BH</span></div>
+          <div class="node-title-row"><div><p class="section-kicker">节点 05 · 差异检验</p><h3 id="statistics-heading">比较与判定</h3></div><span class="recommended-tag" id="methodRecommended">limma · BH</span></div>
           <div class="form-grid node-controls options-grid">
             <label class="field" id="statisticalMethodWrap"><span>统计方法</span><select id="statisticalMethod"><option value="limma">limma（推荐）</option><option value="welch">Welch t-test</option></select></label>
             <label class="field" id="pAdjustWrap"><span>多重检验校正</span><select id="pAdjust"><option value="BH">Benjamini–Hochberg（BH，推荐）</option><option value="BY">Benjamini–Yekutieli（BY）</option></select></label>
@@ -262,20 +291,26 @@
       <div id="runAlert" class="inline-alert hidden" role="alert"></div>
 
       <details class="enrichment-box" id="enrichmentOptions">
-        <summary>可选：富集分析设置</summary>
-        <p class="field-help">差异分析完成后可单独运行。选择物种并提供 GMT 基因集；不上传外部服务。</p>
+        <summary>功能富集 · ORA 与 GSEA</summary>
+        <p class="field-help">可用内置 Reactome，或导入 GO、KEGG 等 GMT 基因集。GMT 优先于内置库，成员 ID 需与输入匹配。</p>
         <div class="form-grid enrichment-grid">
-          <label class="field"><span>富集方法</span><select id="enrichmentMethod"><option value="ora">过度表示（ORA，推荐）</option><option id="rankedEnrichmentOption" value="ranked" disabled>排序富集（本机 R）</option></select></label>
-          <label class="field" id="enrichmentSpeciesWrap"><span>物种</span><select id="enrichmentSpecies"><option value="worm">C. elegans</option><option value="mouse">Mouse</option><option value="human">Human</option></select></label>
+          <label class="field"><span>富集方法</span><select id="enrichmentMethod"><option value="ora">过度表示（ORA）</option><option id="rankedEnrichmentOption" value="ranked" disabled>排序富集（GSEA）</option><option id="bothEnrichmentOption" value="both" disabled>ORA 与 GSEA</option></select></label>
+          <label class="field" id="enrichmentSpeciesWrap"><span>Reactome 物种</span><select id="enrichmentSpecies"><option value="">请选择</option><option value="worm">C. elegans</option><option value="mouse">Mouse</option><option value="human">Human</option></select></label>
+          <label class="field"><span>运行范围</span><select id="enrichmentScope"><option value="all">所有已运行的比较</option><option value="current">当前比较</option></select></label>
+          <label class="field" id="oraDirectionWrap"><span>ORA 方向</span><select id="enrichmentDirection"><option value="split">上调、下调分别检验</option><option value="up">仅上调</option><option value="down">仅下调</option><option value="pooled">合并上下调</option></select></label>
+          <label class="checkbox-label" id="oraEffectWrap"><input type="checkbox" id="oraEffectFilter"><span>ORA 也应用差异分析的 |log₂FC| 阈值</span></label>
           <label class="field file-field"><span>GMT 文件（可选）</span><input id="gmtFile" type="file" accept=".gmt,.txt,text/plain"></label>
-          <label class="field span-2"><span>或粘贴 GMT 内容</span><textarea id="gmtText" rows="4" placeholder="每行：集合名称、描述、成员基因……"></textarea></label>
-          <div class="form-grid enrichment-grid hidden span-2" id="rankedEnrichmentOptions">
-            <label class="field"><span>最小基因集大小</span><input id="enrichmentMinSize" type="number" min="5" step="1" value="5"></label>
-            <label class="field"><span>最大基因集大小</span><input id="enrichmentMaxSize" type="number" min="5" step="1" value="500"></label>
-            <label class="field"><span>随机种子</span><input id="enrichmentSeed" type="number" step="1" value="417"></label>
-          </div>
+          <details class="span-2"><summary>粘贴 GMT 或调整集合大小</summary>
+            <label class="field"><span>GMT 内容</span><textarea id="gmtText" rows="4" placeholder="每行：集合名称、描述、成员基因……"></textarea></label>
+            <div class="form-grid enrichment-grid">
+              <label class="field"><span>集合最小大小</span><input id="enrichmentMinSize" type="number" min="1" step="1" value="10"></label>
+              <label class="field"><span>集合最大大小</span><input id="enrichmentMaxSize" type="number" min="1" step="1" value="500"></label>
+              <label class="field hidden" id="rankedEnrichmentOptions"><span>GSEA 随机种子</span><input id="enrichmentSeed" type="number" step="1" value="417"></label>
+            </div>
+          </details>
         </div>
-        <button class="button button-secondary" id="enrichButton" type="button" disabled>运行富集分析</button>
+        <div class="action-row"><button class="button button-secondary" id="enrichButton" type="button" disabled>运行富集分析</button>
+          <label class="checkbox-label"><input type="checkbox" id="enrichAfterRun"><span>差异比较完成后自动运行富集</span></label></div>
         <span id="enrichmentStatus" class="progress-copy" role="status" aria-live="polite"></span>
       </details>
     </section>
@@ -285,21 +320,38 @@
         <div><p class="section-kicker">结果 · 本地分析</p><h2 id="results-heading">质量检查与差异结果</h2></div>
         <div class="action-row compact-actions">
           <button class="button button-secondary" id="openStudioButton" type="button">打开制图工作室 ↗</button>
-          <button class="button button-secondary" id="downloadHtmlButton" type="button">下载 HTML 报告</button>
-          <button class="button button-primary" id="downloadZipButton" type="button">下载完整结果包</button>
+          <button class="button button-primary" id="downloadHtmlButton" type="button">下载蛋白组 HTML</button>
+          <button class="button button-secondary" id="downloadZipButton" type="button">下载完整结果包</button>
         </div>
       </div>
+      <div id="comparisonResultControls" class="comparison-result hidden">
+        <label class="field"><span>查看比较</span><select id="resultComparison"></select></label>
+        <div id="comparisonOverview"></div>
+      </div>
+      <section class="result-block omnibus-block hidden" id="omnibusBlock" aria-labelledby="omnibusHeading">
+        <div class="subheading"><div><h3 id="omnibusHeading">多组整体检验</h3><p id="omnibusStatus" class="field-help"></p></div><button id="downloadOmnibus" class="button button-small" type="button">下载整体检验 TSV</button></div>
+        <div id="omnibusTable"></div>
+      </section>
       <p id="resultOverview" class="result-overview"></p><div id="resultMetrics" class="result-metrics"></div>
       <details class="methods-box"><summary>查看方法、版本与完整筛选记录</summary>
         <div id="methodSummary" class="method-summary"></div>
       </details>
       <div id="resultWarnings" class="warning-panel hidden" role="status" aria-live="polite"></div>
       <section class="result-block" aria-labelledby="qc-heading">
-        <div class="subheading"><div><p class="section-kicker">样本 QC</p><h3 id="qc-heading">数据分布与样本关系</h3></div></div>
+        <div class="subheading"><div><h3 id="qc-heading">定量矩阵质控</h3></div></div>
         <details class="qc-table-details"><summary>查看逐样本 QC 数值</summary><div class="table-wrap"><table><thead><tr><th>样本</th><th>组别</th><th>检测特征数</th><th>缺失比例</th><th>中位数</th><th>技术重复 CV 中位数</th></tr></thead><tbody id="qcRows"></tbody></table></div></details>
-        <div class="chart-grid"><figure class="chart-card chart-wide"><figcaption><span>样本观测与缺失</span><span class="chart-actions"><button data-chart="missingness" data-format="svg">SVG</button><button data-chart="missingness" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="missingnessChart"></div></figure>
-          <figure class="chart-card"><figcaption><span>样本相关性</span><span class="chart-actions"><button data-chart="correlation" data-format="svg">SVG</button><button data-chart="correlation" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="correlationChart"></div></figure>
-          <figure class="chart-card"><figcaption><span>PCA</span><span class="chart-actions"><button data-chart="pca" data-format="svg">SVG</button><button data-chart="pca" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="pcaChart"></div></figure>
+        <div class="plot-options">
+          <label class="checkbox-label"><input type="checkbox" id="pcaEllipses" checked><span>PCA 分组椭圆</span></label>
+          <label class="checkbox-label"><input type="checkbox" id="pcaLabels" checked><span>PCA 样本标注</span></label>
+          <label class="field hidden" id="pcaFeaturesField"><span>PCA 特征</span><select id="pcaFeatures"><option value="all">全部可用</option><option value="variable">高变异前 500</option></select></label>
+          <label class="checkbox-label"><input type="checkbox" id="correlationCluster" checked><span>相关性聚类树</span></label>
+          <label class="field hidden" id="correlationMethodField"><span>样本相关</span><select id="correlationMethod"><option value="pearson">Pearson r</option><option value="spearman">Spearman ρ</option></select></label>
+          <label class="field"><span>相关性色标</span><select id="correlationScale"><option value="data">按数据范围</option><option value="full">固定 −1 到 1</option></select></label>
+        </div>
+        <div class="chart-grid">
+          <figure class="chart-card chart-wide research-pca"><figcaption><span>PCA</span><span class="chart-actions"><button data-chart="pca" data-format="svg">SVG</button><button data-chart="pca" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="pcaChart"></div></figure>
+        <figure class="chart-card chart-wide"><figcaption><span>样本观测与缺失</span><span class="chart-actions"><button data-chart="missingness" data-format="svg">SVG</button><button data-chart="missingness" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="missingnessChart"></div></figure>
+          <figure class="chart-card chart-wide research-correlation"><figcaption><span>样本相关性</span><span class="chart-actions"><button data-chart="correlation" data-format="svg">SVG</button><button data-chart="correlation" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="correlationChart"></div></figure>
           <figure class="chart-card chart-wide"><figcaption><span>样本分布</span><span class="chart-actions"><button data-chart="distributions" data-format="svg">SVG</button><button data-chart="distributions" data-format="png">PNG</button></span></figcaption><div class="chart-frame" id="distributionChart"></div></figure>
         </div>
       </section>
@@ -308,8 +360,12 @@
         <div class="subheading"><div><p class="section-kicker" id="diffKicker">差异分析</p><h3 id="diff-heading">比较与目标 feature</h3></div></div>
         <div class="form-grid result-controls">
           <label class="field"><span>热图特征数</span><select id="heatmapRows"><option value="10">10 个</option><option value="20">20 个</option><option value="40" selected>40 个</option><option value="80">80 个</option></select></label>
+          <label class="field" id="heatmapFeatureField"><span>热图特征选择</span><select id="heatmapFeatures"><option value="significant">达到查看阈值</option><option value="ranked">按证据排名</option><option value="omnibus" disabled>整体检验排名</option></select></label>
+          <label class="field" id="heatmapScopeField"><span>热图样本</span><select id="heatmapScope"><option value="comparison">当前比较的两组</option><option value="all">全部样本组</option></select></label>
+          <label class="checkbox-label"><input type="checkbox" id="heatmapCluster" checked><span>聚类排列热图行</span></label>
+          <label class="checkbox-label" id="volcanoLabelsField"><input type="checkbox" id="volcanoLabels" checked><span>标注火山图代表特征</span></label>
           <label class="field" id="viewMetricWrap"><span>查看显著性依据</span><select id="viewMetric"><option value="FDR">FDR</option><option value="PValue">P value</option></select></label>
-          <label class="field slider-field" id="viewThresholdWrap"><span>查看阈值 <output id="viewThresholdLabel" for="viewThreshold">≤ 0.050</output></span><input id="viewThreshold" type="range" min="0.0001" max="0.2" step="0.0001" value="0.05"></label>
+          <label class="field slider-field" id="viewThresholdWrap"><span>查看阈值 <output id="viewThresholdLabel" for="viewThreshold">≤ 0.050</output></span><input id="viewThreshold" type="range" min="0.0001" max="1" step="0.0001" value="0.05"></label>
           <label class="field"><span id="targetFeatureLabel">查找 feature</span><input id="targetFeature" type="search" list="featureOptions" placeholder="输入或选择 ID"><datalist id="featureOptions"></datalist></label>
           <label class="field"><span id="tableSearchLabel">搜索结果表</span><input id="tableSearch" type="search" placeholder="按 feature ID 搜索"></label>
         </div>
@@ -332,12 +388,14 @@
         <div class="table-wrap result-table-wrap"><table class="result-table"><thead><tr><th id="diffFeatureHead">蛋白组 / 基因 ID</th><th id="diffLogFCHead">log2FC</th><th id="diffPValueHead">P value</th><th id="diffFdrHead">FDR</th><th id="diffStatusHead">状态</th><th id="diffCaseNHead">Case n</th><th id="diffControlNHead">Control n</th></tr></thead><tbody id="differentialRows"></tbody></table></div>
       </section>
 
-      <section class="result-block hidden" id="enrichmentResultsBlock" aria-labelledby="enrichment-results-heading">
-        <div class="subheading"><div><p class="section-kicker">富集结果</p><h3 id="enrichment-results-heading">基因集富集</h3></div></div>
-        <div class="table-wrap"><table><thead><tr><th id="enrichmentSetHead">集合</th><th id="enrichmentDescriptionHead">描述</th><th id="enrichmentOverlapHead">命中数</th><th id="enrichmentScoreHead">富集分数</th><th id="enrichmentFdrHead">FDR</th><th id="enrichmentLeadingEdgeHead" class="hidden">Leading edge</th></tr></thead><tbody id="enrichmentRows"></tbody></table></div>
+      <section class="result-block" id="enrichmentResultsBlock" aria-labelledby="enrichment-results-heading">
+        <div class="subheading"><div><h3 id="enrichment-results-heading">功能富集</h3><p id="enrichmentResultSummary" class="field-help"></p></div>
+          <div class="action-row compact-actions"><button class="button button-small" id="openEnrichmentSettings" type="button">配置并运行</button><button class="button button-small" id="downloadEnrichment" type="button" disabled>下载当前比较 TSV</button></div></div>
+        <div id="enrichmentPanels"></div>
       </section>
       <div id="resultAlert" class="inline-alert hidden" role="status"></div>
     </section>
+    </div>
   <footer class="page-footer"><span>ExperiAnalysis · by ExperiTome · v0.2.0</span><span>数据由浏览器本地处理；结果需结合实验设计与原始记录复核。</span></footer>
   </main>
   <dialog id="figureStudio" class="figure-studio" aria-labelledby="studioTitle">
@@ -350,6 +408,19 @@
     <div class="studio-export"><button type="button" class="button button-primary" id="studioPng">下载 PNG</button><button type="button" class="button button-secondary" id="studioSvg">下载 SVG</button><button type="button" class="button button-secondary" id="allFiguresButton">打包全部图形 SVG</button></div>
     <p class="field-help">SVG 保留矢量文字与图形。样式设置不改变分析数值；查看阈值与所选目标沿用结果页。</p></form></div>
   </dialog>
-  <script type="module" src="./ui.mjs"></script>
+  <script type="module">
+    const url = new URL(location.href);
+    if (url.searchParams.get('view') === 'plot') {
+      url.pathname = url.pathname.replace(/[^/]*$/, 'plot.html');
+      url.searchParams.delete('view');
+      location.replace(url);
+    } else {
+      await import('./ui.mjs');
+      const {drawPca} = await import('./charts.mjs');
+      const samples = ['A1','A2','A3','B1','B2','B3'];
+      const design = samples.map((sample,i) => ({sample,group:i<3?'Group 1':'Group 2'}));
+      drawPca(document.getElementById('galleryPca'), {scores:[[-2,1],[-1.4,.5],[-1.8,.2],[1.2,-.5],[1.7,-.3],[1.5,-.9]]}, samples, design, {labels:false,title:'PCA'});
+    }
+  </script>
 </body>
 </html>

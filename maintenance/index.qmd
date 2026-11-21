@@ -3,7 +3,7 @@ title: "总维护日志与概述"
 description: "整个Protocol库的当前状态、每轮维护和剩余工作。"
 ---
 
-主站公开版 v0.4.0 于 2026-10-25 上线；2026-10-27 按明确授权发布 Atlas 映射与界面更新。
+当前公开版v0.4.0已于2026-10-25上线。本地为维护主本；后续变更在明确发布指令后更新线上。
 
 ## 当前概述
 
@@ -19,8 +19,14 @@ description: "整个Protocol库的当前状态、每轮维护和剩余工作。"
 
 | 日期 / 编号 | 主题及整体变化 | 检查与发布状态 |
 |---|---|---|
-| 2026-11-11<br>MAINT-20261111-01 | [ExperiProtocol 品牌与工作台修订](entries/2026-11-11-01-experiprotocol-and-workbench.qmd)<br>总站恢复 E 标志，ExperiProtocol 使用书页标志，更新两个浏览器工具。 | Analysis 39 项测试及 10 项本机助手测试通过，Atlas 63 项测试、类型检查与构建通过。 |
-| 2026-10-27<br>MAINT-20261027-01 | [ExperiAtlas 映射证据、完整方法矩阵与界面更新](entries/2026-10-27-01-atlas-mapping.qmd)<br>基因／蛋白输入路线、直接关系矩阵与反向名单、质量与审校标记、完整九／十方法对照及清爽操作区。 | 63 项应用测试、类型和静态构建通过；方法包 256 分片 13,036,845 bytes 逐项核验。固定公共参考快照不变；发布后另行核验线上文件与行为。 |
+| 2026-11-21<br>MAINT-20261121-02 | [发布总站与三个工作区修订](entries/2026-11-21-02-website-release.qmd)<br>发布本轮首页、实验路线、数据查询界面及组学分析与单项作图更新。 | 公开版文件清单、浏览器资源校验及站点部署检查。<br>Authorized for publication |
+| 2026-11-21<br>MAINT-20261121-01 | [总站入口与实验路线导航](entries/2026-11-21-01-protocol-routes.qmd)<br>恢复总站主图，统一工作区名称；方法库以实验路线为入口，新增培养与 CRISPR 资料。 | 来源核对、目录与链接检查及本地网页预览。<br>Local review |
+| 2026-11-20<br>MAINT-20261120-01 | [全站阅读界面与单项作图](entries/2026-11-20-01-reader-and-figures.qmd)<br>整理常规制样入口与实验页面，统一总站、Atlas、Analysis 和离线报告的界面，并增加独立作图入口。 | 常规制样文档结构、科研图形与浏览器导出。<br>Local review |
+| 2026-11-18<br>MAINT-20261118-03 | [三组学原始质控与离线报告](entries/2026-11-18-03-source-qc-workspaces.qmd)<br>独立基因组、转录组和蛋白组入口，补齐原始与上游质控，统一报告下载与科学图形。 | 核查合成示例、原始与上游质控读入、真实数据报告、离线附件和本地站点。<br>Local review |
+| 2026-11-18<br>MAINT-20261118-02 | [分析图形与组别比较](entries/2026-11-18-02-analysis-figures.qmd)<br>精简并放大英文图形样式，提供通用合成示例。新增全组整体检验与按方向的通路富集。 | 44 项 JavaScript 与 10 项本机助手回归，运行库清单校验，原生 R 与纯浏览器模型，报告与图形导出核对。<br>Local review |
+| 2026-11-18<br>MAINT-20261118-01 | [多组学工作台与站点界面统一](entries/2026-11-18-01-multiomics-workspace.qmd)<br>统一总站、协议库、Atlas 和 Analysis 的配色与交互。Analysis 新增基因组结果入口、多组比较与单文件 HTML 报告。 | Analysis 44 项 JavaScript、10 项本机助手测试和 130 个运行库文件校验通过。Atlas 63 项测试、类型检查与两种构建通过。本地 131 页通过链接检查，浏览器复核三种组学报告、PCA 椭圆和 Atlas 同源方法矩阵。<br>Local review |
+| 2026-11-11<br>MAINT-20261111-01 | [ExperiProtocol 品牌与工作台修订](entries/2026-11-11-01-experiprotocol-and-workbench.qmd)<br>总站恢复 E 标志，实验方法入口以书页标志和 ExperiProtocol 名称呈现。更新 ExperiAtlas 与 ExperiAnalysis 浏览器工作台。 | Analysis 39 项 JavaScript 测试、10 项本机助手测试和 130 个运行库文件校验通过，浏览器合成示例可下载 SVG。Atlas 63 项测试、类型检查和静态构建通过。126 个公开页面通过检查，256 个同源方法分片完整。390 像素浏览器检查和 16 项公开地址核验通过。<br>Published via GitHub Pages. Commit c842e6cfe8eec38e395c17edb26478962268d831, Actions 42961615817 succeeded. |
+| 2026-10-29<br>MAINT-20261029-01 | [母工作区文档与本地 Analysis 图形维护](entries/2026-10-29-01-workspace-review-and-local-analysis-charts.qmd)<br>整理在用目录与版本说明，升级Analysis与Atlas工作区视觉，新增制图工作室、观测点和缺失率图，并设计三套独立SVG标志。 | Analysis 39项JavaScript测试、10项本机助手测试及130个运行库文件检查通过；合成LFQ生成8类图，实际PNG/SVG/ZIP与HTML导出通过；390px布局无全页横向溢出。Atlas类型检查与静态构建通过。网站维护及协议文档检查通过。<br>Local review complete; public site unchanged; no publication or commit. |
 | 2026-10-25<br>MAINT-20261025-01 | [ExperiAnalysis、Atlas整合与作者页正式上线](entries/2026-10-25-01-public-analysis-profile.qmd)<br>按维护者明确授权发布ExperiTome v0.4.0，接入ExperiAnalysis v0.2.0浏览器工作台、独立本机助手下载、中英文作者页与Atlas目标ID入口；保留私有源码、原始数据和既有参考快照边界。 | 32项Analysis测试、10项本机API、51项Atlas测试与类型检查、6项主站前端和5项API测试通过；124页公开链接无错，19份受保护文件不变。4096参考分片及151项在线分析资源指纹一致。线上LFQ limma、RNA edgeR、Atlas Snapin查询和双语作者页通过；助手匿名下载58213908字节、CRC/SHA一致。整站940336522字节。<br>ExperiTome v0.4.0 deployed; Analysis v0.2.0 and companion published; commit 98839df; Actions 40181617670 success; source repositories remain private |
 | 2026-10-24<br>MAINT-20261024-02 | [ExperiTome母工作区、分析节点与作者页整合](entries/2026-10-24-02-experitome-workspace-nodes.qmd)<br>四项目迁入ExperiTome，保留独立仓库；清理已核验Atlas中间文件约7.36GiB；ExperiAnalysis升级为节点可选的本机/浏览器流程，加入DIA-NN报告、XIC与作者页。 | 四目录搬移，5仓库HEAD/状态及82原始资料指纹一致；Atlas4096分片及9项查询通过，清理256中间文件7898835280分配字节。32项JS、10项本机API、R节点/RNA回归、16项源报告重放、3份真实报告、4764万行XIC及24Run的first-pass覆盖检查通过。浏览器真实420MiB报告/样本表/模型、Welch/BY、MinProb显示范围、设置恢复和29文件ZIP校验通过。19份受保护文件不变；17条日志/协议/分析/作者资料检查通过；124页223文件链接检查无错。 Atlas新增入口后51项测试、类型/静态构建通过；浏览器预填ID及实际查询通过，RNA counts和表达探索入口通过。<br>local v0.2.0 review; private Analysis 3d90f7e and Atlas a2d0c03 synchronized; GitHub CI 40103834004 success; main v0.3.1 unchanged; no public deployment |
 | 2026-10-24<br>MAINT-20261024-01 | [ExperiAnalysis独立浏览器工作台与本地核验](entries/2026-10-24-01-experianalysis.qmd)<br>实现独立ExperiAnalysis v0.1.0，支持LFQ、基础RNA counts和表达探索；完成浏览器与原生R核验、500万行导入及工作区分离，私有GitHub仓库同步。 | 独立项目30项测试、130文件96023817字节运行库指纹、LFQ/RNA数值核对、三模式ZIP/Parquet/PNG/GMT浏览器流程通过；500万行仅导入压力检查通过。16条维护记录、6项分析入口和协议文档结构检查通过；19份受保护文件不变。2271归档文件SHA一致；GitHub Actions39990405727成功。<br>ExperiAnalysis v0.1.0 private GitHub main 40fb515 synchronized and CI passed; independent local preview; bootstrap archived; no public deployment |

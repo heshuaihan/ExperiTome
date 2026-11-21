@@ -1,0 +1,12 @@
+---
+title: "总站入口与实验路线导航"
+maintenance_id: "MAINT-20261121-01"
+date: "2026-11-21"
+search: false
+---
+
+恢复总站主图，更新 Atlas 与 Analysis 的工作区说明。方法库首页按实验路线组织，样品状态索引迁入蛋白质组制样子页。既有制样方法沿用原版本。
+
+新增[线虫培养](../../protocols/worm/culture.qmd)和[线虫 CRISPR 与品系鉴定](../../protocols/worm/crispr.qmd)两篇资料。培养用本地 NGM 记录与 WormBook 对照；CRISPR 依据本地 Cas9 蛋白法及公开的线虫荧光标记研究。两页均属资料整理，本次未开展实验验证。
+
+本地预览使用总站共用导航；检查项目包括页面入口、图片加载、站内链接与移动端排版。

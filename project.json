@@ -309,9 +309,10 @@
   "logo_generated_on": "2026-10-19",
   "release_authorized_on": "2026-10-25",
   "last_published_version": "0.4.0",
-  "last_published_commit": "98839dfdc40d413cd2d2769ef02d9f2078b2ef62",
-  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/40181617670",
+  "last_published_commit": "ac18366a1eb87fbea70b389ae309f921366ad2b6",
+  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/40182082211",
   "last_publication_date": "2026-10-25",
   "experiatlas_url": "https://heshuaihan.github.io/ExperiTome/atlas/",
-  "experianalysis_url": "https://heshuaihan.github.io/ExperiTome/analysis/app/"
+  "experianalysis_url": "https://heshuaihan.github.io/ExperiTome/analysis/app/",
+  "last_payload_commit": "98839dfdc40d413cd2d2769ef02d9f2078b2ef62"
 }
