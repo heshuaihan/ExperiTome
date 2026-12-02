@@ -62,6 +62,8 @@ body-classes: "protocol-detail"
 ::: {.protocol-step #step-3}
 ### [3]{.step-number} 运行对照并保存胶图
 
+若本次瓶签为生工 B500352，可打开 [DNA Marker 条带图](../../tools/markers.qmd#sangon-b500352) 核对各带大小。
+
 同时跑亲本、候选、无模板和需要的裂解空白。保留完整泳道、ladder 和预期大小表。亲本不出正确条带或空白出现条带时，先排查引物、酶和污染；异常带独立核对，暂不报 KO。
 :::
 

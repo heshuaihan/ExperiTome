@@ -1,0 +1,53 @@
+---
+title: "科研示意图画布"
+subtitle: "ExperiVisualization"
+description: "组合开放的科研矢量素材，添加文字和箭头，导出附有素材来源的 SVG。"
+body-classes: "viz-workspace"
+toc: false
+format:
+  html:
+    css: [../assets/experivisualization/workspace.css, ../assets/figure-composer/composer.css]
+---
+
+[浏览素材及原图](elements.qmd) · [打开 TurboID 设计模板](schematic.qmd)
+
+```{=html}
+<div id="figure-composer" class="figure-composer">
+  <div class="fc-add">
+    <label>查找素材<input type="search" id="fc-search" placeholder="名称、英文或类别"></label>
+    <label>选择素材<select id="fc-icon"></select></label>
+    <button id="fc-add-icon" class="viz-primary" type="button">放入画布</button>
+  </div>
+  <div class="fc-tools">
+    <button id="fc-text" type="button">添加文字</button><button id="fc-arrow" type="button">添加箭头</button>
+    <button id="fc-undo" type="button" disabled>撤销</button>
+  </div>
+  <div class="fc-sheet">
+    <svg id="fc-stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" aria-label="示意图画布"></svg>
+    <p id="fc-empty">从上方选一个素材开始，也可以先加一行文字。</p>
+  </div>
+  <p class="fc-caption">可拖动图中对象，也可在下方调整位置。数值按 900 × 520 的画布坐标填写。</p>
+  <fieldset id="fc-selection" disabled>
+    <legend>调整对象</legend>
+    <div class="fc-fields">
+      <label>对象<select id="fc-layer"></select></label>
+      <label>中心 X<input id="fc-x" type="number" min="0" max="900" step="1"></label>
+      <label>中心 Y<input id="fc-y" type="number" min="0" max="520" step="1"></label>
+      <label><span id="fc-size-label">大小</span><input id="fc-size" type="number" min="8" max="500" step="1"></label>
+      <label>旋转角度<input id="fc-rotation" type="number" min="-180" max="180" step="1"></label>
+      <label id="fc-content-label" hidden>标签文字<input id="fc-content" type="text" maxlength="80"></label>
+    </div>
+    <div class="fc-tools"><button id="fc-up" type="button">移到最前</button><button id="fc-remove" type="button">移除选中对象</button></div>
+  </fieldset>
+  <div class="fc-tools">
+    <button id="fc-save" type="button" class="viz-primary" disabled>导出可编辑 SVG</button>
+    <button id="fc-open" type="button">重开导出的图</button><input id="fc-file" type="file" accept=".svg,image/svg+xml" hidden>
+  </div>
+  <details id="fc-credit-box" hidden><summary>素材署名与来源</summary><pre id="fc-credits"></pre><button id="fc-copy" type="button">复制署名</button></details>
+  <p id="fc-status" role="status" aria-live="polite"></p>
+</div>
+<script src="../assets/scientific-elements/catalog.js" defer></script>
+<script src="../assets/figure-composer/composer.js" defer></script>
+```
+
+导出的 SVG 内嵌原始矢量素材和逐项署名。保留此文件即可在本站重新打开，调整对象、箭头和文字。发表时可将“素材署名与来源”中的文字随图附上。

@@ -63,6 +63,8 @@ body-classes: "library-home protocol-home"
 
 ::: {.module-actions}
 [试剂与货号](../materials/index.qmd)
+[配液、稀释与分装计算](../tools/calculators.qmd)
+[DNA 与蛋白 Marker 图卡](../tools/markers.qmd)
 [配液](../materials/buffers/index.qmd)
 [仪器设置](../instruments/index.qmd)
 [编写标准与模板](../standards/index.qmd)

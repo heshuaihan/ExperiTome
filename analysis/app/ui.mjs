@@ -1831,6 +1831,7 @@ function selectResultComparison() {
   if (!entry) return;
   state.results = entry.result;
   state.analysisOptions = entry.result.options;
+  $('volcanoTransferStatus').textContent = '';
 }
 
 function renderResults() {
@@ -1939,7 +1940,7 @@ function csvCell(value) {
   const text = typeof value === 'object' ? JSON.stringify(value) : String(value);
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
-function serializeTable(rows, delimiter) {
+function serializeTable(rows, delimiter, includeAllColumns = false) {
   if (activeMode() === 'expression') {
     const columns = ['id', 'analysis_note'];
     const lines = [columns.map(csvCell).join(delimiter)];
@@ -1950,9 +1951,14 @@ function serializeTable(rows, delimiter) {
     return `\uFEFF${lines.join('\r\n')}`;
   }
   const columns = ['id', 'logFC', 'PValue', 'FDR', 'status', 'nCase', 'nControl'];
+  if (includeAllColumns) {
+    const allKeys = new Set(rows.flatMap(row => Object.keys(row)));
+    for (const key of allKeys) if (!columns.includes(key)) columns.push(key);
+  }
   const lines = [columns.map(csvCell).join(delimiter)];
   for (const row of rows) {
     const output = {
+      ...(includeAllColumns ? row : {}),
       id: row.id ?? row.featureId,
       logFC: row.logFC ?? row.log2FC,
       PValue: row.PValue ?? row.pValue ?? row.pvalue,
@@ -1964,6 +1970,51 @@ function serializeTable(rows, delimiter) {
     lines.push(columns.map((key) => csvCell(output[key])).join(delimiter));
   }
   return `\uFEFF${lines.join('\r\n')}`;
+}
+
+function editFullVolcano() {
+  const notice = $('volcanoTransferStatus');
+  const rows = differentialRecords();
+  if (activeMode() === 'expression' || !rows.length) {
+    notice.textContent = '请先完成差异分析，并选定一个比较。';
+    return;
+  }
+  if (!['https:', 'http:'].includes(location.protocol)) {
+    notice.textContent = '请从站点或本地工作台服务打开此页面，或导出差异表后手动载入绘图室。';
+    return;
+  }
+  const destination = /\/analysis\/app\/(?:index\.html)?$/.test(location.pathname)
+    ? '../../visualization/plot.html' : './plot.html';
+  const url = new URL(destination, location.href);
+  url.searchParams.set('kind', 'volcano');
+  url.hash = 'analysis-result';
+  const tab = window.open(url.href, '_blank');
+  if (!tab) {
+    notice.textContent = '浏览器阻止了新标签页。请允许此站点打开新标签页，或导出差异表后手动载入。';
+    return;
+  }
+  const {metric, threshold, lfcThreshold, target, labels} = currentView();
+  const comparison = comparisonTitle(state.results) || $('resultComparison').selectedOptions[0]?.textContent || '当前比较';
+  const payload = {table: serializeTable(rows, ',', true), comparison, metric, threshold, lfcThreshold, target, labels};
+  notice.textContent = '正在打开绘图室…';
+  const timeout = window.setTimeout(() => {
+    window.removeEventListener('message', deliver);
+    notice.textContent = '绘图室未连接。请从本站或同一个本地服务重试，也可以导出结果表后载入。';
+  }, 25000);
+  // A private return port belongs to this page instance, even if the other tab navigates later.
+  function deliver(event) {
+    if (event.origin !== url.origin || event.source !== tab || event.data !== 'experitome:volcano-ready' || !event.ports[0]) return;
+    try {
+      if (tab.location.pathname !== url.pathname || tab.location.hash !== url.hash) return;
+    } catch { return; } // The opened tab may already have left this origin.
+    window.removeEventListener('message', deliver);
+    clearTimeout(timeout);
+    const port = event.ports[0];
+    port.postMessage(payload);
+    port.close();
+    notice.textContent = '已传递「' + comparison + '」的完整差异表，共 ' + rows.length + ' 行。';
+  }
+  window.addEventListener('message', deliver);
 }
 
 function saveBlob(blob, filename) {
@@ -2196,6 +2247,7 @@ function initializeWorkspace() {
   },{passive:true});
 
   $('openStudioButton').addEventListener('click',()=>openStudio());
+  $('editFullVolcano').addEventListener('click',editFullVolcano);
   $('closeStudioButton').addEventListener('click',()=>$('figureStudio').close());
   $('studioForm').addEventListener('submit',event=>event.preventDefault());
   $('studioChart').addEventListener('change',()=>{$('studioTitleInput').value=figureTitles[$('studioChart').value]||'';renderStudio();});

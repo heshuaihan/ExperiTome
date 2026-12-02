@@ -1,0 +1,43 @@
+---
+title: "配液与分装计算器"
+description: "按质量、摩尔浓度和溶液终体积换算，计算母液取用体积及分装余量。"
+toc: false
+format:
+  html:
+    css: ../assets/bench-calculators/calculators.css
+---
+
+[实验小工具](index.qmd) · [常用配液记录](../materials/buffers/index.qmd)
+
+~~~{=html}
+<div class="bench-calc" data-bench-calc>
+  <nav class="bc-modes" aria-label="计算项目">
+    <a href="#molar" id="molar">摩尔浓度配液</a>
+    <a href="#mass" id="mass">质量浓度配液</a>
+    <a href="#dilution" id="dilution">母液稀释</a>
+    <a href="#aliquot" id="aliquot">分装与余量</a>
+  </nav>
+  <noscript>请启用浏览器 JavaScript 进行单位换算。摩尔浓度等于溶质的物质的量除以溶液终体积，质量浓度等于溶质质量除以溶液终体积。</noscript>
+  <section class="bc-card" aria-labelledby="bc-title" hidden>
+    <header class="bc-intro"><h2 id="bc-title"></h2><p id="bc-help"></p></header>
+    <div class="bc-work">
+      <div class="bc-editor">
+        <div id="bc-options"></div>
+        <div id="bc-fields"></div>
+        <button type="button" class="bc-link" id="bc-example">填入核对示例</button>
+        <button type="button" class="bc-link" id="bc-clear">清空数值</button>
+      </div>
+      <div class="bc-result">
+        <div id="bc-answer" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div id="bc-output-unit"></div>
+        <p class="bc-formula" id="bc-formula"></p>
+        <button type="button" class="bc-copy" id="bc-copy" disabled>复制计算记录</button>
+        <span id="bc-copy-status" role="status"></span>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../assets/bench-calculators/calculators.js" defer></script>
+~~~
+
+终体积指配制后整份溶液的体积。计算结果最多显示 12 位有效数字，实际取用精度由天平、移液器和量具决定。浓度定义见 [IUPAC Gold Book](https://goldbook.iupac.org/terms/view/C01222.html)。

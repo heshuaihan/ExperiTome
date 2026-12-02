@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">ExperiVisualization</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 20h40v51H11z" fill="#f2e4eb" stroke="#934263" stroke-width="5"/>
+    <path d="M28 30h52v50H28z" fill="#fffafa" stroke="#713249" stroke-width="5"/>
+    <path d="M39 40v29h32" stroke="#986d7c" stroke-width="3.5"/>
+    <path d="M43 60l8-11 8 6 10-13" stroke="#934263" stroke-width="4"/>
+  </g>
+  <g fill="#ce90a9" stroke="#773750" stroke-width="2">
+    <circle cx="43" cy="60" r="3"/><circle cx="51" cy="49" r="3"/><circle cx="59" cy="55" r="3"/><circle cx="69" cy="42" r="3"/>
+  </g>
+</svg>

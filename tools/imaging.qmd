@@ -1,0 +1,65 @@
+---
+title: "显微标尺与像素标定"
+description: "用采集记录或已知参考距离标定显微图片，导出带标尺的 PNG，并换算视野和矩形 ROI 的实际尺寸。"
+toc: false
+format:
+  html:
+    css: ../assets/imaging-tools/imaging.css
+---
+
+[ExperiImage 图像判读](../image/index.qmd) · [ExperiTool 实验小工具](index.qmd)
+
+~~~{=html}
+<div class="im-tools" id="im-tools">
+  <noscript>请启用 JavaScript 读取本地图片并绘制标尺。</noscript>
+  <section class="im-panel" aria-labelledby="im-image-title">
+    <h2 id="im-image-title">选择一张图片</h2>
+    <p>打开 PNG、JPEG 或单页未压缩灰度 TIFF。图片只在当前浏览器中处理。CZI、多层或多通道图像请先导出目标平面，并保留该平面的像素尺寸。</p>
+    <div class="im-actions"><label class="im-file">本地图片<input type="file" id="im-file" accept=".png,.jpg,.jpeg,.tif,.tiff,image/png,image/jpeg,image/tiff"></label>
+      <button type="button" id="im-example">试用合成刻度尺</button></div>
+    <div id="im-file-info" class="im-meta" role="status">尚未选择图片</div>
+  </section>
+  <div class="im-work">
+    <section class="im-panel im-editor" aria-labelledby="im-cal-title">
+      <h2 id="im-cal-title">空间标定</h2>
+      <label>横向（X）标定方式<select id="im-mode"><option value="direct">输入已知像素尺寸</option><option value="reference">用参考距离换算</option></select></label>
+      <div id="im-direct"><label>横向像素尺寸（µm/px）<input type="number" step="any" min="0" id="im-sx" placeholder="采集或导出记录中的 X"></label></div>
+      <div id="im-reference" hidden>
+        <label>已知的水平距离（µm）<input type="number" step="any" min="0" id="im-distance"></label>
+        <label>对应的水平跨度（px）<input type="number" step="any" min="0" id="im-span"></label>
+        <button type="button" id="im-pick" disabled>在图上选两个刻线位置</button>
+        <p class="im-hint" id="im-pick-hint" role="status">使用同一水平标尺的两条刻线，也可直接填入像素跨度。</p>
+      </div>
+      <label>纵向（Y）像素尺寸<select id="im-y-mode"><option value="unknown">仅知道横向标定</option><option value="square">已确认方形像素，Y 等于 X</option><option value="separate">单独输入纵向像素尺寸</option></select></label>
+      <label id="im-y-field" hidden>纵向像素尺寸（µm/px）<input type="number" step="any" min="0" id="im-sy"></label>
+      <label>标定来源 <span class="im-optional">选填</span><input id="im-provenance" type="text" maxlength="180" placeholder="如原始文件名及元数据字段、校准片编号"></label>
+      <p class="im-hint">填写当前导出图片的像素尺寸。缩放或非等比拉伸后，须按新图的横纵比例重新标定。</p>
+      <h2>标尺样式</h2>
+      <label>标尺长度（µm）<input id="im-length" type="number" step="any" min="0" value="10"></label>
+      <div class="im-pair">
+        <label>位置<select id="im-position"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></label>
+        <label>颜色<select id="im-color"><option value="white">白色</option><option value="black">黑色</option></select></label>
+      </div>
+    </section>
+    <section class="im-panel im-preview" aria-labelledby="im-preview-title">
+      <h2 id="im-preview-title">标尺预览</h2>
+      <button type="button" id="im-zoom" aria-pressed="false" disabled>原像素预览</button>
+      <div class="im-stage" id="im-stage"><p id="im-empty">选择图片，或试用刻线间距已知的合成图。</p><canvas id="im-canvas" width="1" height="1" aria-label="图片和标尺预览" hidden></canvas></div>
+      <p id="im-result" class="im-result" role="status" aria-live="polite"></p>
+      <div class="im-actions"><button type="button" id="im-export" disabled>导出标尺 PNG</button><button type="button" id="im-record" disabled>下载标定记录</button></div>
+      <p class="im-hint">PNG 保持导入图的像素宽高，保存为新的 8 位显示副本。保留原图用于强度测量；可另存标定记录，与副本一同归档。</p>
+      <div id="im-save-status" role="status" class="im-meta"></div>
+    </section>
+  </div>
+  <section class="im-panel" aria-labelledby="im-size-title">
+    <h2 id="im-size-title">视野与矩形 ROI</h2>
+    <p id="im-fov" class="im-result">读入图片并填写标定后可查看视野。</p>
+    <div class="im-pair"><label>ROI 宽度（px）<input type="number" min="1" step="1" id="im-roi-w"></label><label>ROI 高度（px）<input type="number" min="1" step="1" id="im-roi-h"></label></div>
+    <p id="im-roi" role="status" class="im-meta">可填写图像判读工作台记录的 ROI 宽高。</p>
+  </section>
+</div>
+<script src="../assets/experiimage/pixels.js" defer></script>
+<script src="../assets/imaging-tools/imaging.js" defer></script>
+~~~
+
+**核对示例**　合成刻度尺为 640 × 360 px，相邻长刻线之间的 50 px 代表 10 µm。方形像素边长为 0.2 µm，视野为 128 × 72 µm。宽 100 px、高 50 px 的 ROI 为 20 × 10 µm，面积为 200 µm²。

@@ -1,11 +1,57 @@
 ---
-title: "Tools · 兼容入口"
-subtitle: "ExperiAtlas 已归入 Data"
-description: "旧 Tools 路由的兼容导读。"
+title: "ExperiTool"
+subtitle: "实验小工具"
+description: "在实验台边计算配液、稀释与分装用量，按货号核对 DNA 或蛋白 Marker 条带。"
+body-classes: "library-home tool-home"
+toc: false
 ---
 
-此页面保留旧 `/tools/` 书签。[ExperiAtlas](../data/index.qmd) 提供整表比对、论文检索和同源查询。[ExperiPathway](../pathway/index.qmd) 提供通路图与两组结果对照。
+## 配液、稀释与分装
 
-[前往 Data / ExperiAtlas →](../data/index.qmd)
+::: {.route-grid}
+::: {.route-card}
+### 称多少，配到多少
 
-旧原型的资料与历史记录仍按其原位置保留，待ExperiAtlas v0.2验收后再完成归档整理。该页面不是独立服务入口，也不表示产品已上线。
+已知分子量和目标摩尔浓度，求需要称取的质量；已有样品也可反算浓度或终体积。
+
+[摩尔浓度计算](calculators.qmd#molar) · [质量浓度计算](calculators.qmd#mass)
+:::
+::: {.route-card}
+### 母液取多少，每管分多少
+
+输入母液浓度和目标浓度，得到取液量；按管数、单管用量和余量估算总需求。
+
+[母液稀释](calculators.qmd#dilution) · [分装与余量](calculators.qmd#aliquot)
+:::
+:::
+
+### 多样品蛋白上样
+
+粘贴一批样品的浓度，按每管的目标蛋白质量和终体积计算样品、上样缓冲液和补液用量。[打开蛋白上样计算表](loading.qmd)
+
+## 显微图标尺与测量
+
+已知每像素对应的长度，或手头有一段已知距离，就能给显微图添加标尺、换算视野和矩形 ROI 面积。标注图可另存为 PNG。[打开成像小工具](imaging.qmd)
+
+## Marker 图卡
+
+::: {.route-grid}
+::: {.route-card}
+### 按生工货号找条带
+
+从生工目录选 DNA 或蛋白 Marker，核对条带图、产品说明和包装货号。常用型号可配上本机保存的瓶签或胶图。
+
+[查看生工目录和原图](markers.qmd)
+:::
+::: {.route-card}
+### 琼脂糖凝胶 · DNA 片段长度
+
+生工 **B500352**，250–12,000 bp。查看条带大小和两条增强带。
+
+[查看 B500352 条带](markers.qmd#sangon-b500352)
+:::
+:::
+
+[打开 Marker 图卡库](markers.qmd) · [实验路线与方法](../protocols/index.qmd) · [试剂与货号](../materials/index.qmd)
+
+此前从 Tools 书签访问组学资源的读者，可直接打开 [ExperiAtlas 公开数据与论文比对](../data/index.qmd)。

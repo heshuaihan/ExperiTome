@@ -60,6 +60,10 @@
       "maintenance/entries/2026-12-01-07-study-pathway-phenotype.qmd",
       "maintenance/entries/2026-12-01-08-pathway-library-protocol-submissions.qmd",
       "maintenance/entries/2026-12-02-01-v050-release.qmd",
+      "maintenance/entries/2026-12-02-02-v050-deployment.qmd",
+      "maintenance/entries/2026-12-02-03-visualization-and-tools.qmd",
+      "maintenance/entries/2026-12-02-04-marker-imaging-figures.qmd",
+      "maintenance/entries/2026-12-02-05-v060-release.qmd",
       "maintenance/index.qmd",
       "materials/buffers/BUF-BCA-001_工作液.qmd",
       "materials/buffers/BUF-TURBOID-001_富集缓冲液.qmd",
@@ -171,11 +175,21 @@
       "standards/index.qmd",
       "standards/quality-checklist.qmd",
       "standards/reference-frameworks.qmd",
-      "tools/index.qmd"
+      "tools/calculators.qmd",
+      "tools/imaging.qmd",
+      "tools/index.qmd",
+      "tools/loading.qmd",
+      "tools/markers.qmd",
+      "visualization/comparisons.qmd",
+      "visualization/compose.qmd",
+      "visualization/elements.qmd",
+      "visualization/index.qmd",
+      "visualization/schematic.qmd"
     ],
     "resources": [
       "atlas/**",
       "analysis/app/**",
+      "visualization/plot.html",
       "LICENSE",
       "LICENSES/*.txt",
       "LICENSES/*.json",
@@ -203,6 +217,7 @@
     "favicon": "assets/experitome-mark.svg",
     "search": true,
     "navbar": {
+      "collapse-below": "xl",
       "logo": "assets/experitome-mark.svg",
       "logo-alt": "ExperiTome",
       "left": [
@@ -211,20 +226,28 @@
           "href": "protocols/index.qmd"
         },
         {
-          "text": "ExperiAtlas",
-          "href": "data/index.qmd"
+          "text": "ExperiTool",
+          "href": "tools/index.qmd"
         },
         {
-          "text": "ExperiAnalysis",
-          "href": "analysis/index.qmd"
+          "text": "ExperiAtlas",
+          "href": "data/index.qmd"
         },
         {
           "text": "ExperiImage",
           "href": "image/index.qmd"
         },
         {
+          "text": "ExperiAnalysis",
+          "href": "analysis/index.qmd"
+        },
+        {
           "text": "ExperiPathway",
           "href": "pathway/index.qmd"
+        },
+        {
+          "text": "ExperiVisualization",
+          "href": "visualization/index.qmd"
         }
       ],
       "right": [
@@ -362,6 +385,53 @@
         ]
       },
       {
+        "id": "tool",
+        "title": "ExperiTool",
+        "style": "docked",
+        "contents": [
+          "tools/index.qmd",
+          "tools/calculators.qmd",
+          "tools/loading.qmd",
+          "tools/markers.qmd",
+          "tools/imaging.qmd"
+        ]
+      },
+      {
+        "id": "visualization",
+        "title": "ExperiVisualization",
+        "style": "docked",
+        "contents": [
+          {
+            "text": "科研绘图成图库",
+            "href": "visualization/index.qmd"
+          },
+          {
+            "text": "实验设计图",
+            "href": "visualization/schematic.qmd"
+          },
+          {
+            "text": "科研矢量素材库",
+            "href": "visualization/elements.qmd"
+          },
+          {
+            "text": "科研示意图画布",
+            "href": "visualization/compose.qmd"
+          },
+          {
+            "text": "集合、趋势与效应量绘图室",
+            "href": "visualization/comparisons.qmd"
+          },
+          {
+            "text": "统计图绘图室",
+            "href": "visualization/plot.html"
+          },
+          {
+            "text": "数据与图注示例",
+            "href": "analysis/plot-style.qmd"
+          }
+        ]
+      },
+      {
         "id": "atlas",
         "title": "ExperiAtlas",
         "style": "docked",
@@ -391,16 +461,12 @@
         "collapse-level": 1,
         "contents": [
           {
-            "text": "分析与作图",
+            "text": "组学分析",
             "href": "analysis/index.qmd"
           },
           {
             "text": "工作台使用指南",
             "href": "analysis/browser-workbench.qmd"
-          },
-          {
-            "text": "绘图与模板选择",
-            "href": "analysis/plot-style.qmd"
           },
           {
             "section": "蛋白质组分析",

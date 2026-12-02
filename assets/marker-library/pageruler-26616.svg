@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 506" role="img" aria-labelledby="title desc">
+  <title id="title">Thermo Scientific 26616 · PageRuler Prestained</title>
+  <desc id="desc">ExperiTome 根据厂家规格绘制的条带示意。由大到小为 180、130、100、70、55、40、35、25、15、10 kDa。标称值参照 Tris-glycine SDS 体系。 示意位置不作迁移距离标定。</desc>
+  <metadata>Original schematic by ExperiTome | 2026-12-02 | Source: https://www.thermofisher.com/order/catalog/product/26616</metadata>
+  <rect width="324" height="506" rx="12" fill="#f6f8f7"/>
+  <g font-family="Arial,Helvetica,'Microsoft YaHei',sans-serif" fill="#203d39">
+    <text x="23" y="35" font-size="18" font-weight="700">Thermo Scientific 26616</text>
+    <text x="23" y="58" font-size="14">PageRuler Prestained</text>
+    <text x="162" y="88" font-size="14" font-weight="700">kDa</text>
+    <rect x="30" y="97" width="106" height="337" rx="7" fill="white" stroke="#c3d3ce"/>
+    <rect x="47" y="109.5" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="112.0" dominant-baseline="middle" font-size="15">180</text>
+    <rect x="47" y="143.6" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="146.1" dominant-baseline="middle" font-size="15">130</text>
+    <rect x="47" y="171.1" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="173.6" dominant-baseline="middle" font-size="15">100</text>
+    <rect x="47" y="208.5" width="72" height="5" rx="1.5" fill="#b95513"/><text x="162" y="211.0" dominant-baseline="middle" font-size="15">70</text>
+    <text x="230" y="211.0" dominant-baseline="middle" font-size="13" fill="#b95513">橙色</text>
+    <rect x="47" y="233.8" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="236.3" dominant-baseline="middle" font-size="15">55</text>
+    <rect x="47" y="267.2" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="269.7" dominant-baseline="middle" font-size="15">40</text>
+    <rect x="47" y="281.2" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="283.7" dominant-baseline="middle" font-size="15">35</text>
+    <rect x="47" y="316.4" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="318.9" dominant-baseline="middle" font-size="15">25</text>
+    <rect x="47" y="370.0" width="72" height="5" rx="1.5" fill="#376a9c"/><text x="162" y="372.5" dominant-baseline="middle" font-size="15">15</text>
+    <rect x="47" y="412.5" width="72" height="5" rx="1.5" fill="#197147"/><text x="162" y="415.0" dominant-baseline="middle" font-size="15">10</text>
+    <text x="230" y="415.0" dominant-baseline="middle" font-size="13" fill="#197147">绿色</text>
+    <text x="23" y="462" font-size="13">标称值参照 Tris-glycine SDS 体系。</text>
+    <text x="23" y="484" font-size="12" fill="#526b66">ExperiTome · 条带示意，间距仅供识别</text>
+  </g>
+</svg>

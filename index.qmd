@@ -16,7 +16,7 @@ format:
 ::: {.cover-copy}
 # [生命科学]{.cover-title-line}[实验与分析手册]{.cover-title-line} {.unlisted .unnumbered}
 
-查实验路线、判读显微图像，把自己的组学结果与公开研究并排比较，再到通路图上查看变化发生在哪一步。
+查实验方法、算配液用量，分析自己的数据，和公开研究比对，再把结果画成科研图。
 
 [选择工作区](#workspaces){.btn .btn-primary} [比较组学数据](data/study-compare.html){.cover-link}
 :::
@@ -39,33 +39,33 @@ format:
 
 [ExperiProtocol](protocols/index.qmd){.product-name}
 
-按样品和目标查实验路线，查看操作条件、验收标准，下载统一模板。
+按样品和实验目标找路线、操作条件和记录模板。
 
-[浏览路线](protocols/index.qmd){.work-link} [下载模板](protocols/index.qmd#protocol-template){.work-link} [提交方法](protocols/submit.qmd){.work-link}
+[浏览方法](protocols/index.qmd){.work-link} [提交方法](protocols/submit.qmd){.work-link}
+:::
+
+::: {.work-card .tool-card}
+<img class="work-mark" src="assets/experitool-mark.svg" width="46" height="46" alt="">
+
+### 实验小工具
+
+[ExperiTool](tools/index.qmd){.product-name}
+
+算配液与分装用量，按货号找生工 Marker 条带和厂家原图。
+
+[配液计算](tools/calculators.qmd){.work-link} [Marker 图卡](tools/markers.qmd){.work-link}
 :::
 
 ::: {.work-card .atlas-card}
 <img class="work-mark" src="assets/experiatlas-mark.svg" width="46" height="46" alt="">
 
-### 组学数据比对
+### 公开数据与论文比对
 
 [ExperiAtlas](data/index.qmd){.product-name}
 
-用整张结果表比较公开研究，核对覆盖范围、变化方向和论文原始行。
+选一篇公开研究，核对自己的结果与论文中哪些分子变化一致。
 
-[整表比对](data/study-compare.html){.work-link} [选数据集](data/paper-datasets.qmd){.work-link}
-:::
-
-::: {.work-card .analysis-card}
-<img class="work-mark" src="assets/experianalysis-mark.svg" width="46" height="46" alt="">
-
-### 组学分析与作图
-
-[ExperiAnalysis](analysis/index.qmd){.product-name}
-
-分析变异、RNA 计数或蛋白定量表，调整图幅与配色，导出科研图。
-
-[打开绘图室](analysis/app/plot.html){.work-link} [分析指南](analysis/index.qmd){.work-link}
+[整表比对](data/study-compare.html){.work-link} [论文数据](data/paper-datasets.qmd){.work-link}
 :::
 
 ::: {.work-card .image-card}
@@ -75,9 +75,21 @@ format:
 
 [ExperiImage](image/index.qmd){.product-name}
 
-批量判读图像、圈选区域测强度，从表型汇总回查个体与原图。
+批量阅图、圈选区域测强度，按个体复核表型。
 
-[开始阅图](assets/experiimage/index.html){.work-link} [格式与用法](image/index.qmd){.work-link}
+[开始阅图](assets/experiimage/index.html){.work-link} [加显微标尺](tools/imaging.qmd){.work-link}
+:::
+
+::: {.work-card .analysis-card}
+<img class="work-mark" src="assets/experianalysis-mark.svg" width="46" height="46" alt="">
+
+### 组学数据分析
+
+[ExperiAnalysis](analysis/index.qmd){.product-name}
+
+从变异、RNA 计数或蛋白定量表做质控、差异比较和功能富集。
+
+[分析工作台](analysis/app/index.html){.work-link} [输入与方法](analysis/browser-workbench.qmd){.work-link}
 :::
 
 ::: {.work-card .pathway-card}
@@ -87,9 +99,21 @@ format:
 
 [ExperiPathway](pathway/index.qmd){.product-name}
 
-在同一张通路图上并排查看两份数据，点选节点核对变化和测量来源。
+把两份组学结果放到同一通路布局，查看测量变化落在哪些分子上。
 
-[打开通路图](assets/experipathway/index.html){.work-link}
+[打开通路图](assets/experipathway/index.html){.work-link} [图库说明](pathway/index.qmd){.work-link}
+:::
+
+::: {.work-card .visualization-card}
+<img class="work-mark" src="assets/experivisualization/mark.svg" width="46" height="46" alt="">
+
+### 科研绘图
+
+[ExperiVisualization](visualization/index.qmd){.product-name}
+
+从结果表画统计图，或把科研矢量素材组合成实验示意图。
+
+[浏览成图](visualization/index.qmd){.work-link} [科研素材库](visualization/elements.qmd){.work-link}
 :::
 :::
 
@@ -107,7 +131,7 @@ format:
 先用方法页统一判读标准，再到 [ExperiImage](assets/experiimage/index.html) 记录离散亮点、弥散和无法判读的个体。
 :::
 ::: {.case-row}
-### [从一张结果表到可复画的科研图](analysis/plot-style.qmd)
+### [从一张结果表到可复画的科研图](visualization/index.qmd)
 
 对照基准图核对数据列、配色和误差表示，再保存导出的图与绘图参数。
 :::

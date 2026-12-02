@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ExperiTome 主标与实验、数据、分析、图像和通路五个工具的图形含义、标识下载和用色说明。">
+  <meta name="description" content="ExperiTome 主标与七个工作区的图形含义、标识下载和用色说明。">
   <link rel="icon" type="image/svg+xml" href="experitome-mark.svg">
   <title>标识与下载 · ExperiTome</title>
   <style>
@@ -51,7 +51,7 @@
     .links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
     .links a { display: inline-flex; align-items: center; min-height: 2.55rem; font-size: .94rem; font-weight: 600; }
     .section { margin-block: clamp(2.25rem, 5vw, 3.8rem); scroll-margin-block-start: 1rem; }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 1rem; margin-top: 1rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14.5rem),1fr)); gap: 1rem; margin-top: 1rem; }
     .product { display: flex; flex-direction: column; padding: clamp(.9rem, 1.7vw, 1.3rem); background: var(--tint); border-block-start: 4px solid var(--accent); border-radius: .2rem; }
     .product .links a { color: var(--accent); }
     .protocol { --accent: #17675d; --tint: #eaf4f1; }
@@ -63,6 +63,9 @@
     .product p { font-size: 1rem; }
     .product .links { margin-top: auto; }
     .pathway-tool { --accent: #536530; --tint: #f2f5e9; }
+    .bench-tool { --accent: #87601d; --tint: #faf4e8; }
+    .visualization { --accent: #934263; --tint: #f8eff3; }
+    .product h3 { overflow-wrap: anywhere; }
     .applications { display: grid; gap: 1.5rem 3.25rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
     .applications h2 { margin-bottom: .65rem; }
     .applications p,footer { color: var(--muted); }
@@ -133,7 +136,8 @@
       </div>
     </section>
     <section class="section" id="products" aria-labelledby="products-heading">
-      <h2 id="products-heading">五个产品标识</h2>
+      <h2 id="products-heading">工作区标识</h2>
+      <p id="local-save-tip" hidden>在本机双击打开时，如链接显示原图，可用浏览器的“另存为”保存 SVG 文件。</p>
       <div class="product-grid">
         <article class="product protocol">
           <div class="product-sample"><img src="experiprotocol-mark.svg" width="72" height="72" alt=""></div>
@@ -144,6 +148,12 @@
             <a href="experiprotocol-wordmark.svg" download aria-label="下载 ExperiProtocol 横版 SVG">横版 SVG</a>
           </div>
         </article>
+        <article class="product bench-tool">
+          <div class="product-sample"><img src="experitool-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiTool</h3>
+          <p>量筒、刻度与双向箭头。用于实验计算器、配液换算和 Marker 图卡。</p>
+          <div class="links"><a href="experitool-mark.svg" download="experitool-mark.svg" aria-label="下载 ExperiTool 图标 SVG">图标 SVG</a></div>
+        </article>
         <article class="product atlas">
           <div class="product-sample"><img src="experiatlas-mark.svg" width="72" height="72" alt=""></div>
           <h3>ExperiAtlas</h3>
@@ -151,15 +161,6 @@
           <div class="links">
             <a href="experiatlas-mark.svg" download aria-label="下载 ExperiAtlas 图标 SVG">图标 SVG</a>
             <a href="experiatlas-wordmark.svg" download aria-label="下载 ExperiAtlas 横版 SVG">横版 SVG</a>
-          </div>
-        </article>
-        <article class="product analysis">
-          <div class="product-sample"><img src="experianalysis-mark.svg" width="72" height="72" alt=""></div>
-          <h3>ExperiAnalysis</h3>
-          <p>柱形与观测点。用于数据分析工作台、绘图模板及分析报告。</p>
-          <div class="links">
-            <a href="experianalysis-mark.svg" download aria-label="下载 ExperiAnalysis 图标 SVG">图标 SVG</a>
-            <a href="experianalysis-wordmark.svg" download aria-label="下载 ExperiAnalysis 横版 SVG">横版 SVG</a>
           </div>
         </article>
         <article class="product image-tool">
@@ -171,6 +172,15 @@
             <a href="experiimage-wordmark.svg" download aria-label="下载 ExperiImage 横版 SVG">横版 SVG</a>
           </div>
         </article>
+        <article class="product analysis">
+          <div class="product-sample"><img src="experianalysis-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiAnalysis</h3>
+          <p>柱形与观测点。用于组学数据质控、差异分析和分析报告。</p>
+          <div class="links">
+            <a href="experianalysis-mark.svg" download aria-label="下载 ExperiAnalysis 图标 SVG">图标 SVG</a>
+            <a href="experianalysis-wordmark.svg" download aria-label="下载 ExperiAnalysis 横版 SVG">横版 SVG</a>
+          </div>
+        </article>
         <article class="product pathway-tool">
           <div class="product-sample"><img src="experipathway-mark.svg" width="72" height="72" alt=""></div>
           <h3>ExperiPathway</h3>
@@ -179,6 +189,12 @@
             <a href="experipathway-mark.svg" download aria-label="下载 ExperiPathway 图标 SVG">图标 SVG</a>
             <a href="experipathway-wordmark.svg" download aria-label="下载 ExperiPathway 横版 SVG">横版 SVG</a>
           </div>
+        </article>
+        <article class="product visualization">
+          <div class="product-sample"><img src="experivisualization/mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiVisualization</h3>
+          <p>两张叠放的画板和一条带观测点的折线。用于统计图和实验设计示意图。</p>
+          <div class="links"><a href="experivisualization/mark.svg" download="experivisualization-mark.svg" aria-label="下载 ExperiVisualization 图标 SVG">图标 SVG</a></div>
         </article>
       </div>
     </section>
@@ -198,10 +214,12 @@
         <p>在网站入口和文档导航中，用轮廓、名称与颜色共同标明产品。绘制数据图时，按实验分组或变量选择配色，在图例中说明。</p>
         <ul class="palette" aria-label="色值">
           <li class="swatch" style="--swatch:#17675d"><strong>实验青</strong><code>#17675D</code></li>
+          <li class="swatch" style="--swatch:#87601d"><strong>工具赭黄</strong><code>#87601D</code></li>
           <li class="swatch" style="--swatch:#285e91"><strong>图谱蓝</strong><code>#285E91</code></li>
-          <li class="swatch" style="--swatch:#a34b30"><strong>分析铜</strong><code>#A34B30</code></li>
           <li class="swatch" style="--swatch:#6d4a90"><strong>影像紫</strong><code>#6D4A90</code></li>
+          <li class="swatch" style="--swatch:#a34b30"><strong>分析铜</strong><code>#A34B30</code></li>
           <li class="swatch" style="--swatch:#536530"><strong>通路橄榄绿</strong><code>#536530</code></li>
+          <li class="swatch" style="--swatch:#934263"><strong>绘图玫瑰色</strong><code>#934263</code></li>
         </ul>
       </section>
     </div>
@@ -215,6 +233,7 @@
   </main>
   <footer><span>ExperiTome · Shuaihan He（何帅涵）</span><a href="../licensing/index.html" data-source-preview="../output/local-preview/licensing/index.html">许可范围与署名</a></footer>
   <script>
+    if (location.protocol === "file:") document.getElementById("local-save-tip").hidden = false;
     // Local source pages link to the workspace preview. Rendered copies use their adjacent pages.
     if (location.protocol === "file:" && location.pathname.endsWith("/website/assets/brand-guide.html")) {
       for (const link of document.querySelectorAll("[data-source-preview]")) link.href = link.dataset.sourcePreview;

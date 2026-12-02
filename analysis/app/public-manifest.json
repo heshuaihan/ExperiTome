@@ -103,8 +103,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 44665,
-      "sha256": "a52ce516a86ab8ff67031c787ea068fd06ab2575657bb5788a5801b7e00b4dfc"
+      "bytes": 44808,
+      "sha256": "3aa56e94ff0a6d9fb52ccd6e38b481b8bf80bb22248af3c84b91b154bb866c84"
     },
     {
       "path": "local-helper-client.mjs",
@@ -138,13 +138,13 @@
     },
     {
       "path": "plot-data.mjs",
-      "bytes": 32680,
-      "sha256": "e5c7c39a28fbc565b83b3742bfe266d2414b7f9c29434b391239839850669cce"
+      "bytes": 33439,
+      "sha256": "678d866cd65efae13b6bf444dbc07c179014897565e7d2e56689e52a7784b394"
     },
     {
       "path": "plot-studio.mjs",
-      "bytes": 15305,
-      "sha256": "c0774257683c60bac0780db70f0a9271230c124b6d6cae5ddb1305a383df8f00"
+      "bytes": 18119,
+      "sha256": "86dd48ce27c90939386cd094d2412226cac62198b2f2ab04ba516fe29f2b3548"
     },
     {
       "path": "plot.css",
@@ -153,8 +153,8 @@
     },
     {
       "path": "plot.html",
-      "bytes": 5839,
-      "sha256": "ea54185cd7c7df68a777148ce0223d5f599940f43da7456a5a3d1f9177a85ed0"
+      "bytes": 6092,
+      "sha256": "a6c5b3471e41b8a41e8b20c9560325fcd39c77e641692aa7acde83e503917bcc"
     },
     {
       "path": "report.mjs",
@@ -183,13 +183,13 @@
     },
     {
       "path": "styles.css",
-      "bytes": 37397,
-      "sha256": "f7c09af257d203958e8c4167727ad22fbe4303b380efd9098dfb1380b2b84579"
+      "bytes": 37586,
+      "sha256": "ed77d0afaaebf68028cad43c216181e6425d7ae3d56d1c803cfd13f3a7220555"
     },
     {
       "path": "ui.mjs",
-      "bytes": 134738,
-      "sha256": "28f125be63d24244cc0c88999bcef2b7bd3c4047cdf87f782d5d1bd973249365"
+      "bytes": 137471,
+      "sha256": "32be3047b6ab13ef1dcceb64c9fd6e7a7e2afc0f458889ece16649ea48cc42ba"
     },
     {
       "path": "vendor/duckdb/LICENSE",

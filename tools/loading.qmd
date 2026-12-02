@@ -1,0 +1,47 @@
+---
+title: "多样品蛋白上样量计算"
+description: "按实测浓度为每管配到相同蛋白质量、终体积和 1× 上样缓冲液，逐样核对需要取多少原液和稀释液。"
+toc: false
+format:
+  html:
+    css: ../assets/bench-calculators/loading.css
+---
+
+[实验小工具](index.qmd) · [浓度与配液计算器](calculators.qmd) · [蛋白 Marker 图卡](markers.qmd)
+
+~~~{=html}
+<div class="loading-tool" id="loading-tool">
+  <noscript>请启用 JavaScript 计算每管上样量。</noscript>
+  <section class="ld-panel">
+    <h2>每管共同条件</h2>
+    <div class="ld-fields">
+      <label>目标蛋白质量（µg）<input type="number" min="0" step="any" value="20" id="ld-mass"></label>
+      <label>终体积（µL）<input type="number" min="0" step="any" value="20" id="ld-volume"></label>
+      <label>上样缓冲液原液倍数（×）<input type="number" min="1" step="any" value="4" id="ld-stock"></label>
+    </div>
+    <p>按每管终浓度 1× 计算。假定原样和补液均未含该上样缓冲液；终体积包括原样、缓冲液和补液。整管加入一个泳道时，每泳道蛋白量等于目标质量。</p>
+    <h2>样品浓度</h2>
+    <label class="ld-unit">整列浓度单位<select id="ld-unit"><option value="mg/mL">mg/mL</option><option value="µg/µL">µg/µL</option><option value="µg/mL">µg/mL</option></select></label>
+    <label for="ld-table">粘贴两列：样品名、实测浓度</label>
+    <textarea id="ld-table" rows="5" spellcheck="false" placeholder="样品 A&#9;2.0&#10;样品 B&#9;1.6"></textarea>
+    <p>可从 Excel 直接复制两列，或用英文逗号分隔。每行一个样品；名称本身含逗号时用制表符分列。计算仅在当前浏览器进行。</p>
+    <button type="button" id="ld-example">填入核对示例</button>
+  </section>
+  <section class="ld-panel" aria-labelledby="ld-title">
+    <h2 id="ld-title">逐样分配体积</h2>
+    <p id="ld-summary" role="status"></p>
+    <div class="ld-scroll" role="region" aria-label="逐样计算表，可横向滚动" tabindex="0" hidden>
+      <table><thead><tr id="ld-head"></tr></thead><tbody id="ld-body"></tbody></table>
+    </div>
+    <p id="ld-count" role="status"></p>
+    <button type="button" id="ld-copy" disabled>复制结果表</button>
+    <p id="ld-copy-status" role="status"></p>
+    <textarea aria-label="可手动复制的结果表" id="ld-manual" readonly hidden rows="4"></textarea>
+  </section>
+</div>
+<script src="../assets/bench-calculators/loading.js" defer></script>
+~~~
+
+**核对示例**　取 20 µg 蛋白，配到 20 µL，用 4× 上样缓冲液。浓度为 2 mg/mL 的样品取 10 µL，加 5 µL 缓冲液和 5 µL 补液。浓度为 0.8 mg/mL 的样品单取原液就需要 25 µL，在当前终体积下无法配成。
+
+取样体积等于目标蛋白质量除以样品浓度（µg/µL）；缓冲液体积等于终体积除以原液倍数。表中最多显示 12 位有效数字，实际取用精度依移液器量程确定。

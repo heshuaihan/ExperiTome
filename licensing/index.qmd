@@ -16,6 +16,8 @@ description: "内容、代码、数据及第三方材料的许可范围与引用
 
 ## 署名
 
+科研绘图素材库在每个条目列出原作者、来源版本和许可。用本站画布组合已有素材时，导出的 SVG 保留对应图形的署名与链接。生工 Marker 图卡中的厂家图片沿用厂家的权利说明。[科研矢量素材](../visualization/elements.qmd) · [Marker 图卡](../tools/markers.qmd)
+
 本库原创整理与说明署名：**Shuaihan He（何帅涵）**。引用具体方法、数据或软件时，仍需保留相应原始作者和来源。
 
 可使用“Shuaihan He, Experitome，条目标题及版本，访问日期，条目网址”这一格式。仓库地址为[https://github.com/heshuaihan/ExperiTome](https://github.com/heshuaihan/ExperiTome)；仓库提供[CITATION.cff](../CITATION.cff)。

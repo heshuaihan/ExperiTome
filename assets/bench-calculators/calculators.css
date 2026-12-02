@@ -1,0 +1,47 @@
+.bench-calc {
+  --bc-ink: #173c39;
+  --bc-accent: #176154;
+  --bc-border: #c9d9d4;
+  --bc-muted: #4f6863;
+  color: var(--bc-ink);
+  margin: 1.3rem 0;
+}
+.bc-modes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .4rem; margin-bottom: 1rem; }
+.bc-modes a { text-align: center; padding: .65rem .35rem; border: 1px solid var(--bc-border); border-radius: .45rem; background: white; color: var(--bc-ink); font-weight: 650; text-decoration: none; }
+.bc-modes a[aria-current] { background: var(--bc-ink); border-color: var(--bc-ink); color: #fff; }
+.bc-card { border: 1px solid var(--bc-border); border-radius: .75rem; background: white; overflow: hidden; }
+.bc-intro { padding: 1.15rem 1.3rem .95rem; border-bottom: 1px solid var(--bc-border); }
+.bc-intro h2 { margin: 0 0 .4rem; border: 0; padding: 0; font-size: 1.4rem; color: var(--bc-ink); }
+.bc-intro p, .bc-formula { color: var(--bc-muted); margin: 0; font-size: .92rem; }
+.bc-work { display: grid; grid-template-columns: minmax(0,1.22fr) minmax(0,1fr); }
+.bc-editor, .bc-result { min-width: 0; padding: 1.2rem 1.3rem; }
+.bc-result { background: #eff6f2; border-left: 1px solid var(--bc-border); }
+.bc-field { margin: 0 0 .85rem; }
+.bc-field label, .bc-field .bc-label { display: block; margin-bottom: .28rem; font-weight: 620; font-size: .93rem; }
+.bc-controls { display: grid; grid-template-columns: minmax(0,1fr) minmax(5.4rem,auto); gap: .4rem; }
+.bc-field input, .bc-field select {
+  font: inherit; border: 1px solid #9bb6ac; border-radius: .35rem; background: #fff; color: var(--bc-ink);
+  padding: .45rem .55rem; min-height: 2.6rem; width: 100%; min-width: 0;
+}
+.bc-fixed-unit { align-self: center; text-align: center; color: var(--bc-muted); }
+.bc-field input[aria-invalid="true"] { border-color: #a04127; }
+.bc-link, .bc-copy { font: inherit; font-weight: 620; cursor: pointer; }
+.bc-link { padding: .45rem .4rem .45rem 0; background: none; border: 0; color: var(--bc-accent); text-decoration: underline; text-underline-offset: .2em; }
+.bc-link + .bc-link { margin-left: .5rem; }
+.bc-copy { border: 1px solid #8fa9a1; background: white; color: var(--bc-ink); padding: .5rem .8rem; border-radius: .4rem; }
+.bc-copy:disabled { opacity: .5; cursor: default; }
+.bc-result #bc-answer { min-height: 4.6rem; overflow-wrap: anywhere; }
+.bc-result .bc-output-label { display: block; font-size: .9rem; font-weight: 650; }
+.bc-result strong { display: block; line-height: 1.25; font-size: clamp(1.4rem, 3vw, 2.1rem); margin: .3rem 0 .65rem; font-variant-numeric: tabular-nums; }
+.bc-result .bc-detail { display: block; margin-bottom: .55rem; font-size: .94rem; }
+.bc-result .bc-message { display: block; padding-bottom: .55rem; }
+.bc-result #bc-answer[data-error] { color: #922f19; }
+.bc-result .bc-formula { padding: .8rem 0; border-top: 1px solid var(--bc-border); margin-top: .7rem; }
+.bc-result #bc-copy-status { display: block; margin-top: .35rem; font-size: .85rem; }
+.bench-calc :is(a,button,input,select):focus-visible { outline: 3px solid #268778; outline-offset: 2px; }
+@media (max-width: 680px) {
+  .bc-modes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bc-work { grid-template-columns: 1fr; }
+  .bc-result { border-left: 0; border-top: 1px solid var(--bc-border); }
+  .bc-editor, .bc-result, .bc-intro { padding: 1rem; }
+}

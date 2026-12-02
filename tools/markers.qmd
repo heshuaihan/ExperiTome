@@ -1,0 +1,63 @@
+---
+title: "Marker 图卡库"
+subtitle: "生工 DNA 与蛋白分子量标准"
+description: "按货号核对生工和 BBI Marker 的厂商原图、标称条带与说明书，也可保存本机瓶签或实拍图。"
+toc: false
+format:
+  html:
+    css: ../assets/marker-library/cards.css
+---
+
+实验室以生工为主。先看瓶签货号，再核对图中的胶体系和定位带。材料登记收录过生工 B500352；其余生工型号用于查目录，当前批次以瓶签为准。[查看材料登记](../materials/index.qmd)
+
+```{=html}
+<div id="marker-library" data-marker-archive="">
+  <div class="marker-filter" id="marker-filter" hidden>
+    <label>查找型号<input id="marker-query" type="search" placeholder="货号、包装号、系列或标称范围" autocomplete="off"></label>
+    <label>类型<select id="marker-kind"><option value="">全部</option><option value="protein">蛋白</option><option value="dna">DNA</option><option value="rna">RNA</option></select></label>
+  </div>
+  <p class="marker-status" id="marker-results" role="status" aria-live="polite"></p>
+  <section id="sangon-b500352" class="marker-catalog">
+    <label id="marker-picker" hidden>生工目录型号<select id="marker-model" aria-controls="marker-model-detail"></select></label>
+    <div id="marker-model-detail" class="marker-model-detail">
+      <h2>B500352 · DNA Marker（250–12,000 bp）</h2>
+      <p>材料 MAT-033。共 13 条带，4,000 与 1,500 bp 为增强带。</p>
+      <div class="marker-links"><a href="https://store.sangon.com/productImage/PIC/B500352/B500352.jpg" target="_blank" rel="noopener">打开厂家条带原图</a><a href="https://store.sangon.com/productImage/DOC/B500352/B500352_ZH_P.pdf#page=1" target="_blank" rel="noopener">官方说明书 · PDF 第 1 页</a><a href="../assets/marker-library/sangon-b500352.svg">查看标注示意图</a></div>
+    </div>
+  </section>
+  <div class="marker-grid" id="marker-list">
+    <details class="marker-card marker-history" id="pageruler-26616" data-kind="protein" data-search="历史 其他品牌 蛋白 WB Western blot 预染 protein ladder Thermo Scientific Thermo Fisher PageRuler 26616 MAT-040">
+      <summary>其他品牌历史记录 · Thermo Scientific 26616</summary>
+      <header><h2>PageRuler 预染蛋白 Marker</h2></header>
+      <a href="../assets/marker-library/pageruler-26616.svg" aria-label="放大 26616 条带图"><img class="marker-diagram" src="../assets/marker-library/pageruler-26616.svg" alt="十条预染蛋白，由大到小为 180、130、100、70、55、40、35、25、15、10 kDa。70 kDa 橙色，10 kDa 绿色，其余蓝色。" width="324" height="506"></a>
+      <p><strong>识别定位带</strong>　70 kDa 为橙色，10 kDa 为绿色。图示为厂家目录标称值，胶与缓冲体系会影响表观分子量。</p>
+      <p class="marker-source">历史材料 MAT-040 · SRC-016 附录 A.1，第 64 页。实验室目前以生工为主，此项批次未确认。上图为依据厂家规格绘制的示意图。</p>
+      <div class="marker-links"><a href="../assets/marker-library/pageruler-26616.svg" download="PageRuler-26616.svg">保存图卡</a><a href="https://www.thermofisher.com/order/catalog/product/26616">厂家规格</a><a href="https://www.thermofisher.cn/order/catalog/product/26616/faqs">定位带说明</a></div>
+    </details>
+  </div>
+  <details class="marker-coverage">
+    <summary>目录范围与来源</summary>
+    <p>2026-12-02 核对了生工商城自营 DNA Marker 分类的 33 个基础货号和蛋白 Marker 分类的 23 个，另补入官方选购指南中的 3 个蛋白型号。不同包装合并到同一货号。BBI 与生工按官方记录区分。</p>
+    <p>当前未从上述分类和厂家资料核实生工自有 RNA Marker 型号。若有 RNA Marker 瓶签或实拍，可保存到本机图库。</p>
+    <div class="marker-links"><a href="https://store.sangon.com/product?categoryId=87&amp;productInfo.origin=1">DNA 分类</a><a href="https://store.sangon.com/product?categoryId=104&amp;productInfo.origin=1">蛋白分类</a><a href="https://store.sangon.com/userfiles/files/客户专区/选购指南/蛋白Marker选购指导书_V1.0_202212.pdf#page=4">蛋白选购指南</a><a href="https://store.sangon.com/userfiles/files/精选试剂耗材目录.pdf#page=11">精选目录</a></div>
+  </details>
+  <details id="marker-add" hidden>
+    <summary>添加本机图卡</summary>
+    <p>选用自己的瓶签或实拍条带图。图片保存在当前浏览器；清除站点数据会清除图卡，请留存原图。</p>
+    <form id="marker-form">
+      <div class="marker-fields">
+        <label>名称或货号<input name="name" type="text" maxlength="100" required placeholder="如 PageRuler 26616"></label>
+        <label>图卡类型<select name="kind"><option value="protein">蛋白</option><option value="dna">DNA</option><option value="rna">RNA</option></select></label>
+      </div>
+      <label>批号、日期或胶体系（选填）<input name="note" type="text" maxlength="220"></label>
+      <label>图片（PNG、JPEG 或 WebP）<input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+      <button type="submit">保存到本机</button>
+    </form>
+  </details>
+  <p class="marker-status" id="marker-message" role="status" aria-live="polite"></p>
+</div>
+<script src="../assets/marker-library/catalog.js" defer></script>
+<script src="../assets/marker-library/cards.js" defer></script>
+```
+
+[返回实验工具](index.qmd) · [蛋白检测方法](../protocols/worm/turboid-wb-if.qmd) · [PCR 与分型方法](../protocols/worm/pcr-cloning.qmd)

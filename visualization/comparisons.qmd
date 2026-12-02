@@ -1,0 +1,38 @@
+---
+title: "集合、趋势与效应量绘图室"
+subtitle: "ExperiVisualization"
+description: "从 CSV 或 TSV 的指定列绘制集合交集、时间趋势、组成比例与效应量。"
+body-classes: "viz-workspace"
+toc: false
+format:
+  html:
+    css: [../assets/experivisualization/workspace.css, ../assets/extra-plots/studio.css]
+---
+
+[返回统计图成图库](index.qmd#gallery)
+
+```{=html}
+<div id="ep-studio">
+  <div class="ep-top"><label>图型<select id="ep-kind"></select></label><a id="ep-sample" download>下载示例 CSV</a></div>
+  <p id="ep-hint"></p>
+  <div class="ep-layout">
+    <div class="ep-inputs">
+      <label>数据表（CSV 或 TSV）<textarea id="ep-table" rows="9" spellcheck="false"></textarea></label>
+      <div class="ep-actions"><label class="ep-file">导入文件<input id="ep-file" type="file" accept=".csv,.tsv,.txt,text/csv"></label><button id="ep-example" type="button">载入合成示例</button></div>
+      <div class="ep-mappings" id="ep-map"></div>
+      <label>图标题<input id="ep-title" type="text" maxlength="72"></label>
+      <button id="ep-draw" class="viz-primary" type="button">绘制当前数据</button>
+    </div>
+    <div class="ep-output">
+      <p id="ep-source"></p><div id="ep-chart" aria-label="当前绘图"></div>
+      <p id="ep-note" role="status" aria-live="polite"></p>
+      <button id="ep-save" disabled type="button">下载 SVG</button>
+    </div>
+  </div>
+</div>
+<script src="../assets/experipathway/core.js" defer></script>
+<script src="../assets/extra-plots/examples.js" defer></script>
+<script src="../assets/extra-plots/charts.js" defer></script>
+<script src="../assets/extra-plots/effect-plots.js" defer></script>
+<script src="../assets/extra-plots/studio.js" defer></script>
+```

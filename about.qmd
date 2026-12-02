@@ -7,7 +7,7 @@ ExperiTome 是何帅涵维护的生命科学实验与分析手册。它从线虫
 
 ## 名称与标识
 
-Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。主标取实验记录本的三层折页组成字母 E。五个工作区的标识分别代表实验记录、数据关联、分析图表、显微成像和分子通路。[查看标识与下载](assets/brand-guide.html)
+Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。主标取实验记录本的三层折页组成字母 E。七个工作区各有独立的标识和入口。[查看标识与下载](assets/brand-guide.html)
 
 ## 怎样复用本站内容
 
@@ -22,10 +22,12 @@ Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。
 | 入口 | 内容 | 当前状态 |
 |---|---|---|
 | [ExperiProtocol](protocols/index.qmd) | 按样品和实验目标选择路线、操作模块与记录模板 | 同一份模板提供 Word、Markdown 和 PDF；方法页保留各自的验证状态 |
+| [ExperiTool](tools/index.qmd) | 配液、分装、按样品浓度计算上样量 | 可复制逐样体积，按货号查询生工 59 款 DNA 或蛋白 Marker 的厂家资料 |
 | [ExperiAtlas](data/index.qmd) | 整表比较发表研究，也可查看单个基因 | 显示可比覆盖、方向与来源行，提供跨物种身份及同源资源 |
-| [ExperiAnalysis](analysis/index.qmd) | 变异、转录组和蛋白质组分析；根据表格直接作图 | 绘图室支持图型、版式、配色和导出设置 |
-| [ExperiImage](image/index.qmd) | 多图判读、矩形 ROI 测量与记录导出 | 浏览器内处理，支持保存和恢复审阅记录 |
+| [ExperiAnalysis](analysis/index.qmd) | 变异、转录组和蛋白质组数据分析 | 质控、组间比较、富集和分析报告 |
+| [ExperiImage](image/index.qmd) | 多图判读、ROI 测量、像素标定 | 可恢复判读记录，也可凭已知尺度换算视野并另存带标尺的 PNG |
 | [ExperiPathway](pathway/index.qmd) | 按通路与分子查图，比较两份组学结果 | 节点携带各自的测量值、缺失状态和数据来源 |
+| [ExperiVisualization](visualization/index.qmd) | 选择统计图型、绘制实验设计图 | 提供十四种统计图及示例表，可搜索开放 SVG 素材、组合画布并导出随图署名 |
 
 当前以线虫蛋白质组学、TurboID 及相关制样为起点，后续根据实际研究需要增加内容。页面主体先维护中文，英文版在中文内容确定后逐步同步。
 
@@ -41,7 +43,7 @@ Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。
 
 ## 使用与引用
 
-本版为 **ExperiTome v0.5.0**。引用本站原创整理时，请注明 Shuaihan He、条目名、版本与访问日期。复用实验方法、数据表和通路图时，请同时引用条目所列的原始来源。[版本记录](maintenance/entries/2026-12-02-01-v050-release.qmd) · [引用文件](CITATION.cff) · [项目仓库](https://github.com/heshuaihan/ExperiTome)
+本版为 **ExperiTome v0.6.0**。引用本站原创整理时，请注明 Shuaihan He、条目名、版本与访问日期。复用实验方法、数据表、通路图或绘图素材时，请一并注明条目所列原始来源，并保留素材所需的署名与许可。[版本记录](maintenance/entries/2026-12-02-05-v060-release.qmd) · [引用文件](CITATION.cff) · [项目仓库](https://github.com/heshuaihan/ExperiTome)
 
 [许可范围](licensing/index.qmd) · [版本与维护](review/index.qmd) · [内容路线图](roadmap.qmd)
 

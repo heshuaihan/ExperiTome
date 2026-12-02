@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 506" role="img" aria-labelledby="title desc">
+  <title id="title">Sangon B500352 · DNA Marker</title>
+  <desc id="desc">ExperiTome 根据厂家规格绘制的条带示意。由大到小为 12,000、8,000、6,000、5,000、4,000、3,000、2,500、2,000、1,500、1,000、750、500、250 bp。带宽区分厂家标注的增强带。 示意位置不作迁移距离标定。</desc>
+  <metadata>Original schematic by ExperiTome | 2026-12-02 | Source: https://store.sangon.com/productDetail?productInfo.code=B500352</metadata>
+  <rect width="324" height="506" rx="12" fill="#f6f8f7"/>
+  <g font-family="Arial,Helvetica,'Microsoft YaHei',sans-serif" fill="#203d39">
+    <text x="23" y="35" font-size="18" font-weight="700">Sangon B500352</text>
+    <text x="23" y="58" font-size="14">DNA Marker</text>
+    <text x="162" y="88" font-size="14" font-weight="700">bp</text>
+    <rect x="30" y="97" width="106" height="337" rx="7" fill="white" stroke="#c3d3ce"/>
+    <rect x="47" y="109.5" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="112.0" dominant-baseline="middle" font-size="15">12,000</text>
+    <rect x="47" y="141.2" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="143.7" dominant-baseline="middle" font-size="15">8,000</text>
+    <rect x="47" y="163.8" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="166.3" dominant-baseline="middle" font-size="15">6,000</text>
+    <rect x="47" y="178.0" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="180.5" dominant-baseline="middle" font-size="15">5,000</text>
+    <rect x="47" y="194.0" width="72" height="8" rx="1.5" fill="#23625d"/><text x="162" y="198.0" dominant-baseline="middle" font-size="15">4,000</text>
+    <text x="230" y="198.0" dominant-baseline="middle" font-size="13" fill="#23625d">增强带</text>
+    <rect x="47" y="218.0" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="220.5" dominant-baseline="middle" font-size="15">3,000</text>
+    <rect x="47" y="232.3" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="234.8" dominant-baseline="middle" font-size="15">2,500</text>
+    <rect x="47" y="249.7" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="252.2" dominant-baseline="middle" font-size="15">2,000</text>
+    <rect x="47" y="270.8" width="72" height="8" rx="1.5" fill="#23625d"/><text x="162" y="274.8" dominant-baseline="middle" font-size="15">1,500</text>
+    <text x="230" y="274.8" dominant-baseline="middle" font-size="13" fill="#23625d">增强带</text>
+    <rect x="47" y="304.0" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="306.5" dominant-baseline="middle" font-size="15">1,000</text>
+    <rect x="47" y="326.5" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="329.0" dominant-baseline="middle" font-size="15">750</text>
+    <rect x="47" y="358.2" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="360.7" dominant-baseline="middle" font-size="15">500</text>
+    <rect x="47" y="412.5" width="72" height="5" rx="1.5" fill="#80928e"/><text x="162" y="415.0" dominant-baseline="middle" font-size="15">250</text>
+    <text x="23" y="462" font-size="13">带宽区分厂家标注的增强带。</text>
+    <text x="23" y="484" font-size="12" fill="#526b66">ExperiTome · 条带示意，间距仅供识别</text>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ description: "从观测表、差异结果与跨物种配对表作图，核对图
 
 手头有原始观测值，可以先画出每个样本。手头有差异结果，可以查看丰度的变化方向，或比较同一组条目在两个物种中的变化。下列三个例子均使用合成数据，复制表格即可核对结果。
 
-[画分组散点](app/plot.html?kind=groups){.btn .btn-primary} [画火山图](app/plot.html?kind=volcano){.btn .btn-outline-secondary} [画双变量散点](app/plot.html?kind=scatter){.btn .btn-outline-secondary}
+[浏览 ExperiVisualization 成图库](../visualization/index.qmd){.btn .btn-primary} [画火山图](../visualization/plot.html?kind=volcano){.btn .btn-outline-secondary} [画双变量散点](../visualization/plot.html?kind=scatter){.btn .btn-outline-secondary}
 
 ## 从数据选图
 

@@ -45,7 +45,9 @@
           <label id="featureField" hidden>最多显示特征<select id="features"><option>10</option><option>20</option><option selected>40</option><option>80</option></select></label>
           <label id="pathwayField" hidden>最多显示通路<select id="pathways"><option>6</option><option selected>12</option><option>20</option></select></label>
           <label id="cutoffField" hidden>显著性阈值 ≤<input type="number" id="cutoff" min="0.0000000001" max="1" step="any" value="0.05" required></label>
-          <label id="effectField" hidden>|log₂FC| ≥<input type="number" id="effect" min="0" max="1000" step="any" value="0" required></label>
+          <label id="effectField" hidden>|log₂FC| ≥<input type="number" id="effect" min="0" step="any" value="0" required></label>
+          <label id="highlightField" hidden>高亮条目 ID<input id="highlight" placeholder="完整 ID（可选）"></label>
+          <label id="volcanoLabelField" class="toggle" hidden><input type="checkbox" id="volcanoLabel" checked>标注代表条目</label>
         </div>
       </section>
       <section class="inspector"><h3>配色与字体</h3>

@@ -9,11 +9,28 @@ description: "从实际使用的方法库出发，逐步探索经验交流、AI 
 
 [ExperiAtlas](data/study-compare.html) 可以把整张差异表与论文数据比对，查看可比覆盖、变化方向和来源行。参考库包含线虫 RNA 和小鼠海马蛋白组，也支持自行导入参考差异表。[研究目录与公开示例](data/paper-datasets.qmd)
 
-[ExperiAnalysis](analysis/index.qmd) 支持 VCF、bulk RNA-seq counts 和 DIA-NN 定量结果分析。[绘图室](analysis/app/plot.html) 可直接从表格作图，调整配色、字体和尺寸。
+[ExperiAnalysis](analysis/index.qmd) 支持 VCF、bulk RNA-seq counts 和 DIA-NN 定量结果分析，提供质控、差异比较、功能富集和报告。
 
 [ExperiImage](image/index.qmd) 提供批量图像判读和矩形 ROI 测量。按 [DA9 判读标准](protocols/worm/da9-rab3-scoring.qmd) 逐虫复核后，可[按个体分组统计](analysis/app/phenotype.html)，再追溯每只动物的图像与判读记录。
 
 [ExperiPathway](pathway/index.qmd) 提供线虫、小鼠和人通路图的检索。打开一张图，可以并排查看两组测量，点击分子核对各自的来源行。
+
+[ExperiTool](tools/index.qmd) 提供配液与分装计算、按货号查询的 Marker 原图，以及[显微标尺与测量](tools/imaging.qmd)。[ExperiVisualization](visualization/index.qmd) 提供十四种带合成示例的统计图，也可以从[科研矢量素材](visualization/elements.qmd)开始拼一张实验示意图。
+
+## 绘图与实验工具的建设顺序 {#workspaces-plan}
+
+| 优先级 | 建议的功能 | 用什么检验它值得保留 |
+|---|---|---|
+| 本轮试用 | 集合交集、时间趋势、组成与效应量；科研素材画布；生工 Marker 原图；显微标尺 | 用自己的结果复画一张图，核对交集人数或分母；检查导出的图层和署名；用已知距离核对标尺。 |
+| 下一轮优先 | 按真实实验扩充 DA9 判读流程图、采样时间轴；把每张图常配的图例、素材署名随图导出 | 同一个模板能否用在两个不同实验设计中，且读者能看出每个组和时间点的含义。 |
+| 下一轮工具 | 离心力与转速换算（输入实际转子半径）；多步稀释的取液和留存量计算 | 用仪器手册或手算逐轮复核单位、终体积和剩余量；结果可直接抄入实验记录。多样品蛋白上样已可[单独试用](tools/loading.qmd)。 |
+| 后续评估 | 多面板图版，在同一画布排版统计图、设计图和独立图例 | 导出后各 panel 仍可独立编辑；保留来源、尺寸和对应数据。 |
+
+下一批统计图优先考虑组间分布（小提琴和蜂群）、成对条件变化（哑铃图）和从一轮筛选到下一轮的条目流向（桑基图）。成像工具可继续补双通道叠色预览和按统一显示范围导出多图，分别检验能否保留每通道原始强度、在同一批内复现相同显示设置。
+
+集合展示参照 BioLadder 的 UpSet 示例；效应量与组成展示可在微生信找到对应场景。本站用自己的代码、合成数据和图注实现这些通用图型。[BioLadder 的集合教程](https://www.bioladder.cn/R/chapter/Upset.html) · [微生信的森林图](https://www.bioinformatics.com.cn/plot_basic_forest_plot_099_en) · [微生信的堆叠柱状图](https://bioinformatics.com.cn/plot_basic_vertical_stack_bar_plot_075)
+
+入口参考了微生信将结果图与示例表并列的做法、BioLadder 从报告返回具体分析步骤的方式，以及科研者之家从模板开始组织示意图的思路。[微生信绘图示例](https://www.bioinformatics.com.cn/plot_basic_gopathway_enrichment_bubbleplot_081) · [BioLadder 流程示例](https://www.bioladder.cn/class/cloudTutorials/piplines.html) · [科研者之家科研工具介绍](https://lib.njmu.edu.cn/info/1057/3241.htm)
 
 ## 下一步可验证的扩展
 

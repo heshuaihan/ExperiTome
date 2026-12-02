@@ -509,10 +509,11 @@ function parseGroups(text, options = {}) {
 }
 
 function parseVolcano(text, options = {}) {
-  const { header, rows } = parseRows(text, MAX_INTERACTIVE_ROWS + 1, '火山图表');
+  const rowLimit = options.analysisTable ? LIMITS.features : MAX_INTERACTIVE_ROWS;
+  const { header, rows } = parseRows(text, rowLimit + 1, '火山图表');
   if (!rows.length) throw Error('火山图表至少需要一个数据行。');
-  if (rows.length > MAX_INTERACTIVE_ROWS) {
-    throw Error('火山图数据行数超过 ' + MAX_INTERACTIVE_ROWS + ' 个交互图表上限；数据未被截断。');
+  if (rows.length > rowLimit) {
+    throw Error('火山图数据行数超过 ' + rowLimit + ' 个交互图表上限；数据未被截断。');
   }
   const mapping = options.columns ?? {};
   const metric = options.metric ?? (mapping.PValue && !mapping.FDR ? 'PValue' : 'FDR');
@@ -521,14 +522,23 @@ function parseVolcano(text, options = {}) {
   const logFCIndex = resolveColumn(header, mapping.logFC, plotColumns.logFC, 'log2FC');
   const pIndex = resolveColumn(header, mapping[metric] ?? (metric === 'FDR' ? mapping.adjustedP : undefined), plotColumns[metric], metric);
   const ids = validateUniqueIds(rows.map((row) => row[idIndex]), '火山图表');
+  const alternate = metric === 'FDR' ? 'PValue' : 'FDR';
+  const alternateIndex = options.analysisTable ? header.indexOf(alternate) : -1;
+  const statusIndex = header.indexOf('status');
+  let omitted = 0;
   const differential = rows.map((row, rowIndex) => {
     const id = ids[rowIndex];
-    const logFC = numeric(row[logFCIndex], { allowMissing: false, label: '火山图第 ' + (rowIndex + 2) + ' 行 log2FC' });
-    const pValue = numeric(row[pIndex], { allowMissing: false, label: '火山图第 ' + (rowIndex + 2) + ' 行 ' + metric });
+    const allowMissing = Boolean(options.analysisTable);
+    const logFC = numeric(row[logFCIndex], { allowMissing, label: '火山图第 ' + (rowIndex + 2) + ' 行 log2FC' });
+    const pValue = numeric(row[pIndex], { allowMissing, label: '火山图第 ' + (rowIndex + 2) + ' 行 ' + metric });
     if (pValue < 0 || pValue > 1) throw Error('火山图第 ' + (rowIndex + 2) + ' 行 ' + metric + ' 必须在 0 到 1 之间。');
-    return { id, logFC, [metric]: pValue, status: 'tested' };
+    if (logFC == null || pValue == null) omitted++;
+    const point = { id, logFC, [metric]: pValue, status: options.analysisTable && statusIndex >= 0 ? row[statusIndex] : 'tested' };
+    if (alternateIndex >= 0 && alternateIndex !== pIndex) point[alternate] = numeric(row[alternateIndex], {label: alternate});
+    return point;
   });
-  return { differential, metric, warnings: [] };
+  const warnings = options.analysisTable ? ['全表 ' + rows.length + ' 行；可绘 ' + (rows.length - omitted) + ' 行；缺少效应量或所选显著性值 ' + omitted + ' 行。'] : [];
+  return { differential, metric, warnings };
 }
 
 function parseEnrichment(text, options = {}) {

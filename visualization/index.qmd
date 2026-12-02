@@ -1,0 +1,125 @@
+---
+title: "ExperiVisualization"
+subtitle: "科研绘图与实验示意图"
+description: "按数据选择统计图，使用公开授权的科研素材拼图，或编辑实验设计 SVG 模板。"
+body-classes: "viz-workspace"
+toc: false
+format:
+  html:
+    css: ../assets/experivisualization/workspace.css
+    grid:
+      body-width: 1080px
+---
+
+::: {.viz-jump}
+[从结果表作图](#gallery){.viz-primary} [浏览科研矢量素材](elements.qmd) [打开拼图画布](compose.qmd) [编辑实验设计图](schematic.qmd)
+:::
+
+## 统计图成图库 {#gallery}
+
+缩略图由绘图室用合成数据生成。打开图型可直接编辑示例，也可以导入自己的 CSV 或 TSV。
+
+```{=html}
+<div class="viz-filters" id="viz-filters" hidden>
+  <label>按输入表筛选<select id="viz-data"><option value="">所有数据</option><option value="observations">观测值或配对表</option><option value="differential">差异结果表</option><option value="matrix">特征 × 样本矩阵</option><option value="enrichment">富集结果表</option><option value="sets">集合与成员</option><option value="series">时间序列</option><option value="composition">分类计数</option><option value="effects">排名与区间</option></select></label>
+  <label>查找图型或任务<input id="viz-query" type="search" placeholder="例如：跨物种、PCA、富集"></label>
+  <output id="viz-count" aria-live="polite"></output>
+</div>
+<div class="viz-cards">
+<article class="viz-card" data-table="observations" data-keywords="组别对比 个体分布 独立观测 配对 组间比较 dot plot boxplot">
+  <a class="viz-preview" href="plot.html?kind=groups" aria-label="打开分组散点图绘图室"><img src="../assets/experivisualization/gallery/groups.svg" alt="分组散点图的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=groups">分组散点图</a></h3><p>各组的观测值怎样分布？</p><p class="viz-format">每行一个样本，含组别和测量值，也可每组一列。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=groups">打开绘图室</a><a download href="../assets/experivisualization/examples/groups.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="differential" data-keywords="差异表达 蛋白 差异分析 volcano log2FC FDR pvalue">
+  <a class="viz-preview" href="plot.html?kind=volcano" aria-label="打开火山图绘图室"><img src="../assets/experivisualization/gallery/volcano.svg" alt="火山图的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=volcano">火山图</a></h3><p>哪些条目变化大且有统计支持？</p><p class="viz-format">条目标识、log₂FC、FDR 或原始 P 值。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=volcano">打开绘图室</a><a download href="../assets/experivisualization/examples/volcano.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="observations" data-keywords="两列 成对 跨物种 配对 相关 scatter Pearson Spearman">
+  <a class="viz-preview" href="plot.html?kind=scatter" aria-label="打开双变量散点图绘图室"><img src="../assets/experivisualization/gallery/scatter.svg" alt="双变量散点图的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=scatter">双变量散点图</a></h3><p>同一批条目的两列测量是否一起变化？</p><p class="viz-format">每行一个配对条目，提供两列数值。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=scatter">打开绘图室</a><a download href="../assets/experivisualization/examples/scatter.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="matrix" data-keywords="样本分群 分组 质控 QC PCA 降维 主成分">
+  <a class="viz-preview" href="plot.html?kind=pca" aria-label="打开主成分分析（PCA）绘图室"><img src="../assets/experivisualization/gallery/pca.svg" alt="主成分分析（PCA）的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=pca">主成分分析（PCA）</a></h3><p>样本在主要变异方向上如何分布？</p><p class="viz-format">特征 × 样本矩阵，可附样本分组表。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=pca">打开绘图室</a><a download href="../assets/experivisualization/examples/matrix.csv">示例 CSV</a><a download href="../assets/experivisualization/examples/sample-groups.csv">分组表</a></div></div>
+</article>
+<article class="viz-card" data-table="matrix" data-keywords="相关性热图 correlation heatmap 质量控制 批次 qc Pearson Spearman">
+  <a class="viz-preview" href="plot.html?kind=correlation" aria-label="打开样本相关热图绘图室"><img src="../assets/experivisualization/gallery/correlation.svg" alt="样本相关热图的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=correlation">样本相关热图</a></h3><p>哪些样本的整体测量更相似？</p><p class="viz-format">特征 × 样本矩阵，按样本对计算相关。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=correlation">打开绘图室</a><a download href="../assets/experivisualization/examples/matrix.csv">示例 CSV</a><a download href="../assets/experivisualization/examples/sample-groups.csv">分组表</a></div></div>
+</article>
+<article class="viz-card" data-table="matrix" data-keywords="丰度 表达 模式 expression heatmap 聚类 蛋白 矩阵">
+  <a class="viz-preview" href="plot.html?kind=expression" aria-label="打开表达热图绘图室"><img src="../assets/experivisualization/gallery/expression.svg" alt="表达热图的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=expression">表达热图</a></h3><p>哪些特征在各样本中呈现相近模式？</p><p class="viz-format">特征 × 样本矩阵，展示按行标准化的值。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=expression">打开绘图室</a><a download href="../assets/experivisualization/examples/matrix.csv">示例 CSV</a><a download href="../assets/experivisualization/examples/sample-groups.csv">分组表</a></div></div>
+</article>
+<article class="viz-card" data-table="enrichment" data-keywords="GO KEGG 功能富集 ORA dot plot enrichment pathway 气泡 FDR">
+  <a class="viz-preview" href="plot.html?kind=enrichment" aria-label="打开富集气泡图绘图室"><img src="../assets/experivisualization/gallery/enrichment.svg" alt="富集气泡图的合成数据成图" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=enrichment">富集气泡图</a></h3><p>各通路的命中比例和校正 P 值如何？</p><p class="viz-format">已计算的结果表，含通路、命中比例、命中数和 FDR。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=enrichment">打开绘图室</a><a download href="../assets/experivisualization/examples/enrichment.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="sets" data-keywords="交集 overlap 组学 基因 蛋白 集合">
+  <a class="viz-preview" href="comparisons.html?kind=upset" aria-label="打开UpSet 交集图"><img src="../assets/extra-plots/gallery/upset.svg" alt="UpSet 交集图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=upset">UpSet 交集图</a></h3><p>三个或更多列表中，哪些组合独有的条目最多？</p><p class="viz-format">每行一个集合和成员 ID。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=upset">打开绘图室</a><a download href="../assets/extra-plots/examples/upset.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="sets" data-keywords="venn 维恩 overlap 韦恩 基因集">
+  <a class="viz-preview" href="comparisons.html?kind=venn" aria-label="打开双集合韦恩图"><img src="../assets/extra-plots/gallery/venn.svg" alt="双集合韦恩图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=venn">双集合韦恩图</a></h3><p>两个研究分别发现了多少独有和共有条目？</p><p class="viz-format">两个集合的名称与各自成员 ID。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=venn">打开绘图室</a><a download href="../assets/extra-plots/examples/venn.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="series" data-keywords="时间 趋势 时序 年龄 折线 line trajectory">
+  <a class="viz-preview" href="comparisons.html?kind=trend" aria-label="打开时间趋势折线图"><img src="../assets/extra-plots/gallery/trend.svg" alt="时间趋势折线图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=trend">时间趋势折线图</a></h3><p>同一系列的观测值随时间怎样变化？</p><p class="viz-format">每个系列和时间点对应一个值。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=trend">打开绘图室</a><a download href="../assets/extra-plots/examples/trend.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="composition" data-keywords="组成 比例 分母 组别 堆叠 stacked bar">
+  <a class="viz-preview" href="comparisons.html?kind=composition" aria-label="打开百分比堆叠图"><img src="../assets/extra-plots/gallery/composition.svg" alt="百分比堆叠图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=composition">百分比堆叠图</a></h3><p>不同组的表型组成各占多少？</p><p class="viz-format">各组每一互斥类别的非负数量。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=composition">打开绘图室</a><a download href="../assets/extra-plots/examples/composition.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="effects" data-keywords="区间 置信区间 forest 森林图 CI">
+  <a class="viz-preview" href="comparisons.html?kind=interval" aria-label="打开效应量区间图"><img src="../assets/extra-plots/gallery/interval.svg" alt="效应量区间图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=interval">效应量区间图</a></h3><p>各比较的效应方向和不确定性如何？</p><p class="viz-format">估计值及在同一尺度上计算的区间上下限。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=interval">打开绘图室</a><a download href="../assets/extra-plots/examples/interval.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="differential" data-keywords="平均丰度 差异 基因 蛋白 log2FC 偏差">
+  <a class="viz-preview" href="comparisons.html?kind=ma" aria-label="打开MA 图"><img src="../assets/extra-plots/gallery/ma.svg" alt="MA 图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=ma">MA 图</a></h3><p>变化幅度是否随平均丰度而改变？</p><p class="viz-format">每个条目的平均 log₂ 丰度和 log₂FC。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=ma">打开绘图室</a><a download href="../assets/extra-plots/examples/ma.csv">示例 CSV</a></div></div>
+</article>
+<article class="viz-card" data-table="effects" data-keywords="排名 排序 棒棒糖 lollipop 效应">
+  <a class="viz-preview" href="comparisons.html?kind=ranking" aria-label="打开排名棒棒糖图"><img src="../assets/extra-plots/gallery/ranking.svg" alt="排名棒棒糖图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="comparisons.html?kind=ranking">排名棒棒糖图</a></h3><p>候选条目如何按带符号的效应值排序？</p><p class="viz-format">条目名称和同一尺度的数值。</p>
+  <div class="viz-card-actions"><a href="comparisons.html?kind=ranking">打开绘图室</a><a download href="../assets/extra-plots/examples/ranking.csv">示例 CSV</a></div></div>
+</article>
+</div>
+<p id="viz-no-results" hidden>没有匹配的图型。可更换关键词，或选择“所有数据”。</p>
+<script src="../assets/experivisualization/gallery.js" defer></script>
+```
+
+[图注与统计口径](../analysis/plot-style.qmd) · [可复画的 R / Python 样式模板](../analysis/app/figure-styles.html) · [从表达矩阵做分析](../analysis/index.qmd) · [在通路图上对照两份结果](../pathway/index.qmd)
+
+## 科研矢量素材
+
+按类别或关键词查找线虫、神经元、细胞器、成像仪器和实验耗材。预览中可下载原始 SVG、复制作者署名，或将素材放进画布组合成图。
+
+[浏览全部素材](elements.qmd){.viz-primary} · [打开空白画布](compose.qmd)
+
+## 实验设计图
+
+::: {.viz-template}
+[![线虫模型、神经元标记、磁珠富集与质谱检测四步设计示例](../assets/experivisualization/turboid-example.svg)](schematic.qmd)
+
+::: {}
+### 线虫神经元 TurboID
+
+修改组别、采样日龄和环节，导出整张设计图或单个矢量素材。SVG 里的文字和图形可继续编辑。
+
+[打开设计图编辑器](schematic.qmd){.viz-primary}
+:::
+:::
+

@@ -131,6 +131,9 @@ tbody tr:hover td { background: #fbfdfc; }
 .chart-card { min-width: 0; margin: 0; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: white; }
 .chart-card figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); font-size: 14px; font-weight: 750; }
 .chart-actions { display: inline-flex; gap: 6px; }
+#volcanoPanel figcaption, #volcanoPanel .chart-actions { flex-wrap: wrap; }
+#volcanoTransferStatus:not(:empty) { margin: .65rem 1rem 0; }
+#volcanoTransferStatus:empty { display: none; }
 .chart-actions button { padding: 4px 7px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--teal-dark); font-size: 11px; font-weight: 750; }
 .chart-actions button:hover { border-color: var(--teal); }
 .chart-frame { min-height: 210px; margin-top: 8px; overflow: auto; }

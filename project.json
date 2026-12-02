@@ -9,7 +9,7 @@
   "planned_languages": [
     "en"
   ],
-  "site_version": "0.5.0",
+  "site_version": "0.6.0",
   "maintainer": {
     "name_en": "Shuaihan He",
     "name_zh": "何帅涵",
@@ -270,7 +270,7 @@
   "repository_url": "https://github.com/heshuaihan/ExperiTome",
   "site_url": "https://heshuaihan.github.io/ExperiTome/",
   "publication_status": "site-published",
-  "release_status": "0.4.0-published",
+  "release_status": "0.6.0-authorized-for-publication",
   "prepared_on": "2026-10-18",
   "naming_status": "confirmed",
   "name_check_date": "2026-10-18",
@@ -279,7 +279,10 @@
     "Protocols",
     "Data",
     "Analysis",
-    "Image"
+    "Image",
+    "Pathway",
+    "Tools",
+    "Visualization"
   ],
   "brand_values": [
     "Built from experience",
@@ -300,27 +303,29 @@
     "whole_table_comparison": "included-in-v0.5.0",
     "pathway_workbench": "included-in-v0.5.0",
     "protocol_submissions": "included-in-v0.5.0",
-    "phenotype_summary": "included-in-v0.5.0"
+    "phenotype_summary": "included-in-v0.5.0",
+    "visualization_workspace": "included-in-v0.6.0",
+    "bench_tools": "included-in-v0.6.0"
   },
   "tagline_zh": "源于实践，助力发现。",
   "brand_asset": "assets/experitome-hero.png",
   "brand_asset_version": "v3",
-  "repository_description": "A life sciences handbook for sharing protocols, comparing omics studies, analyzing data, reviewing microscopy images, and exploring pathway maps.",
+  "repository_description": "A life sciences handbook for experimental protocols, bench calculations, omics analysis, microscopy, pathway maps and scientific figures.",
   "website_status": "deployed",
   "maintenance_mode": "local-first",
   "release_policy": "publish-authorized-release",
-  "library_revision": "2026-12-02-v0.5.0",
+  "library_revision": "2026-12-02-v0.6.0",
   "standard_version": "0.2",
   "logo_asset": "assets/experitome-mark.svg",
   "logo_original_asset": "assets/experitome-logo-v1.png",
   "logo_version": "v1",
   "logo_generated_on": "2026-10-19",
   "release_authorized_on": "2026-12-02",
-  "last_published_version": "0.4.0",
-  "last_published_commit": "ef19b8dbafdeab3237e31b438a810ef81f1751c3",
-  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/44862569157",
-  "last_publication_date": "2026-11-21",
+  "last_published_version": "0.5.0",
+  "last_published_commit": "682e0a7641d8f1802b00f923e6f2a519e33c50cc",
+  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/46830737445",
+  "last_publication_date": "2026-12-02",
   "experiatlas_url": "https://heshuaihan.github.io/ExperiTome/atlas/",
   "experianalysis_url": "https://heshuaihan.github.io/ExperiTome/analysis/app/",
-  "last_payload_commit": "ef19b8dbafdeab3237e31b438a810ef81f1751c3"
+  "last_payload_commit": "682e0a7641d8f1802b00f923e6f2a519e33c50cc"
 }

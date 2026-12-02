@@ -14,7 +14,7 @@ const matrixKinds = new Set(['pca','expression','correlation']);
 const labels = {x:'横轴数据列',y:'纵轴数据列',id:'条目标识',logFC:'log₂ 倍数变化',FDR:'校正 P 值',PValue:'原始 P 值',term:'通路名称',ratio:'命中比例',count:'命中数'};
 const drafts = new Map();
 const customColors=new Map();
-let kind, data, source, pendingRead=0, demoGrouping=false;
+let kind, data, source, pendingRead=0, demoGrouping=false, analysisTable=false;
 const currentColumns = () => Object.fromEntries([...$('mapping').querySelectorAll('select')].map(s=>[s.dataset.key,s.value]));
 const palette = () => plotPalettes[$('palette').value];
 
@@ -133,7 +133,7 @@ function paint() {
     case 'pca': drawPca(c,d.pca,d.sampleIds,design,{ellipses:$('ellipses').checked,labels:$('labels').checked,ungroupedColor:theme.groups[0],title:title || 'Principal component analysis'});break;
     case 'correlation':drawCorrelation(c,d.sampleIds,d.correlation,design,{title,method:d.method,cluster:$('cluster').checked,heat:theme.heat});break;
     case 'expression':drawHeatmap(c,d,design,{mode:'expression',title:title || 'Expression heatmap',cluster:$('cluster').checked,maxFeatures:Number($('features').value),heat:theme.heat});break;
-    case 'volcano':drawVolcano(c,d.differential,{metric:$('metric').value,title:title || 'Volcano plot',threshold:$('cutoff').valueAsNumber,lfcThreshold:$('effect').valueAsNumber,directions:theme.directions});break;
+    case 'volcano':drawVolcano(c,d.differential,{metric:$('metric').value,title:title || 'Volcano plot',threshold:$('cutoff').valueAsNumber,lfcThreshold:$('effect').valueAsNumber,directions:theme.directions,target:$('highlight').value,labels:$('volcanoLabel').checked});break;
     case 'enrichment':drawPathway(c,d.rows,{method:'supplied',title:title || 'Pathway enrichment',limit:Number($('pathways').value),ramp:theme.enrichment});break;
   }
   const svg=c.querySelector('svg');
@@ -144,6 +144,10 @@ function paint() {
   if(kind==='expression') notes.push('按变异度取最多 '+$('features').value+' 个特征，色标为行 Z 分数。');
   if(kind==='enrichment') notes.push('按 FDR 从小到大显示最多 '+$('pathways').value+' 条有命中的通路。');
   if(kind==='volcano') notes.push('方向色来自 '+$('metric').value+' ≤ '+$('cutoff').value+' 且 |log₂FC| ≥ '+$('effect').value+' 的条目。');
+  if(kind==='volcano' && $('highlight').value) {
+    const marked=d.differential.find(row=>row.id===$('highlight').value);
+    if(!marked || marked.logFC==null || marked[$('metric').value]==null) notes.push('当前图中找不到可高亮的条目。');
+  }
   if(kind==='scatter') {
     notes.push('完整配对 '+d.points.length+' 行，缺失排除 '+d.excluded+' 行。');
     if (d.coefficient===null) notes.push('至少一列没有变异，相关系数未定义。');
@@ -155,22 +159,28 @@ function render() {
   try {
     const columns=currentColumns();
     if(Object.values(columns).some(v=>!v)) throw Error('请为每个绘图字段选择对应的数据列。');
-    data=parsePlotData(kind,$('table').value,$('metadata').value,{paired:$('paired').checked,metric:$('metric').value,method:$('method').value,columns});
+    data=parsePlotData(kind,$('table').value,$('metadata').value,{paired:$('paired').checked,metric:$('metric').value,method:$('method').value,columns,analysisTable});
     syncGroupStyles();paint();
   } catch(error) { invalidate();status(error.message,true); }
 }
 function showExample() {
   pendingRead++;
+  if(analysisTable && kind==='volcano') {
+    $('figureTitle').value='';$('cutoff').value='0.05';$('effect').value='0';
+  }
+  analysisTable=false;
+  $('highlight').value='';
+  $('volcanoLabel').checked=true;
   const example=plotExample(kind);
   $('table').value=example.text;$('metadata').value=example.groupText || '';
   demoGrouping = Boolean(example.groupText);
   source='合成示例';$('source').textContent=source;
   $('metric').value='FDR';configureColumns();render();
 }
-function choose(next) {
+function choose(next, waitForAnalysis=false) {
   if (kind===next) return;
   pendingRead++;
-  if(kind) drafts.set(kind,{text:$('table').value,meta:$('metadata').value,demoGrouping,source,title:$('figureTitle').value,columns:currentColumns(),metric:$('metric').value});
+  if(kind) drafts.set(kind,{text:$('table').value,meta:$('metadata').value,demoGrouping,source,title:$('figureTitle').value,columns:currentColumns(),metric:$('metric').value,analysisTable,highlight:$('highlight').value,labels:$('volcanoLabel').checked});
   kind=next;
   for(const tab of $('kinds').children) tab.setAttribute('aria-pressed',String(tab.dataset.kind===kind));
   $('chartName').textContent=kinds.get(kind);
@@ -181,11 +191,13 @@ function choose(next) {
   $('methodField').hidden=!['scatter','correlation'].includes(kind);
   $('clusterField').hidden=!['expression','correlation'].includes(kind);
   $('featureField').hidden=kind!=='expression';$('pathwayField').hidden=kind!=='enrichment';
-  $('cutoffField').hidden=$('effectField').hidden=kind!=='volcano';
+  for(const field of ['cutoffField','effectField','highlightField','volcanoLabelField']) $(field).hidden=kind!=='volcano';
   syncSwatches();
   const previous=drafts.get(kind);
   $('figureTitle').value=previous?.title || '';
+  if(waitForAnalysis) { invalidate();return; }
   if(!previous) { showExample();return; }
+  analysisTable=previous.analysisTable;$('highlight').value=previous.highlight;$('volcanoLabel').checked=previous.labels;
   $('table').value=previous.text;$('metadata').value=previous.meta;$('metric').value=previous.metric;
   demoGrouping = previous.demoGrouping;
   source=previous.source;$('source').textContent=source;configureColumns(previous.columns);render();
@@ -210,12 +222,12 @@ $('file').onchange=async()=>{
   try {
     if(file.size>16*1024*1024) throw Error('单项作图支持 16 MiB 以内的文本表。');
     const text=await file.text();if(ticket!==pendingRead)return;
-    $('table').value=text;replaceTableSource(file.name);configureColumns();render();
+    analysisTable=false;$('highlight').value='';$('table').value=text;replaceTableSource(file.name);configureColumns();render();
   }catch(error){if(ticket===pendingRead){invalidate();status(error.message,true);}}
 };
 $('paired').onchange=render;
 $('method').onchange=render;
-for(const id of ['boxes','labels','ellipses','axis','figureTitle','showTitle','font','background','cluster','features','pathways','cutoff','effect']) $(id).oninput=paint;
+for(const id of ['boxes','labels','ellipses','axis','figureTitle','showTitle','font','background','cluster','features','pathways','cutoff','effect','highlight','volcanoLabel']) $(id).oninput=paint;
 for(const id of ['size','widthMm','resolution']) $(id).oninput=syncSize;
 $('palette').oninput=()=>{
   customColors.clear();syncSwatches();syncGroupStyles();paint();
@@ -254,4 +266,37 @@ $('legend').onclick=()=>download('legend');
 $('pdf').onclick=()=>download('pdf');
 $('svg').onclick=()=>download('svg');$('png').onclick=()=>download('png');
 const requested=new URLSearchParams(location.search).get('kind');
-choose(kinds.has(requested)?requested:'groups');
+if (requested==='volcano' && location.hash==='#analysis-result') {
+  choose('volcano', true);
+  receiveAnalysisVolcano();
+} else choose(kinds.has(requested)?requested:'groups');
+
+function receiveAnalysisVolcano() {
+  const unavailable='未连接到原分析页。可回到分析结果重新打开，或手动导入差异表。';
+  $('source').textContent='分析结果';
+  if (!window.opener || !['http:', 'https:'].includes(location.protocol)) { status(unavailable,true);return; }
+  const ticket=pendingRead;
+  const channel=new MessageChannel();
+  status('等候当前比较的数据…');
+  const timeout=setTimeout(()=>{
+    channel.port1.close();if(ticket===pendingRead) status(unavailable,true);
+  },25000);
+  channel.port1.onmessage=event=>{
+    clearTimeout(timeout);channel.port1.close();
+    if(ticket!==pendingRead || kind!=='volcano') return;
+    const result=event.data;
+    if (!result || typeof result.table!=='string' || typeof result.comparison!=='string' ||
+        !['FDR','PValue'].includes(result.metric) || !Number.isFinite(result.threshold) ||
+        result.threshold<=0 || result.threshold>1 || !Number.isFinite(result.lfcThreshold) || result.lfcThreshold<0) {
+      status('收到的分析结果缺少有效数据或阈值。请返回分析页重新打开。',true);return;
+    }
+    analysisTable=true;
+    source='ExperiAnalysis · '+result.comparison;$('source').textContent=source;
+    $('table').value=result.table;$('figureTitle').value=result.comparison+' · volcano plot';
+    $('metric').value=result.metric;$('cutoff').value=result.threshold;$('effect').value=result.lfcThreshold;
+    $('highlight').value=result.target||'';$('volcanoLabel').checked=result.labels!==false;
+    configureColumns();render();
+  };
+  window.opener.postMessage('experitome:volcano-ready',location.origin,[channel.port2]);
+  window.opener=null;
+}

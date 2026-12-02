@@ -1,0 +1,52 @@
+#marker-library { color: #193e39; }
+#marker-library [hidden] { display: none !important; }
+.marker-filter, .marker-fields { display: grid; grid-template-columns: 2fr 1fr; gap: .8rem; }
+#marker-library label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+#marker-library input, #marker-library select { min-width: 0; width: 100%; border: 1px solid #a9beb9; border-radius: .4rem; padding: .52rem .65rem; font: inherit; color: #193e39; background: white; }
+.marker-status, .marker-source { color: #536762; font-size: .85rem; }
+.marker-status { margin: .65rem 0; }
+.marker-status:empty { margin: 0; }
+.marker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.marker-card { scroll-margin-top: 6rem; border: 1px solid #c3d1ce; padding: 1rem; border-radius: .65rem; min-width: 0; background: white; overflow-wrap: anywhere; }
+.marker-card h2 { margin: .15rem 0 .8rem; border: 0; padding: 0; font-size: 1.16rem; line-height: 1.4; color: #153c37; }
+.marker-card p { margin: .65rem 0; }
+.marker-card .marker-brand { margin: 0; font-size: .83rem; font-weight: 650; color: #446060; }
+.marker-diagram, .marker-photo { display: block; width: 100%; max-width: 324px; object-fit: contain; margin: 0 auto; }
+.marker-diagram { height: auto; }
+.marker-photo { max-height: 24rem; }
+.marker-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; font-size: .89rem; margin-top: .85rem; }
+.marker-links a { color: #175955; }
+#marker-library button { border: 1px solid #37645f; border-radius: .4rem; background: #234f49; color: white; padding: .45rem .8rem; font: inherit; }
+#marker-library .marker-remove { border: 0; background: transparent; color: #6b504c; font-size: .85rem; text-decoration: underline; padding: .25rem 0; }
+#marker-add { border-top: 1px solid #c3d1ce; margin: 1.4rem 0 0; padding: 1rem 0; }
+#marker-add summary { font-weight: 650; cursor: pointer; }
+#marker-form { display: grid; gap: .8rem; }
+#marker-form button { justify-self: start; }
+@media (max-width: 580px) {
+  .marker-fields { grid-template-columns: 1fr; }
+  .marker-filter { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+}
+
+.marker-catalog { border: 1px solid #c3d1ce; border-radius: .65rem; padding: clamp(.8rem, 2.2vw, 1.45rem); margin: .75rem 0 1rem; background: #fff; scroll-margin-top: 5rem; }
+#marker-picker { max-width: 100%; margin: 0 0 1rem; }
+#marker-picker select { padding-right: 2rem; text-overflow: ellipsis; }
+.marker-model-detail { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1.3rem; }
+.marker-spec { flex: 2 1 17rem; min-width: 0; }
+.marker-spec h2 { color: #193e39; margin: .15rem 0 .4rem; padding: 0; border: 0; font-size: clamp(1.15rem, 2vw, 1.52rem); line-height: 1.45; }
+.marker-spec p { margin: .45rem 0; }
+.marker-spec .marker-brand { color: #506561; font-size: .8rem; font-weight: 650; letter-spacing: .015em; }
+.marker-band-title { font-weight: 650; font-size: .9rem; }
+.marker-bands { display: flex; list-style: none; gap: .32rem; flex-wrap: wrap; margin: .4rem 0 .55rem; padding: 0; }
+.marker-bands li { font-variant-numeric: tabular-nums; font-size: .88rem; border: 1px solid #c8d5d2; background: #f7f9f8; border-radius: .25rem; padding: .15rem .42rem; }
+.marker-bands .marker-reference { font-weight: 700; color: #fff; background: #345d57; border-color: #345d57; }
+.marker-official { flex: 1 1 12.5rem; min-width: 0; margin: 0; text-align: center; }
+.marker-official img { max-width: 100%; max-height: 23rem; width: auto; height: auto; display: block; margin: 0 auto; }
+.marker-official figcaption { font-size: .79rem; color: #506561; margin: .45rem 0 0; }
+.marker-history summary, .marker-coverage summary { color: #294b44; font-weight: 600; cursor: pointer; }
+.marker-history[open] summary { margin-bottom: .8rem; }
+.marker-coverage { margin: 1.2rem 0; }
+.marker-coverage p { font-size: .91rem; margin: .65rem 0; }
+@media (max-width: 620px) {
+  .marker-model-detail { flex-direction: column-reverse; gap: .7rem; }
+  .marker-official, .marker-spec { width: 100%; flex-basis: auto; }
+}

@@ -10,6 +10,8 @@ order: 2
 
 [← 全部实验路线](../index.qmd)
 
+[编辑神经元 TurboID 实验设计图](../../visualization/schematic.qmd)可调整组别、采样日龄和图中环节，导出用于汇报的 SVG。
+
 ## 决定走哪一支
 
 | 分支 | 选择与交接 |

@@ -9,6 +9,8 @@ body-classes: "image-home"
 
 [打开图像判读工作台](../assets/experiimage/index.html){.btn .btn-primary}
 
+给显微图加标尺，或从像素换算视野和矩形面积，可直接使用[显微标尺与测量](../tools/imaging.qmd)。工具另存标注副本，可同时下载标定依据。
+
 ## 用合成图核对第一次测量
 
 1. 点击“载入合成图”，队列中会出现三张 320 × 160 的练习图。每张左上角均有一个 2 × 2 的强度标定区。

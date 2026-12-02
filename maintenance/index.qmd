@@ -3,7 +3,7 @@ title: "总维护日志与概述"
 description: "实验路线、数据与分析工具的维护记录、当前范围与方法版本。"
 ---
 
-维护者于 2026-12-02 授权发布 v0.5.0。[查看网站部署记录](https://github.com/heshuaihan/ExperiTome/actions/workflows/publish.yml)
+维护者于 2026-12-02 授权发布 v0.6.0。[查看发布工作流](https://github.com/heshuaihan/ExperiTome/actions/workflows/publish.yml)
 
 ## 当前概述
 
@@ -15,10 +15,16 @@ description: "实验路线、数据与分析工具的维护记录、当前范围
 
 [ExperiAnalysis 独立分析工作台](../analysis/browser-workbench.qmd)支持基因组变异、转录组和蛋白组分析，并提供单项作图。公开版与本机助手的下载入口见工作台说明。
 
+[科研绘图](../visualization/index.qmd)提供统计图、开放素材和示意图画布。[实验小工具](../tools/index.qmd)提供配液、上样量计算、显微标尺与 Marker 货号查询。
+
 ## 每轮维护
 
 | 日期 / 编号 | 主题及整体变化 | 检查与发布状态 |
 |---|---|---|
+| 2026-12-02<br>MAINT-20261202-05 | [ExperiTome v0.6.0 发布记录](entries/2026-12-02-05-v060-release.qmd)<br>七个工作区纳入科研绘图、开放 SVG 素材、实验计算、Marker 货号查询和显微标定，统一整站版本与引用信息。 | 发布前功能候选检查 190 个 HTML、6,564 个文件，0 项错误。74 份厂家原件及 45 份裁切图共 119 个摘要均未在候选中命中。<br>v0.6.0 已授权发布 |
+| 2026-12-02<br>MAINT-20261202-04 | [生工原图、成像工具与科研绘图扩充](entries/2026-12-02-04-marker-imaging-figures.qmd)<br>按厂家基础型号收录生工 Marker，扩展显微标尺、上样计算、七种统计图和可拼图的开放科研矢量素材。 | 核对厂家目录及原件来源、科研 SVG 的逐项许可和校验值、统计图合成数据及成像像素标定。<br>本地审阅版 |
+| 2026-12-02<br>MAINT-20261202-03 | [科研绘图与实验小工具工作区](entries/2026-12-02-03-visualization-and-tools.qmd)<br>ExperiVisualization 和 ExperiTool 各设独立版面，接入成图库、可编辑实验设计图、配液计算及两款 Marker 图卡。 | 核对七种合成示例成图、SVG 编辑与重开、四类实验计算，以及两款 Marker 的厂家规格和本机照片存取。<br>本地审阅版 |
+| 2026-12-02<br>MAINT-20261202-02 | [v0.5.0 部署与线上验收](entries/2026-12-02-02-v050-deployment.qmd)<br>将 v0.5.0 发布到现有 GitHub Pages 网站，核对五个工作区、投稿入口、通路文件、模板下载及两页嵌入的论文数据。 | CI 检查 177 个 HTML 页面、6,215 个文件，未报告错误。匿名访问的 18 个线上地址均返回 HTTP 200。<br>v0.5.0 已部署，线上抽查通过 |
 | 2026-12-02<br>MAINT-20261202-01 | [ExperiTome v0.5.0 发布记录](entries/2026-12-02-01-v050-release.qmd)<br>整理五个工作区的版本与引用信息，纳入三物种通路原图、组学整表比对、逐虫表型统计和实验方法投稿。 | 核对 1,405 个独立通路图文件及其分子索引、海马蛋白组比较与方法投稿草稿。发布范围、验收记录和部署入口见详情。<br>已授权发布 |
 | 2026-12-01<br>MAINT-20261201-08 | [三物种通路图库与实验方法投稿](entries/2026-12-01-08-pathway-library-protocol-submissions.qmd)<br>收录同一月度版本的线虫、小鼠和人 WikiPathways 原图。访客可从实验路线目录准备投稿，通过公开 Issue 提交给维护者。 | 逐包核对 1,405 张 SVG 的归档、物种和 WP 标识。投稿测试覆盖中文短稿、长稿、草稿导出和手机排版。<br>Local review |
 | 2026-12-01<br>MAINT-20261201-07 | [组学整表比对、通路双图与显微表型统计](entries/2026-12-01-07-study-pathway-phenotype.qmd)<br>首页恢复实验记录本概念图，新增通路工作区。论文参考表、同源关系、通路节点与逐图判读支持从原始记录追溯到比较结果。 | Tsumagari 海马参考表逐行复核，6,910 个蛋白和原文报告的 150 个上调、93 个下调一致。应用验收与范围见详情。<br>Local review |

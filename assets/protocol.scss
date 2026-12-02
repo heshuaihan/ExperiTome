@@ -39,6 +39,8 @@ $line-height-base: 1.75;
 .analysis-home, .analysis-card, body:has(#quarto-header .nav-link.active[href$="analysis/index.html"]) { --lab-accent: var(--lab-analysis); --lab-tint: #fbf0e9; }
 .image-home, .image-card, body:has(#quarto-header .nav-link.active[href$="image/index.html"]) { --lab-accent: var(--lab-image); --lab-tint: #f3eff8; }
 .pathway-home, .pathway-card, body:has(#quarto-header .nav-link.active[href$="pathway/index.html"]) { --lab-accent: var(--lab-pathway); --lab-tint: #f2f5e9; }
+.tool-home, .tool-card, body:has(#quarto-header .nav-link.active[href$="tools/index.html"]) { --lab-accent: #87601d; --lab-tint: #faf5e9; }
+.visualization-home, .visualization-card, body:has(#quarto-header .nav-link.active[href$="visualization/index.html"]) { --lab-accent: #934263; --lab-tint: #faf1f5; }
 html { scroll-padding-top: 5rem; }
 body { color: var(--lab-body); text-rendering: optimizeLegibility; }
 #quarto-content { padding-top: clamp(.85rem, 2vw, 1.9rem); padding-bottom: 3rem; align-items: start; }

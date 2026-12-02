@@ -16,6 +16,8 @@ body-classes: "protocol-detail"
 
 **输出：**未剪裁全膜、原始 CZI、样品和染色记录。
 
+实验室目前使用生工 Marker。读膜时按瓶签上的具体货号在[生工 Marker 图卡库](../../tools/markers.qmd)核对分子量和定位色带。复核旧记录时，若记录明确为 Thermo 26616，可查[对应的历史参考卡](../../tools/markers.qmd#pageruler-26616)。
+
 **文档状态：**本地审阅稿；引用条件不等于本地验证。
 :::
 

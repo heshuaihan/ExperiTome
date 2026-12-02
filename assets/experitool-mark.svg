@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ExperiTool · 量筒与刻度</title>
+  <g stroke="#77531a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fffaf0" d="M12 9h30l-5 7v31a9 9 0 0 1-18 0V16z"/>
+    <path fill="#e9bf6d" d="M19 33c5-3 12 3 18 0v14a9 9 0 0 1-18 0z"/>
+    <path fill="none" d="M34 21h-7m7 7h-4m4 13h-7M28 56v4m-11 0h22"/>
+    <path fill="none" d="M48 23v26m-4-20 4-6 4 6m-8 14 4 6 4-6"/>
+  </g>
+</svg>

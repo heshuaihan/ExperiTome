@@ -1,0 +1,57 @@
+---
+title: "线虫神经元 TurboID 实验设计图"
+subtitle: "ExperiVisualization"
+description: "编辑组别、采样日龄与实验环节，导出分层 SVG 或独立矢量素材。"
+body-classes: "viz-workspace"
+toc: false
+format:
+  html:
+    css: ../assets/experivisualization/workspace.css
+    grid:
+      body-width: 1080px
+---
+
+[返回成图库](index.qmd) · [查看对应的 TurboID 方法](../protocols/turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)
+
+将组别和日龄替换为自己的设计。初始分组和日龄仅作排版示例。整图、流程和单个素材均可导出为 SVG。
+
+```{=html}
+<div class="viz-editor" id="design-editor">
+  <div id="design-canvas" class="viz-canvas" aria-label="当前设计预览"><img src="../assets/experivisualization/turboid-example.svg" width="1120" style="width:100%;height:auto" alt="线虫神经元 TurboID 默认设计示例"></div>
+  <noscript><p>启用 JavaScript 后可编辑设计。<a href="../assets/experivisualization/turboid-example.svg" download>下载默认 SVG</a></p></noscript>
+  <div id="design-controls" hidden>
+    <div class="viz-preview-tools"><button type="button" id="design-zoom" aria-controls="design-canvas" aria-pressed="false">放大预览</button></div>
+    <div class="viz-form">
+      <fieldset><legend>实验设计</legend>
+        <label for="design-title">图标题<input id="design-title" type="text" maxlength="54" required></label>
+        <label for="design-groups">组别（每行一组，最多 6 组）<textarea id="design-groups" rows="2" maxlength="220"></textarea></label>
+        <label for="design-days">采样日龄（每行一项，最多 6 项）<textarea id="design-days" rows="2" maxlength="220"></textarea></label>
+      </fieldset>
+      <fieldset id="design-stages"><legend>显示的实验环节</legend></fieldset>
+    </div>
+    <div class="viz-download">
+      <label for="design-mode">预览与导出范围
+        <select id="design-mode">
+          <option value="full">整张设计图</option>
+          <option value="workflow">仅实验流程</option>
+          <optgroup label="独立素材 · 透明背景">
+            <option value="worm">线虫</option><option value="neuron">神经元</option>
+            <option value="beads">磁珠富集</option><option value="mass">质谱仪</option>
+          </optgroup>
+        </select>
+      </label>
+      <button class="viz-primary" type="button" id="design-save">下载可编辑 SVG</button>
+    </div>
+    <div class="viz-actions">
+      <button type="button" id="design-open">重开已导出的 SVG</button><input type="file" accept=".svg,image/svg+xml" hidden id="design-file">
+      <button type="button" id="design-reset">恢复示例</button>
+    </div>
+    <p class="viz-notice" role="status" aria-live="polite" id="design-status"></p>
+  </div>
+</div>
+<script src="../assets/experivisualization/schematic.js" defer></script>
+```
+
+整图保留标题、分组、采样日龄和流程的独立图层，重新打开 SVG 可以接着改设计。流程导出仅包含可见环节，单个素材使用透明背景。三种导出都保留矢量图形与署名。
+
+图形为 ExperiTome 原创矢量示意，按本站 [CC BY 4.0](../licensing/index.qmd) 文档许可使用。SVG 内附作者、许可和实验路线出处。神经元采用通用形态示意，具体品系、神经元身份和操作条件记录在实验方案中。

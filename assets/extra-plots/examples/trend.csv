@@ -1,0 +1,9 @@
+series,time,value
+Protein A,1,1.0
+Protein A,3,1.5
+Protein A,7,1.6
+Protein A,12,1.2
+Protein B,1,1.2
+Protein B,3,1.0
+Protein B,7,0.8
+Protein B,12,0.9

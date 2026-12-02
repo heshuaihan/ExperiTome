@@ -12,13 +12,17 @@ body-classes: "analysis-home"
 
 ::: {.analysis-actions}
 [打开组学工作台](app/index.html){.btn .btn-primary}
-[用结果表作图](app/plot.html){.btn .btn-outline-secondary}
+[用已有结果作图](../visualization/index.qmd){.btn .btn-outline-secondary}
 [按个体统计显微表型](app/phenotype.html){.analysis-guide}
 [选择绘图模板](plot-style.qmd){.analysis-guide}
 [输入与方法说明](browser-workbench.qmd){.analysis-guide}
 :::
 
-手头已有 CSV / TSV，可直接进入**单项作图**。本地阅读版也支持双击运行，包含七种图型与 SVG、PNG、打印为 PDF 三种输出。若要从表达矩阵拟合差异模型，进入**组学工作台**，使用网页服务或启动本机版本。
+完成差异分析后，可以把当前比较的完整结果送入独立绘图室。火山图会带上当前选择的 P 值或 FDR、效应量阈值和高亮条目。已有结果表也可直接选择下列入口。
+
+- 对照论文里的变化方向和原始行，进入 [ExperiAtlas 整表比对](../data/study-compare.html)。
+- 定位变化的分子，进入 [ExperiPathway 通路图对照](../pathway/index.qmd)。
+- 编辑火山图或富集气泡图，进入 [ExperiVisualization 科研绘图](../visualization/index.qmd)。
 
 <div class="analysis-capacity">
 <strong>文件在当前浏览器标签页内处理。</strong> 浏览器不上传输入文件。表达数据单文件上限为 250 MiB；DIA-NN 浏览器报告上限为 500 万行。

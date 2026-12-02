@@ -185,6 +185,14 @@ def write_asset(path, data):
             staged.unlink(missing_ok=True)
 
 
+def gzip_table(data):
+    # A blank filename, zero timestamp and platform-neutral gzip header also work on Python 3.11/3.12.
+    buffer = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, mtime=0, compresslevel=9) as packed:
+        packed.write(data)
+    return buffer.getvalue()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--site", type=Path, default=Path.cwd(), help="Output site root")
@@ -205,7 +213,7 @@ def main():
     li = (paper_dir / f"{LI}.tsv.gz").read_bytes()
     verify(gzip.decompress(li), LI_SHA256, "Li TSV")
     compressed = {LI: li}
-    compressed.update({study: gzip.compress(data, compresslevel=9, mtime=0) for study, data, _ in tables})
+    compressed.update({study: gzip_table(data) for study, data, _ in tables})
     pages = {}
     for filename in PAGE_STUDIES:
         template = (args.template_dir / (filename + ".in")).read_text(encoding="utf-8")

@@ -15,6 +15,8 @@ description: "根据手中的样品查找操作步骤，或浏览全部制样模
 
 手里有澄清裂解液或复溶蛋白，需要估算总蛋白浓度和下游取样量。
 
+[由浓度和所需质量计算取样体积](../tools/calculators.qmd#mass)
+
 [打开 BCA 蛋白定量 →](modules/MOD-PROT-001_蛋白定量与留样.qmd)
 :::
 
