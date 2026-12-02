@@ -1,5 +1,5 @@
 ---
-title: "Analysis"
+title: "ExperiAnalysis"
 subtitle: "基因组、转录组与蛋白组的浏览器分析工作台"
 description: "使用已有 VCF、RNA-seq counts 或 DIA-NN 定量结果做质控、比较、制图和报告。"
 body-classes: "analysis-home"
@@ -11,10 +11,14 @@ body-classes: "analysis-home"
 从 VCF、bulk RNA-seq counts 或 DIA-NN 定量结果开始，在浏览器中完成质控、比较和制图，并下载可离线阅读的 HTML 报告。
 
 ::: {.analysis-actions}
-[打开 ExperiAnalysis 工作台 →](app/index.html){.btn .btn-primary}
-[直接打开绘图工作室 →](app/index.html?view=plot){.btn .btn-outline-secondary}
+[打开组学工作台](app/index.html){.btn .btn-primary}
+[用结果表作图](app/plot.html){.btn .btn-outline-secondary}
+[按个体统计显微表型](app/phenotype.html){.analysis-guide}
+[选择绘图模板](plot-style.qmd){.analysis-guide}
 [输入与方法说明](browser-workbench.qmd){.analysis-guide}
 :::
+
+手头已有 CSV / TSV，可直接进入**单项作图**。本地阅读版也支持双击运行，包含七种图型与 SVG、PNG、打印为 PDF 三种输出。若要从表达矩阵拟合差异模型，进入**组学工作台**，使用网页服务或启动本机版本。
 
 <div class="analysis-capacity">
 <strong>文件在当前浏览器标签页内处理。</strong> 浏览器不上传输入文件。表达数据单文件上限为 250 MiB；DIA-NN 浏览器报告上限为 500 万行。
@@ -41,7 +45,7 @@ LFQ 默认不额外归一化或插补。bulk RNA-seq 输入也受 250 MiB 单文
 |---|---|
 | [常规蛋白组分析流程](proteomics-workflow.qmd) · v0.1.0 | 建矩阵、样本 QC、技术重复、缺失、差异、富集与交付 |
 | [常用包怎么选](proteomics-packages.qmd) · v0.1.0 | R/Python 各用什么，先装哪组，如何记录环境 |
-| [绘图风格：大字、简轴、无背景](plot-style.qmd) · v0.1.0 | 图形原则、例外、合成样例与 R/Python 主题 |
+| [科研绘图与模板选择](plot-style.qmd) · v0.3.0 | 用三张合成表练习分组散点、火山图与跨物种相关。从点的含义、图注到配色、图幅与矢量导出 |
 | [从论文与现有项目提炼的习惯](practice-cases.qmd) · v0.1.0 | 7 处实例的用途、可复用做法与专属条件 |
 
 普通总蛋白在 DIA-NN 中一般开启 RT-dependent 归一化；IP/亲和富集另定策略。确认上游已做后，下游默认不额外归一化；新增处理需有 QC 依据。

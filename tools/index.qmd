@@ -4,7 +4,7 @@ subtitle: "ExperiAtlas 已归入 Data"
 description: "旧 Tools 路由的兼容导读。"
 ---
 
-此页面保留旧 `/tools/` 路由，便于访问既有书签。ExperiTome 的主导航入口已整理为 **Protocols、Data、Analysis**；跨物种数据产品统一从 **Data → ExperiAtlas** 进入。
+此页面保留旧 `/tools/` 书签。[ExperiAtlas](../data/index.qmd) 提供整表比对、论文检索和同源查询。[ExperiPathway](../pathway/index.qmd) 提供通路图与两组结果对照。
 
 [前往 Data / ExperiAtlas →](../data/index.qmd)
 

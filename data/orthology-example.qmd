@@ -1,0 +1,32 @@
+---
+title: "从一个线虫基因查到两个小鼠候选"
+subtitle: "ExperiAtlas 实例 · cdka-1"
+description: "用固定数据快照复查一条一对多同源关系，导出两条小鼠配对，并保留来源行及证据编号。"
+---
+
+手上有一行线虫蛋白组结果，基因是 *cdka-1*。要和小鼠数据对照，应当用哪个小鼠基因？这个例子从一个公开基因符号开始。完成后，你会得到一张有两行的配对表，以及能追溯到原查询的来源记录。
+
+## 查询并核对身份
+
+[打开预填 *cdka-1* 的查询](../atlas/index.html#species=worm&target=mouse&query=cdka-1){.btn .btn-primary}
+
+来源选「线虫」，目标选「小鼠」。保留全部候选，点击「开始查询」。先核对源基因为 *cdka-1*，稳定 ID 为 `WBGene00011955`。若改用自己的蛋白组列表，也保留原始输入行号和蛋白组 ID，方便稍后回到定量表。
+
+## 对照两个配对
+
+打开「关系矩阵」或「查看质量指标」。在本站固定快照 `public-20261023-v021` 中，这个查询得到以下直接同源记录。
+
+| 小鼠基因 | 小鼠 Ensembl 稳定 ID | 关系类型 | 同源记录 ID |
+|---|---|---|---|
+| *Cdk5r1* | `ENSMUSG00000048895` | `ortholog_one2many` | `38536624` |
+| *Cdk5r2* | `ENSMUSG00000090071` | `ortholog_one2many` | `38536623` |
+
+两条记录都来自同一条线虫输入。若只见一个候选，先检查目标物种、关系筛选和「仅显示 Ensembl 高置信」选项。上游版本及关系定义见 [Ensembl Genomes release 63 同源表](https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/pan/tsv/ensembl-compara/homologies/)和 [Ensembl 同源类型说明](https://www.ensembl.org/info/genome/compara/homology_types.html)。
+
+## 导出并接回自己的结果
+
+1. 下载「当前可见配对 TSV」。核对 `source_gene_id`、`target_gene_id`、`relationship_type`、`evidence_homology_ids` 和 `snapshot`。这个例子应有一个不同的来源基因、两个不同的目标基因。
+2. 保存「原始结果 TSV」或「完整来源记录」。原始结果按输入行保留，适合回查同一个输入为什么展开成两行。
+3. 如果还有小鼠表达表，用小鼠的稳定 ID 分别连接两行，保留组织、年龄比较、RNA 或蛋白层级，以及未测得的状态。线虫的原始观测仍只计一次。进一步比较年龄变化方向需要两个物种各自的测量值。
+
+[查询其他基因](../atlas/index.html) · [查阅表达资源及单位](index.qmd) · [准备定量结果图](../analysis/plot-style.qmd)

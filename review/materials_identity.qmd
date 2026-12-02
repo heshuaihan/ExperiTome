@@ -4,7 +4,7 @@ description: "记录手稿、PQE 附录、目录与实际使用之间的身份�
 search: false
 ---
 
-产品身份和库存批次分开记录。完整来源标识见货号登记表（本地档案，不随公开版提供），相关来源见[来源登记](../sources/index.qmd)。
+产品身份和库存批次分开记录。完整来源标识见[货号登记表](../materials/reagent_catalog.csv)，相关来源见[来源登记](../sources/index.qmd)。
 
 ## 当前处理
 

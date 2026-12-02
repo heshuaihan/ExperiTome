@@ -1,18 +1,20 @@
 cff-version: 1.2.0
 message: "Please cite the relevant source publications for scientific methods and datasets. Cite this repository for its original documentation and curation."
 type: software
-title: "ExperiTome: Protocols, Analysis and Data"
-version: "0.4.0"
+title: "ExperiTome"
+version: "0.5.0"
 authors:
   - family-names: "He"
     given-names: "Shuaihan"
     affiliation: "Bioscience and Biomedical Engineering Thrust; Brain and Intelligence Research Institute; The Hong Kong University of Science and Technology (Guangzhou)"
-abstract: "ExperiTome connects experimental protocols, ExperiAtlas reference data, ExperiAnalysis browser workflows for LFQ proteomics and bulk RNA, and reproducible research resources. Scientific methods and source datasets retain their own references and validation scope."
+abstract: "ExperiTome is a life sciences handbook for experimental protocols, whole-table comparisons with published omics studies, reproducible data analysis, microscopy scoring and pathway exploration. Researchers can submit a protocol for review. Individual methods, datasets and pathway diagrams carry their source references."
 keywords:
   - experimental protocols
   - research resources
   - proteomics
   - reproducible analysis
   - data curation
+  - microscopy
+  - biological pathways
 repository-code: "https://github.com/heshuaihan/ExperiTome"
 url: "https://heshuaihan.github.io/ExperiTome/"

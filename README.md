@@ -1,74 +1,52 @@
 # ExperiTome
 
-![ExperiTome — Built on experience. Made for discovery. Protocols, Data and Analysis.](assets/experitome-hero.png)
+面向生命科学研究者的实验与分析手册。你可以查一条实验路线，把整张组学结果表与发表研究比较，在通路原图上查看两份数据，也可以从显微图像追溯到每个个体的判读。当前网站版本为 **v0.5.0**（2026-12-02），主要内容为中文。
 
-**源于实践，助力发现。**
+**[打开 ExperiTome](https://heshuaihan.github.io/ExperiTome/)** · [提交实验方法](https://heshuaihan.github.io/ExperiTome/protocols/submit.html) · [更新记录](https://heshuaihan.github.io/ExperiTome/maintenance/index.html)
 
-## 网页阅读
+![ExperiTome 概念图：展开的实验记录本连接实验步骤、数据表与分析图](assets/experitome-hero.webp)
 
-**[打开 ExperiTome 网站 →](https://heshuaihan.github.io/ExperiTome/)**
+## 从你的研究任务开始
 
-[实验方法](https://heshuaihan.github.io/ExperiTome/protocols/index.html) · [主站 Data 说明](https://heshuaihan.github.io/ExperiTome/data/index.html) · [分析流程](https://heshuaihan.github.io/ExperiTome/analysis/index.html) · [项目介绍](https://heshuaihan.github.io/ExperiTome/about.html) · [发展路线](https://heshuaihan.github.io/ExperiTome/roadmap.html)
+| 工作区 | 可以做什么 | 直接使用 |
+|---|---|---|
+| **ExperiProtocol** | 按线虫实验、蛋白质组学、蛋白检测和显微成像浏览七条实验路线，查样品、编号步骤、操作条件和判断标准。 | [浏览实验路线](https://heshuaihan.github.io/ExperiTome/protocols/index.html) · [下载方法模板](https://heshuaihan.github.io/ExperiTome/protocols/index.html#protocol-template) |
+| **ExperiAtlas** | 导入带有基因或蛋白标识及 log₂FC 的结果表，与发表研究逐行比较覆盖、变化方向和效应量。也可查询线虫、小鼠和人的同源关系。 | [整表比对](https://heshuaihan.github.io/ExperiTome/data/study-compare.html) · [研究目录](https://heshuaihan.github.io/ExperiTome/data/paper-datasets.html) · [跨物种查询](https://heshuaihan.github.io/ExperiTome/atlas/) |
+| **ExperiAnalysis** | 从 VCF、bulk RNA-seq 计数或 DIA-NN 定量结果做质控与比较。已有结果表可直接作图，导出 SVG、PNG 或打印为 PDF。 | [组学工作台](https://heshuaihan.github.io/ExperiTome/analysis/app/) · [单项作图](https://heshuaihan.github.io/ExperiTome/analysis/app/plot.html) |
+| **ExperiImage** | 批量判读显微图像、测量矩形 ROI、记录离散亮点和弥散信号。同一个体的多个视野可一起复核，分组统计保留分子、分母和原图依据。 | [开始阅图](https://heshuaihan.github.io/ExperiTome/assets/experiimage/index.html) · [判读与统计说明](https://heshuaihan.github.io/ExperiTome/image/index.html) |
+| **ExperiPathway** | 按物种、通路名或成员查找完整通路图，在同一布局上并排查看两份数据，选择分子核对效应量和来源行。 | [通路工作台](https://heshuaihan.github.io/ExperiTome/assets/experipathway/index.html) · [图库与导入说明](https://heshuaihan.github.io/ExperiTome/pathway/index.html) |
 
-**[打开 ExperiAtlas 在线工作台 →](https://heshuaihan.github.io/ExperiTome/atlas/)**
+**第一次使用可以从真实数据试起。** 在整表比对页点击「用真实海马全表试比对」，以 Tsumagari 等发表的 6,910 条小鼠海马蛋白记录对照 Adler 等独立研究。选定昼夜时点后，可查看两边共同测得的蛋白，再点「将此对比送入通路图」检查变化落在哪些节点上。[试用海马蛋白组实例](https://heshuaihan.github.io/ExperiTome/data/study-compare.html)
 
-浏览实验路线、操作步骤、试剂与配液，使用目录导航和全文搜索查找所需内容。
+本版通路图库收录 WikiPathways 2026 年 11 月发布的 **1,405 张三物种原图**，其中线虫 60 张、小鼠 214 张、人类 1,131 张。**1,275 张**带可匹配的基因或蛋白节点，可叠加测量数据；其余 **130 张**可浏览完整布局。另可检索 6,137 条 Reactome 成员通路记录，或用 KEGG 编号打开对应的官方图。[人类突触囊泡通路实例](https://heshuaihan.github.io/ExperiTome/assets/experipathway/index.html?map=WP2267) · [图库来源与版本](https://heshuaihan.github.io/ExperiTome/assets/experipathway/NOTICE.txt)
 
-ExperiTome is an open-source project for organizing research experience, experimental protocols, data resources, and analysis workflows into a connected, traceable knowledge library. ExperiAtlas is a separate public v0.2.1 service for cross-species lookup and selected expression resources, based on fixed versioned snapshots. Main-site v0.4.0 includes ExperiAnalysis 0.2.0 with a static browser workbench and a licensed local companion download; its source repository remains private. The browser workbench processes selected files in the current browser tab without uploading them to a remote service. Chinese-first documentation; English support planned.
+## 提交实验方法
 
-ExperiTome 从实际研究经验出发，连接实验方法、ExperiAtlas 数据入口与分析流程，建设可追溯、可复用的研究知识库，并逐步探索经验交流、AI 协同检索与方法整理工具。
+欢迎新方法、已有条目的修订和使用经验。在投稿页填写方法名称、适用样品、编号步骤和来源，也可先下载 Word 或 Markdown 模板整理。预览后前往 GitHub，登录并点击 **Create** 发布公开 Issue。长稿可复制正文，或按页面提示附上下载的 Markdown。创建后可用 Issue 编号补充信息、查看维护者反馈和跟进收录进度。请只提交有权公开的内容，并保留原作者署名。[开始投稿](https://heshuaihan.github.io/ExperiTome/protocols/submit.html) · [项目 Issues](https://github.com/heshuaihan/ExperiTome/issues) · [贡献指南](CONTRIBUTING.md)
 
-## Why ExperiTome
+## 数据、运行与维护
 
-**Experi + tome** connects experiment and experience with an organized body of knowledge.
+- 组学表和显微图像由浏览器在当前设备读取。ExperiAtlas 的跨物种参考查询使用固定快照 `public-20261023-v021`，按需读取参考分片。各研究的数据版本、测量单位和适用范围见相应工作区。[Atlas 数据说明](https://heshuaihan.github.io/ExperiTome/data/index.html)
+- ExperiAnalysis 浏览器版支持每个表达文件最多 250 MiB、每份 DIA-NN 报告最多 500 万行。处理更大的报告或使用原生 R 分析时，可安装 Windows 本机辅助器。ExperiAnalysis 的源码仓库由维护者私有维护，发布包的使用范围见随包许可。[工作台说明](https://heshuaihan.github.io/ExperiTome/analysis/browser-workbench.html) · [下载本机辅助器 0.2.0](https://github.com/heshuaihan/ExperiTome/releases/download/experianalysis-v0.2.0/ExperiAnalysis-0.2.0-local.zip)
+- 复核实验条件时，可按方法版本查历史，也可从材料和仪器目录回查试剂、配液及设备设置。[方法版本](https://heshuaihan.github.io/ExperiTome/review/versions/index.html) · [材料与配液](https://heshuaihan.github.io/ExperiTome/materials/index.html) · [仪器](https://heshuaihan.github.io/ExperiTome/instruments/index.html)
+- 维护者用 Python 3 和 Quarto 1.10.18 构建此静态站点。完整本地构建依次运行以下命令，最后浏览 `http://127.0.0.1:8000/`。GitHub Actions 在拉取请求中构建并检查站点，在主分支更新或手动运行时部署至 GitHub Pages。[发布工作流](.github/workflows/publish.yml)
 
-Experi 取自 experiment，也呼应 experience；tome 表达经过整理、持续积累的知识。项目重视实际使用后的细节、体验与反馈，帮助研究者保存并复用实验方法、分析过程及其配套材料。
+```sh
+python -m pip install openpyxl==3.1.5 python-docx==1.2.0
+python scripts/build_public_protocol_exports.py
+python scripts/build_public_study_assets.py --site .
+python scripts/build_public.py
+quarto render
+python scripts/fetch_atlas_reference.py --destination _site/atlas/reference
+python scripts/verify_atlas_methods.py --directory _site/atlas/method-support
+python scripts/check_site.py _site --public
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
 
-- **Built from experience:** preserve practical details, context and observed limitations; distinguish hands-on experience from literature and manufacturer guidance.
-- **Connected through exchange:** develop methods through attributed, version-specific feedback.
-- **Discover with AI:** explore source-linked retrieval and organization, with researcher review of extracted and missing information.
+文档导出使用 Quarto 随附的工具及中文字体。在 Ubuntu 上可安装 `fonts-noto-cjk`。Word 和 PDF 均由仓库内的 Markdown 模板生成，论文数据从固定版本的出版方补充表重新提取，并在构建时复核行数和摘要。
 
-The ExperiTome site is a static knowledge library. ExperiAtlas v0.2.1 is available separately as a public service using fixed snapshots. A dedicated community platform, AI-assisted discovery and a reusable skill are planned; they are not available services in this release.
+## 作者、引用与许可
 
-## Contents
+本项目由**何帅涵（Shuaihan He）**个人维护。引用方法、数据集或通路图时，请引用原作者和相应版本；引用本项目的整理或说明时，请注明 ExperiTome、条目名称、版本或访问日期。[作者简介](https://heshuaihan.github.io/ExperiTome/profile/index.html) · [作者与贡献者](AUTHORS.md) · [引用信息](CITATION.cff)
 
-| Collection | Current scope |
-|---|---|
-| Protocols | 8 Chinese detailed modules, 2 C. elegans proteomics/TurboID routes; methods remain drafts |
-| Data | Public ExperiAtlas v0.2.1: fixed-snapshot cross-species identity, homology and selected expression resources; source versions and reuse limits are documented |
-| Analysis | 6 draft guides plus the ExperiAnalysis 0.2.0 browser workbench and local companion; browser limit of 250 MiB per file and 5 million rows per DIA-NN report |
-| Materials | 104 material identities, including 30 core materials; buffers and instrument settings |
-
-## Author
-
-**Shuaihan He（何帅涵）**, sole maintainer. PhD student, Bioscience and Biomedical Engineering Thrust; Brain and Intelligence Research Institute; The Hong Kong University of Science and Technology (Guangzhou). [Author profile](profile/index.qmd).
-
-Personal project; affiliation does not imply institutional endorsement. See [AUTHORS.md](AUTHORS.md). Source publications and contributions to individual entries remain credited separately.
-
-## Analysis workbench
-
-The v0.4.0 release includes the browser workbench at [ExperiAnalysis](analysis/app/index.html). Browser input is limited to 250 MiB per file and 5 million rows per DIA-NN report. For larger DIA-NN reports, XIC tables, native R MinProb/kNN imputation, or ranked GSEA, [download the ExperiAnalysis 0.2.0 local companion](https://github.com/heshuaihan/ExperiTome/releases/download/experianalysis-v0.2.0/ExperiAnalysis-0.2.0-local.zip).
-
-## Local use
-
-Install Quarto 1.10.18 and Python 3. Run `quarto render`, then open `_site/index.html`. The ExperiTome site is static; ExperiAtlas is accessed separately through its [public workbench](https://heshuaihan.github.io/ExperiTome/atlas/) and [Data guide](https://heshuaihan.github.io/ExperiTome/data/index.html). Personal measurements and private research records are not part of this package.
-
-## GitHub Pages
-
-The source package includes `.github/workflows/publish.yml`. In repository Settings → Pages select GitHub Actions. Updates to main and manual workflow runs build, check and deploy; pull requests build and check only. Repository: https://github.com/heshuaihan/ExperiTome. Website target: https://heshuaihan.github.io/ExperiTome/.
-
-Keep `.github/` and the supplied `.gitignore`; do not upload the rendered `_site/`, `.quarto/`, private manuscripts, original reports, third-party full-text PDFs, raw datasets or internal snapshots.
-
-## Maintenance and citation
-
-Chinese detailed modules are the current editing source. Method versions, dataset/analysis versions, and site versions are tracked separately. See review/versions/ and review/readiness.qmd. Cite original methods and data sources; cite this repository for its original documentation/curation using [CITATION.cff](CITATION.cff).
-
-## License
-
-- Original documentation and curation annotations: **CC BY 4.0**.
-- Original software, styles and build configuration: **MIT**.
-- Underlying datasets: their own explicitly recorded licenses.
-- Third-party material: original authors' rights and licenses.
-
-These licenses cover different material types, not alternative licensing choices for the same item. See [LICENSE](LICENSE), [license texts](LICENSES/) and [contribution guidance](CONTRIBUTING.md).
-
+项目原创文档与整理注释采用 **CC BY 4.0**，原创软件、样式和构建配置采用 **MIT**。数据集、第三方材料及随包组件沿用各自的许可与署名要求。[许可范围](https://heshuaihan.github.io/ExperiTome/licensing/index.html) · [项目许可](LICENSE) · [许可文本](LICENSES/)

@@ -1,0 +1,31 @@
+.atlas-home .paper-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1rem,2.5vw,2rem);
+  background: #f1f6f9;
+  margin: 1.2rem 0;
+  border-inline-start: 4px solid #285e91;
+  color: #183848;
+}
+.paper-head, .paper-preview footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.3rem .7rem; }
+.paper-head { color:#285e91; font:650 .8rem/1.5 var(--bs-body-font-family,sans-serif); }
+.paper-head cite { font:italic 1.05rem/1.3 Georgia,serif; }
+.paper-preview #paper-title { font:660 clamp(1.14rem,1.6vw,1.55rem)/1.4 var(--bs-body-font-family,sans-serif); margin:.65rem 0; }
+.paper-controls fieldset { border:0; display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; padding:0; margin:0; }
+.paper-controls legend { float:left; width:auto; margin:0 .5rem 0 0; font-size:.83rem; color:#425d6e; }
+.paper-controls label { cursor:pointer; position:relative; font-size:.85rem; font-weight:600; line-height:1; padding:.4rem .52rem; color:#345465; border:1px solid #aabecb; border-radius:.25rem; }
+.paper-controls input { position:absolute; opacity:0; }
+.paper-controls label:has(input:checked) { color:#fff; background:#285e91; border-color:#285e91; }
+.paper-controls label:focus-within { outline:2px solid #1d4f76; outline-offset:2px; }
+.paper-graph svg { display:block; width:100%; max-width:36rem; height:auto; margin:.8rem auto 0; overflow:visible; font-family:Arial,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums; }
+.paper-grid { stroke:#c5d3dd; stroke-width:1; }
+.paper-tick { font-size:12px; fill:#425d6e; }
+.paper-trace { stroke:currentColor; stroke-width:2.5; }
+.paper-neurons { color:#275f90; fill:#275f90; }
+.paper-whole { color:#925036; fill:#925036; }
+.paper-whole .paper-trace { stroke-dasharray:5 3; }
+.paper-reading { font-size:13px; font-weight:600; }
+.paper-preview footer { padding-top:.55rem; border-top:1px solid #c1d1da; font-size:.78rem; color:#425d6e; }
+.paper-preview footer a { color:#234f79; }
+.paper-values { margin:.5rem 0; font-size:.75rem; }

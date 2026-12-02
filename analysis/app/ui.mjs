@@ -1984,14 +1984,18 @@ const FIGURE_LABELS = {correlation:'样本相关性',pca:'PCA',distributions:'�
 const figureTitles = {};
 function chartNode(id) { return $(CHART_IDS[id])?.querySelector('svg'); }
 function availableCharts() { return Object.keys(CHART_IDS).filter(id => chartNode(id) && !$(CHART_IDS[id]).closest('.hidden')); }
-function figureOptions(id, studio = false) { return {width: studio ? Number($('studioWidth').value) : undefined, background: studio ? $('studioBackground').value : 'white', title: studio ? ($('studioTitleInput').value.trim() || undefined) : undefined}; }
+function studioOptions() {
+  const choice = $('studioWidth').selectedOptions[0];
+  return {width: Number(choice.value), widthMm: Number(choice.dataset.mm) || undefined, ppi: choice.dataset.mm ? 300 : undefined,
+    font: $('studioFont').value, background: $('studioBackground').value, title: $('studioTitleInput').value.trim() || undefined};
+}
 async function downloadChart(id, format, studio = false) {
   try {
     const svg=chartNode(id); if(!svg) throw new Error('请先选择目标或生成此图。');
-    const options=studio ? figureOptions(id,true) : {width:2400,background:'white'};
+    const options=studio ? studioOptions() : {width:2400,background:'white'};
     const blob=format==='svg' ? new Blob([serializeFigure(svg,options)],{type:'image/svg+xml;charset=utf-8'}) : await exportFigurePng(svg,options);
     saveBlob(blob,`experianalysis_${id}.${format}`);
-    if(studio) $('studioStatus').textContent=`已生成 ${format.toUpperCase()} · ${options.width} px 宽。`;
+    if(studio) $('studioStatus').textContent=`已生成 ${format.toUpperCase()} · ${format==='svg' && options.widthMm ? options.widthMm+' mm' : options.width+' px'} 宽。`;
     else setAlert('resultAlert',`${FIGURE_LABELS[id]} ${format.toUpperCase()} 已生成。`,true);
   } catch(error) { if(studio) $('studioStatus').textContent=error.message; else setAlert('resultAlert',error.message); }
 }
@@ -1999,11 +2003,12 @@ function renderStudio() {
   const id=$('studioChart').value; const svg=chartNode(id); $('studioPreview').replaceChildren();
   if(!svg){$('studioStatus').textContent='此图暂无数据，请返回结果页选择目标。';return;}
   try {
-    const xml=new DOMParser().parseFromString(serializeFigure(svg,figureOptions(id,true)),'image/svg+xml');
+    const options=studioOptions();
+    const xml=new DOMParser().parseFromString(serializeFigure(svg,options),'image/svg+xml');
     if(xml.querySelector('parsererror')) throw new Error('图形解析失败，请重新选择。');
     $('studioPreview').append(document.importNode(xml.documentElement,true));
     $('studioPreview').parentElement.classList.toggle('is-transparent',$('studioBackground').value==='transparent');
-    $('studioStatus').textContent=`${FIGURE_LABELS[id]} · 导出宽度 ${$('studioWidth').value} px · 高度按原图比例计算`;
+    $('studioStatus').textContent=`${FIGURE_LABELS[id]} · ${options.widthMm ? options.widthMm+' mm / ' : ''}${options.width} px 宽`;
   } catch(error){$('studioStatus').textContent=error.message;}
 }
 function openStudio(id) {
@@ -2019,7 +2024,7 @@ async function downloadAllFigures() {
     figureTitles[id]=$('studioTitleInput').value.trim();
     const records=[];
     for(const key of availableCharts()) {
-      const options={width:Number($('studioWidth').value),background:$('studioBackground').value,title:figureTitles[key]||undefined};
+      const options={...studioOptions(),title:figureTitles[key]||undefined};
       files[`${key}.svg`]=serializeFigure(chartNode(key),options);
       records.push({id:key,label:FIGURE_LABELS[key],...options});
     }
@@ -2195,7 +2200,7 @@ function initializeWorkspace() {
   $('studioForm').addEventListener('submit',event=>event.preventDefault());
   $('studioChart').addEventListener('change',()=>{$('studioTitleInput').value=figureTitles[$('studioChart').value]||'';renderStudio();});
   $('studioTitleInput').addEventListener('input',()=>{figureTitles[$('studioChart').value]=$('studioTitleInput').value;renderStudio();});
-  for(const id of ['studioWidth','studioBackground'])$(id).addEventListener('change',renderStudio);
+  for(const id of ['studioWidth','studioFont','studioBackground'])$(id).addEventListener('change',renderStudio);
   $('studioSvg').addEventListener('click',()=>downloadChart($('studioChart').value,'svg',true));
   $('studioPng').addEventListener('click',()=>downloadChart($('studioChart').value,'png',true));
   $('allFiguresButton').addEventListener('click',downloadAllFigures);

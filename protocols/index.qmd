@@ -7,41 +7,57 @@ body-classes: "library-home protocol-home"
 
 ## 实验路线
 
-::: {.route-grid}
-::: {.route-card}
-### 线虫培养与传代
+按实验方向选择路线。每条路线说明样品从哪一步进入、何时分支，以及完成后交付什么。
 
-从配制普通 NGM 平板到日常传代，核对培养条件与虫株记录。
+[提交实验方法](submit.qmd){.btn .btn-primary}　[下载方法模板](#protocol-template)
 
-[查看线虫培养方法 →](worm/culture.qmd)
+::::: {.route-grid .protocol-route-library}
+:::: {.route-card .protocol-category}
+### 线虫实验
+
+::: {.protocol-route-list}
+- [培养与品系保存](routes/worm-culture.qmd)　制板、传代、扩增及冻存复苏。
+- [建系与基因编辑](routes/worm-genetics.qmd)　从构建和注射到分型、家系确认。
+- [衰老与表型测量](routes/worm-aging.qmd)　同步、寿命随访、定龄采样及运动测量。
 :::
+::::
 
-::: {.route-card}
-### 线虫 CRISPR 与品系鉴定
+:::: {.route-card .protocol-category}
+### 蛋白质组学
 
-了解内源标签的编辑路线，按家系整理候选、分型与测序证据。
-
-[查看 CRISPR 方法 →](worm/crispr.qmd)
+::: {.protocol-route-list}
+- [线虫总蛋白质组制样](worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd)　从裂解液制备可上机的肽段，也可接入 ¹⁵N 参照。
+- [TurboID 富集质谱](turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)　从标记和亲和捕获到热洗脱或珠上酶解。
 :::
+::::
 
-::: {.route-card}
-### 总蛋白质组制样
+:::: {.route-card .protocol-category}
+### 蛋白检测
 
-从线虫收集与裂解开始，依次完成定量、蛋白处理和肽段制备，交接 LC-MS/MS。
-
-[查看总蛋白质组路线 →](worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd)
+::: {.protocol-route-list}
+- [蛋白印迹与标记验证](routes/protein-validation.qmd)　按样品选择 WB 检测或免疫荧光制片，保留对应的对照。
 :::
+::::
 
-::: {.route-card}
-### TurboID 富集质谱
+:::: {.route-card .protocol-category}
+### 显微成像
 
-适用于已完成 TurboID 生物素标记的样品。先富集生物素化蛋白，再接入共用的蛋白处理和肽段制备步骤。
-
-[查看 TurboID 路线 →](turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)
+::: {.protocol-route-list}
+- [共聚焦采集与荧光定量](routes/microscopy.qmd)　在 LSM 980 上采集原图，按 ROI 逐虫判读和汇总。
 :::
-:::
+::::
+:::::
 
-已在处理样品？[按样品状态查找蛋白质组制样步骤 →](preparation.qmd)
+## 下载操作模块模板 {#protocol-template}
+
+记录新方法时，从同一份模板填写样品、材料、编号步骤、质控和来源。Word 适合共同批注，Markdown 适合版本管理，PDF 按 A4 排版，可打印手写。
+
+::: {.module-actions}
+[Word 可编辑版](../templates/experiprotocol-template.docx){download="experiprotocol-template.docx"}
+[Markdown 源文档](../templates/experiprotocol-template.md){download="experiprotocol-template.md"}
+[A4 打印版 PDF](../templates/experiprotocol-template.pdf){download="experiprotocol-template.pdf"}
+[用模板投稿](submit.qmd)
+:::
 
 ## 配套资料
 

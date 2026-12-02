@@ -17,6 +17,7 @@
   const status = root.querySelector('[data-counter-status]');
   const formatter = new Intl.NumberFormat('zh-CN');
   let saved = {}, state = null, persistent = true, busy = false, initializing = true, sequence = 0, applied = 0;
+  let visitConfirmed = false;
   const validCount = n => Number.isSafeInteger(n) && n >= 0;
   const validState = x => x && validCount(x.views) && validCount(x.likes)
     && typeof x.liked === 'boolean' && validCount(x.revision);
@@ -47,8 +48,9 @@
     button.disabled = initializing || busy || !persistent;
     button.setAttribute('aria-busy', String(busy));
     button.setAttribute('aria-pressed', String(Boolean(state?.liked)));
-    button.setAttribute('aria-label', busy ? '正在保存' : saved.pending ? '重试保存点赞' : state?.liked ? '取消点赞' : '点赞');
-    label.textContent = busy ? '保存中' : saved.pending ? '重试' : state?.liked ? '已点赞' : '点赞';
+    const reconnect = !state && !initializing && persistent;
+    button.setAttribute('aria-label', busy ? '正在保存' : reconnect ? '重新连接计数服务' : saved.pending ? '重试保存点赞' : state?.liked ? '取消点赞' : '点赞');
+    label.textContent = busy ? '保存中' : reconnect ? '重新连接' : saved.pending ? '重试' : state?.liked ? '已点赞' : '点赞';
     if (disclosure) disclosure.textContent = '所有访客共享新增浏览与点赞；同一浏览器每天访问计一次。显示值含历史初始基数，口径见About。';
   }
   async function request(action, extra = {}) {
@@ -63,6 +65,7 @@
       if (!response.ok) throw Error('request_failed');
       const data = await response.json();
       if (!validState(data)) throw Error('invalid_response');
+      if (action === 'visit') visitConfirmed = true;
       if (ticket < applied) return;
       applied = ticket; state = data;
       if (saved.pending && data.revision >= saved.pending.revision) delete saved.pending;
@@ -71,10 +74,10 @@
       message(!persistent ? '浏览器未允许保存，暂不能点赞。' : saved.pending ? '上次操作尚未同步，点击重试。' : '');
     } finally { clearTimeout(timeout); }
   }
-  async function refresh(action = 'read') {
+  async function refresh() {
     if (busy) return;
-    try { await request(action); }
-    catch (_) { root.dataset.syncStatus = state ? 'cached' : 'offline'; message('计数暂未连接，稍后重试。'); }
+    try { await request(persistent && !visitConfirmed ? 'visit' : 'read'); }
+    catch (_) { root.dataset.syncStatus = state ? 'cached' : 'offline'; message(state ? '当前显示上次连接时的计数。' : '计数服务暂时不可用，稍后可重新连接。'); }
     render();
   }
   button.addEventListener('click', async () => {
@@ -95,5 +98,5 @@
   });
   setInterval(() => { if (document.visibilityState !== 'hidden') return refresh(); }, 60000);
   render();
-  root.engagementReady = refresh(persistent ? 'visit' : 'read').finally(() => { initializing = false; render(); });
+  root.engagementReady = refresh().finally(() => { initializing = false; render(); });
 })();

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExperiPathway · 通路图对照</title><link rel="stylesheet" href="app.css"><link rel="icon" href="../experipathway-mark.svg"></head>
+<body><header class="mast"><a href="../../index.html">ExperiTome</a><span>/</span><a href="../../pathway/index.html"><img src="../experipathway-mark.svg" alt="">ExperiPathway</a><a class="guide" href="../../pathway/index.html">使用说明</a></header>
+<main><div class="intro"><div><h1>通路图对照</h1><p>在同一张通路图上，逐个分子比较两组 log₂FC。</p></div><div class="actions"><button id="save">保存会话</button><label class="button">重开会话<input type="file" id="restore" accept=".json"></label></div></div>
+<section class="library" aria-labelledby="libraryTitle"><div class="library-head"><h2 id="libraryTitle">WikiPathways 通路目录</h2><a href="#otherSources">Reactome 与 KEGG</a></div>
+<div class="map-filters"><label>物种<select id="librarySpecies"><option value="">全部物种</option></select></label><label id="libraryRange">图谱范围<select id="libraryMode"><option value="">全部图谱</option><option value="offline">离线可用</option><option value="online">联网原图</option></select></label><label class="map-keywords">筛选通路<input type="search" id="mapFilter" placeholder="如 衰老、突触、Syt1、WP17" autocomplete="off"></label></div>
+<label for="mapSelect">选择通路</label><select id="mapSelect" aria-describedby="librarySummary"></select><p class="hint" id="librarySummary" role="status"></p></section>
+<p class="meta" id="mapMeta"></p><p id="loadStatus" role="status"></p>
+<section class="picker"><div><label for="nodeSearch">在当前图定位分子</label><input id="nodeSearch" type="search" placeholder="基因符号或稳定 ID" autocomplete="off"></div><div><label for="nodeSelect">选中节点</label><select id="nodeSelect"></select></div></section>
+<details class="externalMap"><summary>使用其他 WikiPathways 图</summary><p class="hint">从 WikiPathways 的通路页面下载原始 SVG，选择图中物种后打开。图文件和数据都在本机读取。</p><div class="importActions"><label>图的物种 <select id="mapSpecies"></select></label><label class="button">导入通路 SVG<input id="externalFile" type="file" accept=".svg,image/svg+xml"></label></div></details>
+<div class="ribbon"><div class="actions"><button id="smaller" aria-label="缩小两张图">−</button><output id="zoomLabel">100%</output><button id="larger" aria-label="放大两张图">＋</button><button id="fit">全图</button><button id="focusNode">定位节点</button></div><div class="legend"><span class="sw down"></span>下调 <span class="sw white"></span>0 <span class="sw up"></span>上调 <span class="sw grey"></span>缺测 <span class="sw amber"></span>多条记录</div><label class="scale">色阶 ± <input type="number" id="limit" min=".01" max="100" step=".25" value="2" aria-label="两图共用色阶上限"></label></div>
+<div class="panels"><section class="panel"><h2 id="leftTitle">自己的数据</h2><p id="leftSummary" class="summary"></p><div class="viewport" id="leftViewport" tabindex="0" aria-label="左侧通路图"><div class="sheet" id="leftSheet"></div></div></section>
+<section class="panel"><h2 id="rightTitle">参照数据</h2><p id="rightSummary" class="summary"></p><div class="viewport" id="rightViewport" tabindex="0" aria-label="右侧通路图"><div class="sheet" id="rightSheet"></div></div></section></div>
+<section id="detail" aria-live="polite"><h2>节点读数</h2><p>点图中分子，或从节点列表选择。</p></section>
+<details class="drawer" open><summary>导入对照表</summary>
+<div class="importActions"><label class="button primary">读入 Atlas 比对 TSV<input id="atlasFile" type="file" accept=".tsv,.txt,.csv"></label><label id="contrastField" hidden>研究与对照 <select id="contrast"></select></label><button id="demo">试用合成数据</button><button id="clear">清空数据</button></div>
+<p class="hint">也可分别导入两份 CSV 或 TSV。每表提供 gene_id 或 gene_symbol、log2FC 两列，可另加 qvalue、source_row、species。log₂FC 的正方向需一致。</p>
+<div class="imports"><div><label for="leftSpecies">左表物种</label><select id="leftSpecies"></select><label class="button">选左表<input type="file" id="leftFile" accept=".tsv,.txt,.csv"></label></div>
+<div><label for="rightSpecies">右表物种</label><select id="rightSpecies"></select><label class="button">选右表<input type="file" id="rightFile" accept=".tsv,.txt,.csv"></label></div></div>
+<p id="status" role="status"></p></details>
+<section class="catalog" id="otherSources"><h2>跨数据库查询</h2>
+<form id="searchForm"><label>物种<select id="catalogSpecies"></select></label><label class="wide">通路名称、编号或基因<input id="catalogQuery" type="search" placeholder="例如 Syt1、daf-2、cel04130" required></label><button class="primary">查询</button><a id="keggDiagram" target="_blank" rel="noopener" hidden></a></form>
+<p class="hint">名称与基因可查站内图和 Reactome v97。输入五位 KEGG 编号按所选物种打开原图，完整编号可直接使用。</p>
+<p class="hint">常用 KEGG 图 · <a href="https://www.kegg.jp/pathway/cel04130" target="_blank" rel="noopener">线虫囊泡运输中的 SNARE 相互作用</a> · <a href="https://www.kegg.jp/pathway/mmu04721" target="_blank" rel="noopener">小鼠突触囊泡循环</a></p>
+<p id="searchStatus" role="status"></p><ul id="results"></ul><button id="more" hidden>显示更多</button></section>
+<footer><a href="https://www.wikipathways.org/">WikiPathways</a><a href="https://reactome.org/PathwayBrowser/">Reactome</a><a href="https://www.kegg.jp/kegg/pathway.html">KEGG PATHWAY</a><a href="NOTICE.txt">图谱、版本与许可</a></footer></main>
+<script defer src="maps.js"></script><script defer src="core.js"></script><script defer src="app.js"></script></body></html>

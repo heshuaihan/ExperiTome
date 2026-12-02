@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐虫点数与阳性率 · ExperiAnalysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f3;color:#263b49;font:16px/1.6 "Source Sans 3","Segoe UI","Microsoft YaHei",sans-serif}main{max-width:76rem;margin:auto;padding:clamp(.9rem,3vw,2.5rem)}h1,h2,p{margin:0}h1{color:#26373f;font:700 clamp(1.7rem,4vw,2.6rem)/1.24 Georgia,"Microsoft YaHei",serif}h2{font-size:1.16rem;margin-bottom:.6rem}header{border-top:4px solid #a34b30;padding:.7rem 0 1rem}header small{color:#964126;font-weight:700}header p,.hint{color:#50616b}.tools,.pager{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.8rem 0}button,.file,select{font:inherit;border:1px solid #bcc7cb;border-radius:4px;background:white;color:#284350;min-height:2.25rem;padding:.3rem .7rem;cursor:pointer}button:disabled{opacity:.5;cursor:default}.file{background:#823d28;color:white;border-color:#823d28;position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}button:focus-visible,select:focus-visible,.file:focus-within,[tabindex]:focus-visible{outline:3px solid #287795;outline-offset:2px}section{margin-top:1.1rem;padding:clamp(.7rem,2vw,1.3rem);border:1px solid #d4dcdd;border-radius:5px;background:white}#notice{font-weight:600;color:#75402d}#chart svg{display:block;width:100%;height:auto}#chart svg [tabindex]{cursor:pointer}#chart svg [tabindex]:hover,#chart svg [tabindex]:focus{stroke:#101c24;stroke-width:2px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem;font-variant-numeric:tabular-nums}td,th{padding:.32rem .5rem;border-bottom:1px solid #dbe1e3;vertical-align:top}td:first-child,th:first-child{padding-left:.12rem}td.num{text-align:right}th{font-weight:650}#ledger button,.source button{min-height:1.8rem;padding:.1rem .4rem;font-size:.9rem}.source{margin:.5rem 0;padding:.5rem .75rem;border-left:3px solid #867396;background:#f3f1f6;overflow-wrap:anywhere;white-space:pre-wrap}.source button{margin-right:.5rem}.hint{font-size:.89rem}.table-control{display:inline-flex;align-items:center;gap:.35rem}.table-control select{max-width:15rem}.table-control input{accent-color:#97472d}#sources:empty{display:none}[hidden]{display:none!important}@media(max-width:37rem){main{padding:.7rem}.tools,.pager{gap:.4rem}td,th{padding:.25rem .4rem}.table-control select{max-width:11rem}}@media print{body,main{background:white;padding:0}.tools,.pager,#notice,.file,#sources button{display:none!important}section{border:0}}
+.workspace-nav{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:.35rem;font-size:.88rem}.workspace-nav[hidden],.workspace-nav [hidden]{display:none}.workspace-nav a{color:#82422d;text-underline-offset:.16em}.workspace-nav a:hover,.workspace-nav a:focus-visible{color:#4e2b20}@media print{.workspace-nav{display:none}}
+</style></head>
+<body><main>
+<header><nav class="workspace-nav" id="workspace-nav" aria-label="工作区导航"><a id="site-home" href="https://heshuaihan.github.io/ExperiTome/" target="_blank" rel="noopener">ExperiTome</a><a id="workspace-index" href="index.html" hidden>返回工作台</a><a id="site-guide" href="../../image/index.html" target="_blank" rel="noopener" hidden>判读与统计说明</a></nav><h1>逐虫点数与阳性率</h1><p>按日龄和品系查看已登记个体，核对分母，再从点数图返回来源记录。</p></header>
+<div class="tools" id="inputs"><label class="file">打开阅图标注 JSON<input id="input" type="file" accept=".json,application/json"></label><button id="demo" type="button">查看合成示例</button></div>
+<p id="notice" role="status" aria-live="polite">在 ExperiImage 点击“按个体统计作图”，或打开已保存的阅图标注。</p>
+<div id="result" hidden>
+<section><h2>分组结果</h2><div class="tools"><label class="table-control">图型 <select id="kind"><option value="rate">阳性比例</option><option value="count">逐虫离散点数</option></select></label><label class="table-control"><input type="checkbox" id="stratify">按独立批次分开</label><button id="svg-export">导出 SVG</button><button id="csv-export">导出分母表 CSV</button></div><div id="chart"></div><p class="hint">阳性为离散点数 ≥ 1。比例的分母为有最终点数的已判个体；零点计入，缺失留空。各图层以虫号去重。汇总多个批次时按个体合计。</p><div class="scroll"><table id="summary"><thead><tr><th>分组</th><th>登记个体</th><th>已判</th><th>阳性</th><th>阳性率</th><th>未判</th><th>待复核</th><th>不可判</th><th>来源图</th></tr></thead><tbody></tbody></table></div></section>
+<section><h2>逐个体复核</h2><div class="tools"><label class="table-control">分组 <select id="choose-group"></select></label><label class="table-control">状态 <select id="choose-status"><option>全部</option><option>已判读</option><option>未判读</option><option>待复核</option><option>不可判</option><option>缺虫号</option></select></label><button id="detail-export">导出逐图依据 CSV</button></div><div class="scroll"><table id="ledger"><thead><tr><th>个体 / 来源</th><th>日龄 · 品系 / 盲码</th><th>批次</th><th>结论</th><th>点数</th><th>图数</th></tr></thead><tbody></tbody></table></div><div class="pager"><button id="prev">上一页</button><output id="page"></output><button id="next">下一页</button></div><div id="sources" aria-live="polite"></div></section>
+</div>
+<script>
+'use strict';
+const states=['已判读','未判读','待复核','不可判'];
+const integer=value=>typeof value==='string'&&/^\d+$/.test(value)&&Number.isSafeInteger(Number(value));
+const textField=(r,k)=>typeof r[k]==='string'?r[k].trim():'';
+const ageOf=r=>integer(textField(r,'age'))?String(Number(r.age)):'';
+function filename(r){
+  if(textField(r,'name'))return r.name;
+  if(/^example-v1-\d+$/.test(r.key))return '合成练习 '+(Number(r.key.split('-').pop())+1);
+  try{const meta=JSON.parse(r.key);if(Array.isArray(meta)&&typeof meta[0]==='string')return meta[0];}catch{}
+  return r.key;
+}
+function readRecords(doc){
+  if(doc?.format!=='ExperiImage-1'||!Array.isArray(doc.records)||doc.records.length>100000)throw Error('请选择 ExperiImage 的标注 JSON（最多 100,000 张图）。');
+  const keys=new Set();
+  for(const row of doc.records){
+    if(!row||typeof row.key!=='string'||!row.key||keys.has(row.key)||!states.includes(row.status))throw Error('文件中存在重复图像标识或无效判读状态。');
+    if(row.age!==undefined&&row.age!==''&&!integer(row.age))throw Error('日龄字段无效。');
+    if(row.primary!==undefined&&typeof row.primary!=='boolean')throw Error('最终判读图标记无效。');
+    keys.add(row.key);
+  }
+  return doc.records;
+}
+function decision(images){
+  const selected=images.filter(r=>r.primary===true);
+  if(selected.length>1)return {status:'待复核',count:null,why:'同一个体勾选了多张最终判读图。'};
+  const source=selected.length?selected:images;
+  const calls=source.map(r=>r.status==='已判读'&&!integer(r.count)?'缺最终点数':r.status==='已判读'?'点数 '+Number(r.count):r.status);
+  if(new Set(calls).size!==1)return {status:'待复核',count:null,why:'多图的判读状态或点数不一致，请指定一张最终判读图。'};
+  if(calls[0]==='缺最终点数')return {status:'待复核',count:null,why:'已判读图尚未填写有效离散点数。'};
+  const row=source[0];return {status:row.status,count:row.status==='已判读'?Number(row.count):null,why:selected.length?'采用勾选的最终判读图。':images.length>1?'多图判读一致，计为一个个体。':'单图判读。'};
+}
+function summarize(records,byBatch){
+  const animals=new Map(),orphans=[],groups=new Map();
+  for(const r of records){
+    const sample=textField(r,'sample'),batch=textField(r,'batchId'),age=ageOf(r),strain=textField(r,'strain'),blind=textField(r,'group');
+    const id=JSON.stringify([age,strain,blind,batch,sample]);
+    const groupKey=JSON.stringify([age,strain,blind,byBatch?batch:'']);
+    const descriptor={age,strain,blind,batch,sample,groupKey};
+    if(!sample){orphans.push({...descriptor,images:[r],status:'缺虫号',count:null,why:'缺少个体编号；补充虫号后才能计入分母。'});continue;}
+    if(!animals.has(id))animals.set(id,{...descriptor,images:[]});
+    animals.get(id).images.push(r);
+  }
+  for(const animal of animals.values()){
+    Object.assign(animal,decision(animal.images));
+    if(!groups.has(animal.groupKey))groups.set(animal.groupKey,{key:animal.groupKey,age:animal.age,strain:animal.strain,blind:animal.blind,batch:byBatch?animal.batch:'',animals:[],positive:0,counts:Object.fromEntries(states.map(s=>[s,0])),images:0});
+    const g=groups.get(animal.groupKey);g.animals.push(animal);g.counts[animal.status]++;g.positive+=animal.count>0?1:0;g.images+=animal.images.length;
+  }
+  const sorted=[...groups.values()].sort((a,b)=>(a.age===''?Infinity:Number(a.age))-(b.age===''?Infinity:Number(b.age))||[a.strain,a.blind,a.batch].join(' ').localeCompare([b.strain,b.blind,b.batch].join(' '),'zh',{numeric:true}));
+  return {groups:sorted,animals:[...animals.values()],orphans};
+}
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const html=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+const svg=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;};
+const label=g=>[g.age===''?'未填日龄':'D'+g.age,g.strain||(!g.blind?'未填品系':''),g.blind?'盲码 '+g.blind:'',g.batch?'批次 '+g.batch:''].filter(Boolean).join(' · ');
+const rate=g=>g.counts['已判读']?(100*g.positive/g.counts['已判读']).toFixed(1)+'%':'—';
+let rows=[],model,sourcePort=null,page=0;
+function inspect(animal){
+  const block=$('sources');block.replaceChildren(html('h3',animal.sample||'未填虫号'),html('p',animal.why));
+  for(const r of animal.images){
+    const div=html('div');div.className='source';
+    if(sourcePort){const b=html('button','返回原图');b.onclick=()=>sourcePort.postMessage({action:'open-image',key:r.key});div.append(b);}
+    const details=[filename(r),r.status+(r.count!==''&&r.count!=null?' · '+r.count+' 点':''),r.primary?'最终判读图':'',r.candidate?'候选展示图':'',r.diffuse?'弥散 '+r.diffuse:'',r.category?'标签 '+r.category:'',r.note?'备注 '+r.note:'',r.roi?'ROI '+[r.roi.x,r.roi.y,r.roi.w,r.roi.h].join(', '):''].filter(Boolean);
+    div.append(document.createTextNode(details.join('　')));block.append(div);
+  }
+  if(!sourcePort)block.append(html('p','查看原始像素时，在 ExperiImage 重新选择同批图像并载入这份标注。'));
+  block.scrollIntoView({block:'nearest'});
+}
+function table(){
+  const status=$('choose-status').value,group=$('choose-group').value;
+  const list=[...model.animals,...model.orphans].filter(a=>(group===''||a.groupKey===group)&&(status==='全部'||a.status===status));
+  const pages=Math.max(1,Math.ceil(list.length/50));page=Math.min(Math.max(0,page),pages-1);const body=$('ledger').tBodies[0];body.replaceChildren();
+  for(const a of list.slice(page*50,(page+1)*50)){
+    const tr=body.insertRow(),first=tr.insertCell(),b=html('button',a.sample||filename(a.images[0]));b.onclick=()=>inspect(a);first.append(b);
+    for(const v of [label({...a,batch:''}),a.batch||'—',a.status,a.count??'—',a.images.length])tr.insertCell().textContent=v;
+  }
+  $('prev').disabled=page===0;$('next').disabled=page+1===pages;$('page').textContent=list.length+' 条 · '+(page+1)+' / '+pages;
+}
+function plot(printLayout=false){
+  const compact=!printLayout && $('chart').clientWidth<580;
+  const groupList=model.groups,view=$('kind').value,x=compact?18:260,w=compact?230:430,rowHeight=compact?72:50;
+  const totalHeight=74+rowHeight*groupList.length;
+  const graphic=svg('svg',{xmlns:NS,viewBox:'0 0 '+(compact?365:825)+' '+totalHeight,'font-family':'Arial, Microsoft YaHei, sans-serif','font-size':15,fill:'#243c47',role:'group','aria-label':view==='rate'?'分组阳性比例':'逐虫离散点数'});
+  graphic.append(svg('title',{},view==='rate'?'阳性个体 / 已判个体':'每个点为一条有最终点数的虫'));
+  const max=view==='rate'?100:model.animals.reduce((m,a)=>Math.max(m,a.count||0),1);
+  graphic.append(svg('text',{x,y:16,'font-weight':650},view==='rate'?'阳性个体（%）':'每个个体的离散点数'));
+  const steps=view==='rate'?4:Math.min(4,max);
+  const ticks=Array.from({length:steps+1},(_,i)=>Math.round(max*i/steps));
+  for(const tick of ticks){
+    const pos=x+(tick/max)*w;graphic.append(svg('line',{x1:pos,x2:pos,y1:44,y2:totalHeight-10,stroke:'#dce2e3'}),svg('text',{x:pos,y:37,'text-anchor':'middle','font-size':13},tick));
+  }
+  groupList.forEach((g,i)=>{
+    const y=(compact?94:64)+i*rowHeight,name=label(g);
+    const title=svg('text',{x:compact?18:5,y:compact?y-20:y+5,'font-size':15},name.length>22?name.slice(0,21)+'…':name);title.append(svg('title',{},name));graphic.append(title);
+    const n=g.counts['已判读'];
+    if(view==='rate'){
+      if(n)graphic.append(svg('rect',{x,y:y-8,width:w*g.positive/n,height:16,fill:'#356879',rx:2}));
+      graphic.append(svg('text',{x:x+w+8,y:y+5,'font-size':14},n?g.positive+'/'+n+' · '+rate(g):'无已判个体'));
+    }else{
+      const scores=g.animals.filter(a=>a.count!==null),heaps=new Map();
+      for(const a of scores){if(!heaps.has(a.count))heaps.set(a.count,[]);heaps.get(a.count).push(a);}
+      for(const [value,stack] of heaps){
+        stack.forEach((a,j)=>{
+          const dy=stack.length===1?0:((j/(stack.length-1))-.5)*28;
+          const dot=svg('circle',{cx:x+value/max*w,cy:y+dy,r:4.8,stroke:'white','stroke-width':1,fill:'#964f36',tabindex:0,role:'button','aria-label':a.sample+'，'+value+' 点'});
+          dot.append(svg('title',{},a.sample+' · '+value+' 点'));dot.onclick=()=>inspect(a);dot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(a);}};graphic.append(dot);
+        });
+      }
+      graphic.append(svg('text',{x:x+w+8,y:y+5,'font-size':14},'n = '+n));
+    }
+  });
+  $('chart').replaceChildren(graphic);$('svg-export').disabled=!groupList.length;
+}
+function draw(){
+  model=summarize(rows,$('stratify').checked);page=0;$('sources').replaceChildren();$('result').hidden=false;
+  $('notice').textContent=rows.length+' 张图 · '+model.animals.length+' 个已登记个体观测 · '+model.orphans.length+' 张缺虫号（可在逐个体复核中查看）。';
+  const chooser=$('choose-group');chooser.replaceChildren(new Option('全部分组',''));const body=$('summary').tBodies[0];body.replaceChildren();
+  for(const g of model.groups){
+    chooser.add(new Option(label(g),g.key));const tr=body.insertRow();
+    for(const v of [label(g),g.animals.length,g.counts['已判读'],g.positive,rate(g),g.counts['未判读'],g.counts['待复核'],g.counts['不可判'],g.images])tr.insertCell().textContent=v;
+  }
+  $('choose-status').value='全部';table();plot();
+}
+function download(blob,name){const a=html('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function csvCell(v){let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+function downloadCsv(header,data,name){download(new Blob(['\ufeff'+[header,...data].map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),name);}
+$('csv-export').onclick=()=>downloadCsv(['日龄_天','品系','盲码','批次','登记个体','已判读','阳性','阳性率_%','未判读','待复核','不可判','来源图'],model.groups.map(g=>[g.age,g.strain,g.blind,g.batch,g.animals.length,g.counts['已判读'],g.positive,g.counts['已判读']?100*g.positive/g.counts['已判读']:null,g.counts['未判读'],g.counts['待复核'],g.counts['不可判'],g.images]),'phenotype-denominators.csv');
+$('detail-export').onclick=()=>downloadCsv(['日龄_天','品系','盲码','批次','虫号','个体判读','个体点数','汇总依据','来源文件','原始匹配键','逐图判读','逐图点数','最终判读图','备注'],[...model.animals,...model.orphans].flatMap(a=>a.images.map(r=>[a.age,a.strain,a.blind,a.batch,a.sample,a.status,a.count,a.why,filename(r),r.key,r.status,r.count,r.primary?'是':'否',r.note])),'phenotype-source-records.csv');
+$('svg-export').onclick=()=>{plot(true);const s=$('chart').firstElementChild.cloneNode(true);s.setAttribute('width','180mm');s.setAttribute('height',(180*s.viewBox.baseVal.height/825).toFixed(2)+'mm');plot();download(new Blob([new XMLSerializer().serializeToString(s)],{type:'image/svg+xml;charset=utf-8'}),'phenotype-'+$('kind').value+'.svg');};
+for(const id of ['choose-status','choose-group'])$(id).onchange=()=>{page=0;$('sources').replaceChildren();table();};
+$('prev').onclick=()=>{page--;table();};$('next').onclick=()=>{page++;table();};
+$('kind').onchange=()=>plot();$('stratify').onchange=draw;
+const viewport=matchMedia('(max-width: 620px)');
+viewport.addEventListener('change',()=>{if(model)plot();});
+$('input').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>16*1024*1024)throw Error('标注文件超过 16 MiB。');rows=readRecords(JSON.parse(await f.text()));draw();}catch(err){$('notice').textContent='载入失败。'+err.message;}};
+$('demo').onclick=()=>{
+  const seed=[['D1-A','1','已判读','0'],['D1-A','1','已判读','0'],['D1-B','1','已判读','1'],['D1-C','1','未判读',''],['D1-D','1','不可判',''],['D18-A','18','已判读','2'],['D18-B','18','已判读','0'],['D18-C','18','待复核','3']];
+  rows=seed.map(([sample,age,status,count],i)=>({key:'demo-'+i,name:'合成示例 '+(i+1),batchId:'B1',strain:'示例品系',sample,age,status,count,note:i===1?'同一个体的另一个视野':''}));draw();
+};
+window.addEventListener('DOMContentLoaded', () => {
+  if (window !== window.parent) {
+    $('workspace-nav').hidden = true;
+    return;
+  }
+  const workbench = $('workspace-index');
+  const siblingMark = new Image();
+  siblingMark.onload = () => {
+    workbench.textContent = siblingMark.src.endsWith('/logo.svg') ? '返回分析工作台' : '返回阅图工作台';
+    workbench.hidden = false;
+  };
+  const imageDirectory = /\/experiimage\//i.test(location.pathname);
+  siblingMark.onerror = () => {
+    siblingMark.onerror = null;
+    siblingMark.src = imageDirectory ? 'logo.svg' : 'experiimage-mark.svg';
+  };
+  siblingMark.src = imageDirectory ? 'experiimage-mark.svg' : 'logo.svg';
+  if (/\/(?:assets\/experiimage|analysis\/app)\//i.test(location.pathname)) {
+    const siteMark = new Image();
+    siteMark.onload = () => {
+      $('site-home').href = '../../index.html';
+      $('site-guide').hidden = false;
+    };
+    siteMark.src = '../../assets/experitome-mark.svg';
+  }
+});
+window.addEventListener('message',e=>{
+  if(window===parent||e.source!==parent||e.data?.kind!=='experiimage-review'||!e.ports[0])return;
+  if(location.protocol!=='file:'&&e.origin!==location.origin)return;
+  try{rows=readRecords(e.data.doc);sourcePort?.close();sourcePort=e.ports[0];$('inputs').hidden=true;draw();}catch(err){$('notice').textContent=err.message;}
+});
+</script></main></body></html>

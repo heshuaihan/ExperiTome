@@ -1,20 +1,23 @@
 ---
-title: "Data"
-subtitle: "ExperiAtlas · 基因、蛋白与表达证据"
-description: "进入ExperiAtlas，查询线虫、小鼠和人类的基因／蛋白身份、直接同源关系及精选表达资源。"
+title: "ExperiAtlas"
+body-classes: "atlas-home"
+subtitle: "整表比对、论文数据与跨物种映射"
+description: "导入组学差异表，与多个公开研究比较效应方向、覆盖率与来源行。"
 ---
 
-## ExperiAtlas
+## 我的结果在哪些研究中也能看到？
 
-**ExperiTome 的 Data 工作台 · GitHub浏览器版 v0.2.2**
+导入带有基因或蛋白标识和 log₂FC 的 CSV / TSV，指定物种、组学层级及比较方向，再选择同组织或相关实验条件的参考研究。先看双方有多少条目可比，再看同向、反向和定量相关。导出明细可回到原表，也可在同一张通路图上对照两组结果。
 
-连接 *Caenorhabditis elegans*、*Mus musculus* 和 *Homo sapiens* 的基因、蛋白与同源关系。输入一个名称或一份列表，查看完整对应路径、基础注释和所选公共数据集中的表达信息。
+[开始整表比对](study-compare.html){.btn .btn-primary}　[按研究设计选参考表](paper-datasets.qmd)　[查单个基因](paper-reader.html)
 
-```{=html}
-<p><a class="btn btn-primary" href="https://heshuaihan.github.io/ExperiTome/atlas/" target="_blank" rel="noopener">打开 ExperiAtlas →</a></p>
-```
+第一次使用，可在工作台直接载入 Tsumagari 等的整张小鼠海马差异表，与 Adler 等独立研究的 CT2 时点比较。在 6,910 条输入蛋白中，726 条唯一匹配到参考记录，662 条在两侧都有可比较的数值，其中 348 条同向、314 条反向。两项研究的年龄与取样设计不同；比较其他时点时应重新查看覆盖数和方向。[下载完整输入表](reference-examples/tsumagari-2023-hippocampus.tsv){download="tsumagari-2023-hippocampus.tsv"} · [实验条件与出处](paper-datasets.qmd#mouse-age)
 
-### 从这里开始
+## 查基因身份与跨物种对应
+
+在 WormBase、UniProt 与 Ensembl 等资源中查询线虫、小鼠和人的基因或蛋白。输入一个标识或一份列表，查看对应的同源候选、基础注释和来源记录。
+
+[打开映射工作台](../atlas/index.html){.btn .btn-primary}　[跟着实例查 *cdka-1* 的两个小鼠候选](orthology-example.qmd)
 
 1. 选择来源和目标物种。可用 *snpn-1*、`WBGene00015327` 或 `O44445` 尝试查询；也支持CSV／TSV和Protein Group。
 2. 在结果中点击条目，查看“原始蛋白／组 → 来源基因 → 同源基因 → 关联蛋白”及所有候选；名称、历史别名和稳定ID分别标注。

@@ -7,6 +7,12 @@ const MUTED = '#607b79';
 const LINE = '#9fb7b2';
 const MISSING = '#d6dfdd';
 
+export const plotPalettes = {
+  classic: {groups: COLORS, directions: [DOWN, NEUTRAL, UP], heat: [[59,107,150],[250,248,243],[191,72,62]], enrichment: [[253,224,221],[165,15,21]]},
+  marine: {groups: ['#117a74','#d17c39','#526cb1','#946695','#688244','#ba5864'], directions: ['#147c77','#c0c8c5','#c26c32'], heat: [[20,120,115],[250,249,242],[187,95,39]], enrichment: [[225,245,237],[0,91,92]]},
+  blueOrange: {groups: ['#0072b2','#d55e00','#009e73','#cc79a7','#584c86','#95680d'], directions: ['#0072b2','#bac0c7','#d55e00'], heat: [[0,105,163],[250,249,245],[197,83,0]], enrichment: [[234,242,252],[20,66,132]]},
+};
+
 const finite = (value) => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const shortLabel = (value, max = 18) => {
@@ -103,8 +109,12 @@ function axes(svg, box, xLabel, yLabel, xTicks, yTicks, xMap, yMap, formatX = (v
   text(svg, yLabel, 18, top + height / 2, { size: font + 2, weight: 650, transform: `rotate(-90 18 ${top + height / 2})` });
 }
 
+export function groupNames(design = []) {
+  return [...new Set(design.filter((row) => !row.exclude).map((row) => String(row.group || '').trim()).filter(Boolean))];
+}
+
 export function groupColors(design = []) {
-  const groups = [...new Set(design.filter((row) => !row.exclude).map((row) => String(row.group || '').trim()).filter(Boolean))];
+  const groups = groupNames(design);
   const overrides = new Map(design.filter(row=>!row.exclude && /^#[0-9a-f]{6}$/i.test(row.plotColor || '')).map(row=>[row.group,row.plotColor]));
   return Object.fromEntries(groups.map((group, i) => [group, overrides.get(group) || COLORS[i % COLORS.length]]));
 }
@@ -173,20 +183,20 @@ function drawTree(svg, tree, start, step, baseline, depth, vertical = false) {
   branch(tree);
 }
 
-function diverging(value, low, high) {
+function diverging(value, low, high, stops = plotPalettes.classic.heat) {
   if (value == null) return MISSING;
   const t = clamp((value-low)/(high-low),0,1);
-  const midpoint = [250,248,243];
-  const edge = t < .5 ? [59,107,150] : [191,72,62];
+  const midpoint = stops[1];
+  const edge = t < .5 ? stops[0] : stops[2];
   const weight = Math.abs(t * 2 - 1);
   return 'rgb(' + midpoint.map((v,i)=>Math.round(v+(edge[i]-v)*weight)).join(',') + ')';
 }
 
-function colorBar(svg, x, y, height, low, high, label) {
+function colorBar(svg, x, y, height, low, high, label, stops) {
   text(svg,label,x,y-10,{anchor:'start',size:12,weight:650});
   for (let i = 0; i < 48; i++) {
     const t = (i+.5)/48;
-    element('rect',{x,y:y+i*height/48,width:15,height:height/48+.15,fill:diverging(high-t*(high-low),low,high)},svg);
+    element('rect',{x,y:y+i*height/48,width:15,height:height/48+.15,fill:diverging(high-t*(high-low),low,high,stops)},svg);
   }
   element('rect',{x,y,width:15,height,fill:'none',stroke:INK},svg);
   for (const t of [0,.25,.5,.75,1]) text(svg,formatNumber(high-t*(high-low)),x+22,y+t*height+4,{anchor:'start',size:11});
@@ -208,7 +218,7 @@ function groupStripLegend(svg, entries, y, width) {
   return 20*row;
 }
 
-export function drawCorrelation(container, sampleIds = [], correlation = [], design = [], {cluster=true, zoom=true, method='pearson', title=''} = {}) {
+export function drawCorrelation(container, sampleIds = [], correlation = [], design = [], {cluster=true, zoom=true, method='pearson', title='', heat} = {}) {
   if (!Array.isArray(correlation) || !correlation.length || !sampleIds.length) return empty(container,'分析结果未提供样本相关矩阵。');
   const n=Math.min(sampleIds.length,correlation.length);
   const ids=Array.from({length:n},(_,i)=>i);
@@ -245,12 +255,12 @@ export function drawCorrelation(container, sampleIds = [], correlation = [], des
     text(svg,fitLabel(sample,89,11),x,top+side+13,{size:11,anchor:'end',transform:`rotate(-52 ${x} ${top+side+13})`,title:sample});
     order.forEach((j,b)=>{
       const value=finite(correlation[i]?.[j]);
-      const cellNode=element('rect',{x:left+b*cell,y:top+a*cell,width:cell,height:cell,fill:diverging(value,low,1),stroke:'#fff','stroke-width':.65},svg);
+      const cellNode=element('rect',{x:left+b*cell,y:top+a*cell,width:cell,height:cell,fill:diverging(value,low,1,heat),stroke:'#fff','stroke-width':.65},svg);
       element('title',{},cellNode).textContent=`${sample} × ${sampleIds[j]}: ${value==null?'Missing':value.toFixed(4)}`;
     });
   });
   element('rect',{x:left,y:top,width:side,height:side,fill:'none',stroke:INK},svg);
-  colorBar(svg,scaleX,top+10,Math.min(180,Math.max(58,side-12)),low,1,method==='spearman'?'Spearman ρ':'Pearson r');
+  colorBar(svg,scaleX,top+10,Math.min(180,Math.max(58,side-12)),low,1,method==='spearman'?'Spearman ρ':'Pearson r',heat);
 }
 
 // 95% normal-reference contour based on the observed score covariance.
@@ -278,7 +288,7 @@ function pcaMark(parent,x,y,fill,index,size=8.2) {
   return element('circle',{cx:x,cy:y,r:size,...style},parent);
 }
 
-export function drawPca(container, pca, sampleIds = [], design = [], {ellipses = true, labels = true, title = 'Sample principal component analysis'} = {}) {
+export function drawPca(container, pca, sampleIds = [], design = [], {ellipses = true, labels = true, title = 'Sample principal component analysis', ungroupedColor = COLORS[0]} = {}) {
   const scores = pca?.scores;
   if (!Array.isArray(scores) || !scores.length) return empty(container, '分析结果未提供 PCA 分数。');
   const lookup = groupLookup(design);
@@ -320,7 +330,7 @@ export function drawPca(container, pca, sampleIds = [], design = [], {ellipses =
   const variance=Array.isArray(pca.variance) ? pca.variance : [];
   const axisLabel=(n,value)=>'PC'+n+(value != null && Number.isFinite(Number(value)) ? ' ('+(Number(value)<=1?Number(value)*100:Number(value)).toFixed(1)+'%)' : '');
   axes(svg,box,axisLabel(1,variance[0]),axisLabel(2,variance[1]),linearTicks(minX,maxX,5),linearTicks(minY,maxY,5),xMap,yMap,formatNumber,formatNumber);
-  const color=group=>Object.hasOwn(colors,group)?colors[group]:COLORS[0];
+  const color=group=>Object.hasOwn(colors,group)?colors[group]:ungroupedColor;
   for (const contour of contours) {
     const d=contour.points.map((point,i)=>(i===0?'M':'L')+xMap(point.x).toFixed(2)+' '+yMap(point.y).toFixed(2)).join(' ')+' Z';
     const path=element('path',{d,fill:'none',stroke:color(contour.group),'stroke-width':2.45,'stroke-dasharray':'8 5',opacity:0.85,'data-pca-contour':contour.group},svg);
@@ -631,6 +641,7 @@ function activeThreshold(row, metric, threshold, lfcThreshold) {
 }
 
 export function drawVolcano(container, differential = [], options = {}) {
+  const [lowerColor, otherColor, higherColor] = options.directions || plotPalettes.classic.directions;
   const metric=options.metric==='PValue'?'PValue':'FDR';
   const threshold=Math.max(1e-300,Number(options.threshold)||.05);
   const lfcThreshold=Math.max(0,Number(options.lfcThreshold)||0);
@@ -661,15 +672,25 @@ export function drawVolcano(container, differential = [], options = {}) {
   const selected=String(options.target||'');
   for (const p of [...neutral,...down,...up]) {
     const isTarget=selected===p.id;
-    const circle=element('circle',{cx:xMap(p.x),cy:yMap(p.y),r:isTarget?6:radius,fill:p.direction>0?UP:p.direction<0?DOWN:NEUTRAL,
-      opacity:isTarget ? 1 : p.direction ? .83 : .52,stroke:isTarget?INK:'none','stroke-width':1.3,tabindex:0,role:'button','data-feature-id':p.id},svg);
+    const circle=element('circle',{cx:xMap(p.x),cy:yMap(p.y),r:isTarget?6:radius,fill:p.direction>0?higherColor:p.direction<0?lowerColor:otherColor,
+      opacity:isTarget ? 1 : p.direction ? .83 : .52,stroke:isTarget?INK:'none','stroke-width':1.3,'data-feature-id':p.id},svg);
     const fdr=pointValue(p.row,'FDR'), raw=pointValue(p.row,'PValue');
     element('title',{},circle).textContent=`${p.id}
 log2FC: ${formatNumber(p.x)}
 P value: ${raw==null?'—':raw.toExponential(3)}
 FDR: ${fdr==null?'—':fdr.toExponential(3)}`;
-    circle.addEventListener('click',()=>options.onSelect?.(p.id));
-    circle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')options.onSelect?.(p.id);});
+    if (options.onSelect) {
+      circle.setAttribute('tabindex', '0');
+      circle.setAttribute('role', 'button');
+      circle.setAttribute('aria-label', p.id);
+      circle.addEventListener('click', () => options.onSelect(p.id));
+      circle.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          options.onSelect(p.id);
+        }
+      });
+    }
   }
   if (options.labels !== false) {
     const selectedPoints=[down,up].flatMap(group=>group.toSorted((a,b)=>a.value-b.value||Math.abs(b.x)-Math.abs(a.x)).slice(0,2));
@@ -692,7 +713,7 @@ FDR: ${fdr==null?'—':fdr.toExponential(3)}`;
   }
   element('rect',{x:790,y:70,width:128,height:110,rx:4,fill:'#fff',stroke:INK},svg);
   text(svg,'Tested: '+valid.length.toLocaleString(),803,95,{size:15,anchor:'start',weight:650});
-  drawLegend(svg,[['Higher: '+up.length,UP],['Lower: '+down.length,DOWN],['Other: '+neutral.length,NEUTRAL]],806,119);
+  drawLegend(svg,[['Higher: '+up.length,higherColor],['Lower: '+down.length,lowerColor],['Other: '+neutral.length,otherColor]],806,119);
 }
 
 function matrixMean(row) {
@@ -835,7 +856,7 @@ export function drawHeatmap(container, results, design = [], options = {}) {
     text(svg,fitLabel(row.id,130,12),right+7,y+cellH*.69,{anchor:'start',size:12,fill:target?UP:INK,weight:target?750:450,title:row.id});
     indices.forEach((sampleIndex,j)=>{
       const value=row.values[sampleIndex], z=row.scaled[j];
-      const rect=element('rect',{x:left+j*cellW,y,width:cellW,height:cellH,fill:diverging(z,-2.5,2.5),stroke:'#fff','stroke-width':.6,'data-feature-id':row.id,tabindex:0},svg);
+      const rect=element('rect',{x:left+j*cellW,y,width:cellW,height:cellH,fill:diverging(z,-2.5,2.5,options.heat),stroke:'#fff','stroke-width':.6,'data-feature-id':row.id,tabindex:0},svg);
       const detail=z==null?'Missing':!row.spread?'undefined (constant row)':z.toFixed(2)+(Math.abs(z)>2.5?' · color clipped at ±2.5 SD':'');
       element('title',{},rect).textContent=`${row.id} · ${sampleIds[sampleIndex]}: ${value==null?'Missing':value.toPrecision(4)}
 Row Z: ${detail}`;
@@ -843,7 +864,46 @@ Row Z: ${detail}`;
     });
   });
   element('rect',{x:left,y:top,width:gridWidth,height:gridHeight,fill:'none',stroke:INK},svg);
-  colorBar(svg,right+149,top+10,Math.min(180,Math.max(55,gridHeight-12)),-2.5,2.5,'Row Z');
+  colorBar(svg,right+149,top+10,Math.min(180,Math.max(55,gridHeight-12)),-2.5,2.5,'Row Z',options.heat);
+}
+
+export function drawScatter(container, data, {title = 'Paired measurements', color = COLORS[0]} = {}) {
+  const {points, coefficient, method, xLabel, yLabel} = data;
+  const width = 650, height = 420;
+  const box = {left: 90, top: 70, width: 520, height: 284, font: 14};
+  // Scale each axis before subtracting to keep opposite-sign measurements finite.
+  function axis(key) {
+    const values = points.map(point => point[key]);
+    const unit = Math.max(...values.map(Math.abs)) || 1;
+    const low = Math.min(...values) / unit, high = Math.max(...values) / unit;
+    const pad = (high - low || 1) * .08;
+    const min = low - pad, max = high + pad;
+    const sourceMin = min * unit, sourceMax = max * unit;
+    const tickValues = Number.isFinite(sourceMax - sourceMin) && sourceMin < sourceMax
+      ? linearTicks(sourceMin, sourceMax, 5).map(value => value / unit)
+      : linearTicks(min, max, 5).filter(value => Number.isFinite(value * unit));
+    return {
+      ticks: tickValues,
+      label: t => formatNumber(t * unit),
+      position: t => (t - min) / (max - min),
+      unit,
+    };
+  }
+  const x = axis('x'), y = axis('y');
+  const xMap = v => box.left + x.position(v) * box.width;
+  const yMap = v => box.top + (1 - y.position(v)) * box.height;
+  const svg = makeSvg(container, width, height, title);
+  text(svg, fitLabel(title,width-40,26), width/2, 30, {size: 26, weight: 720, title});
+  const name = method === 'spearman' ? 'Spearman ρ' : 'Pearson r';
+  text(svg, name + ' = ' + (coefficient === null ? 'undefined' : coefficient.toFixed(3)) + '   ·   n = ' + points.length,
+    width/2, 53, {size: 14, fill: MUTED});
+  axes(svg, box, fitLabel(xLabel,box.width,16), fitLabel(yLabel,box.height,16),
+    x.ticks, y.ticks, xMap, yMap, x.label, y.label);
+  for (const point of points) {
+    const dot=element('circle', {cx: xMap(point.x/x.unit), cy: yMap(point.y/y.unit),
+      r: points.length > 1000 ? 2.5 : 4.8, fill: color, 'fill-opacity': .78}, svg);
+    element('title', {}, dot).textContent = point.label + '\n' + xLabel + ': ' + point.x + '\n' + yLabel + ': ' + point.y;
+  }
 }
 
 // Independent measurements remain visible; aligned table rows supply optional paired connections.

@@ -18,6 +18,18 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.10.18'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare public document and spreadsheet tools
+        run: |
+          python -m pip install openpyxl==3.1.5 python-docx==1.2.0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Build downloads from the public template and published supplementary tables
+        run: |
+          python scripts/build_public_protocol_exports.py
+          python scripts/build_public_study_assets.py --site .
       - name: Generate indexes
         run: python3 scripts/build_public.py
       - name: Render

@@ -7,142 +7,121 @@ toc: false
 sidebar: false
 format:
   html:
+    css: assets/home.css
     grid:
-      body-width: 1040px
+      body-width: 1080px
 ---
 
-<style>
-.research-home #title-block-header {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  clip-path: inset(50%) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-.research-home .home-hero {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  align-items: center;
-  gap: clamp(1.25rem, 4vw, 3.25rem);
-  margin: .4rem 0 1.4rem;
-  padding: clamp(.85rem, 2vw, 1.75rem);
-  background: #fffefa;
-  border: 1px solid #d9e4de;
-  border-radius: 16px;
-}
-.research-home .home-hero img { display: block; width: 100%; height: auto; }
-.research-home .home-hero p {
-  margin: 0; padding-left: 1.15rem; border-left: 3px solid #287a6b;
-  color: #234650; font-size: clamp(1.1rem, 1.9vw, 1.55rem); line-height: 1.65;
-}
-@media (max-width: 600px) {
-  .research-home .home-hero { grid-template-columns: 1fr; gap: .75rem; }
-  .research-home .home-hero p { font-size: 1rem; padding-left: .75rem; }
-}
-</style>
+::: {.home-cover}
+::: {.cover-copy}
+# [生命科学]{.cover-title-line}[实验与分析手册]{.cover-title-line} {.unlisted .unnumbered}
 
-~~~{=html}
-<div class="home-hero">
-  <img src="assets/experitome-hero.png" alt="手册、图表与数据沿着打开的书页连接起来。" width="1672" height="941">
-  <p>查阅实验方法，比较文献数据，分析自己的实验结果。</p>
-</div>
-~~~
+查实验路线、判读显微图像，把自己的组学结果与公开研究并排比较，再到通路图上查看变化发生在哪一步。
 
-## 选择工作区
-
-::: {.route-grid .research-grid}
-::: {.route-card}
-::: {.route-card-kicker}
-<img class="route-mark" src="assets/experiprotocol-mark.svg" width="42" height="42" alt="">
-<span>实验方法</span>
+[选择工作区](#workspaces){.btn .btn-primary} [比较组学数据](data/study-compare.html){.cover-link}
 :::
 
-### ExperiProtocol
-
-查阅实验步骤、配液、试剂与设备等方法资源。
-
-[打开 ExperiProtocol →](protocols/index.qmd){.btn .btn-primary}
+```{=html}
+<picture class="cover-illustration">
+  <source type="image/webp" srcset="assets/experitome-hero.webp">
+  <img src="assets/experitome-hero.png" width="1672" height="941" alt="展开的实验记录本，书页延伸为实验步骤、数据表和分析图。">
+</picture>
+```
 :::
 
-::: {.route-card}
-::: {.route-card-kicker}
-<img class="route-mark" src="assets/experiatlas-mark.svg" width="42" height="42" alt="">
-<span>跨物种、多文献数据比对</span>
+## 研究工作区 {#workspaces}
+
+::: {.workspaces}
+::: {.work-card .prot-card}
+<img class="work-mark" src="assets/experiprotocol-mark.svg" width="46" height="46" alt="">
+
+### 实验方法
+
+[ExperiProtocol](protocols/index.qmd){.product-name}
+
+按样品和目标查实验路线，查看操作条件、验收标准，下载统一模板。
+
+[浏览路线](protocols/index.qmd){.work-link} [下载模板](protocols/index.qmd#protocol-template){.work-link} [提交方法](protocols/submit.qmd){.work-link}
 :::
 
-### ExperiAtlas
+::: {.work-card .atlas-card}
+<img class="work-mark" src="assets/experiatlas-mark.svg" width="46" height="46" alt="">
 
-核对线虫、小鼠和人类的基因与蛋白映射，按研究来源对照表达证据。
+### 组学数据比对
 
-<p class="route-card-status">公开浏览器版 · v0.2.2 · 固定数据快照</p>
+[ExperiAtlas](data/index.qmd){.product-name}
 
-[打开 ExperiAtlas →](atlas/index.html){.btn .btn-primary}
+用整张结果表比较公开研究，核对覆盖范围、变化方向和论文原始行。
+
+[整表比对](data/study-compare.html){.work-link} [选数据集](data/paper-datasets.qmd){.work-link}
 :::
 
-::: {.route-card}
-::: {.route-card-kicker}
-<img class="route-mark" src="assets/experianalysis-mark.svg" width="42" height="42" alt="">
-<span>组学分析与单项作图</span>
+::: {.work-card .analysis-card}
+<img class="work-mark" src="assets/experianalysis-mark.svg" width="46" height="46" alt="">
+
+### 组学分析与作图
+
+[ExperiAnalysis](analysis/index.qmd){.product-name}
+
+分析变异、RNA 计数或蛋白定量表，调整图幅与配色，导出科研图。
+
+[打开绘图室](analysis/app/plot.html){.work-link} [分析指南](analysis/index.qmd){.work-link}
 :::
 
-### ExperiAnalysis
+::: {.work-card .image-card}
+<img class="work-mark" src="assets/experiimage-mark.svg" width="46" height="46" alt="">
 
-运行基因组、转录组或蛋白组分析并导出报告，也可直接导入一张表作图。
+### 显微图像判读
 
-[直接打开绘图工作室 →](analysis/app/index.html?view=plot){.home-card-secondary}
+[ExperiImage](image/index.qmd){.product-name}
 
-[打开 ExperiAnalysis →](analysis/app/index.html){.btn .btn-primary}
+批量判读图像、圈选区域测强度，从表型汇总回查个体与原图。
+
+[开始阅图](assets/experiimage/index.html){.work-link} [格式与用法](image/index.qmd){.work-link}
+:::
+
+::: {.work-card .pathway-card}
+<img class="work-mark" src="assets/experipathway-mark.svg" width="46" height="46" alt="">
+
+### 通路图对照
+
+[ExperiPathway](pathway/index.qmd){.product-name}
+
+在同一张通路图上并排查看两份数据，点选节点核对变化和测量来源。
+
+[打开通路图](assets/experipathway/index.html){.work-link}
 :::
 :::
 
-## 从经验到复用
+## 跟着实例做
 
-::: {.home-pillar-grid}
-::: {.home-pillar}
-### 可追溯的经验
+::: {.case-list}
+::: {.case-row}
+### [和论文中的整张组学表比较](data/study-compare.html)
 
-记录实际使用条件、适用范围、关键终点和来源；将实验经验、文献条件与待确认内容区分开。
+选择相近的组织、组学类型与对照，比较共同测得的条目，再查看哪些变化一致或相反。
 :::
+::: {.case-row}
+### [从 DA9 显微图像到逐虫判读表](protocols/worm/da9-rab3-scoring.qmd)
 
-::: {.home-pillar}
-### 围绕方法交流
-
-围绕具体步骤、条件与版本交流反馈，让后续使用者能理解方法适用范围和已有依据。
+先用方法页统一判读标准，再到 [ExperiImage](assets/experiimage/index.html) 记录离散亮点、弥散和无法判读的个体。
 :::
+::: {.case-row}
+### [从一张结果表到可复画的科研图](analysis/plot-style.qmd)
 
-::: {.home-pillar}
-### 有出处的协同检索
-
-逐步探索资料关联与 AI 协同整理；保留原文出处，并把待确认信息交由研究者核对。
+对照基准图核对数据列、配色和误差表示，再保存导出的图与绘图参数。
 :::
 :::
 
-独立交流平台、AI 检索及 Skill 仍属于后续规划。
+## 常用资料
 
-## 配套资源
+[试剂与货号](materials/index.qmd) · [配液](materials/buffers/index.qmd) · [仪器](instruments/index.qmd) · [来源目录](sources/index.qmd) · [方法版本](review/versions/index.qmd)
 
-::: {.module-actions}
-[试剂与货号](materials/index.qmd)
-[配液](materials/buffers/index.qmd)
-[仪器](instruments/index.qmd)
-[来源](sources/index.qmd)
-[版本记录](review/versions/index.qmd)
-[绘图风格](analysis/plot-style.qmd)
-[ExperiAtlas 数据导读](data/index.qmd)
-:::
-
-由 **何帅涵（Shuaihan He）** 个人维护。
-
-[作者简介与简历](profile/index.qmd) · [About](about.qmd) · [Roadmap](roadmap.qmd) · [License & Attribution](licensing/index.qmd)
+何帅涵（Shuaihan He）维护。[作者简介](profile/index.qmd) · [关于与引用](about.qmd) · [标识与下载](assets/brand-guide.html) · [发展路线](roadmap.qmd)
 
 ~~~{=html}
 <section class="home-engagement" data-home-engagement data-counter-api="https://experitome-engagement.heshuaihan.chatgpt.site/api/engagement" aria-label="浏览与点赞" aria-describedby="engagement-scope" title="新增浏览与点赞由所有访客共享累计；显示值含初始基数，详见About。">
-  <div class="engagement-intro"><span>研究经验，持续积累</span><p>内容对你有帮助？留下一个赞。</p></div>
+  <div class="engagement-intro"><span>这份手册对你有帮助吗？</span></div>
   <div class="engagement-metrics">
     <div class="engagement-stat" aria-label="浏览量">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>

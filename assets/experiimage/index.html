@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ExperiImage · 图像判读工作台</title>
+  <link rel="icon" type="image/svg+xml" href="experiimage-mark.svg">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="pixels.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="identity"><img class="mark" src="experiimage-mark.svg" width="48" height="48" alt=""><div><nav class="family" aria-label="工作区导航"><a id="site-home" href="https://heshuaihan.github.io/ExperiTome/" target="_blank" rel="noopener">ExperiTome</a><span aria-hidden="true">/</span><a id="site-guide" href="#format-help">阅图说明</a></nav><h1>ExperiImage</h1></div></div>
+    <div class="head-actions"><button id="example">载入合成图</button><label class="file-button">添加图像<input type="file" id="files" accept=".png,.jpg,.jpeg,.tif,.tiff" multiple></label></div>
+  </header>
+  <main>
+    <div class="workspace">
+      <section class="queue panel" aria-labelledby="queue-title">
+        <div class="panel-head"><h2 id="queue-title">图像队列</h2><output id="total">0 张</output></div>
+        <label class="queue-filter">筛选<select id="filter"><option>全部图像</option><option>未判读</option><option>已判读</option><option>待复核</option><option>不可判</option><option>候选展示图</option><option>读取失败</option></select></label>
+        <ol id="queue"></ol><p id="empty-queue" class="hint">添加图片，或先试用合成图。</p>
+        <div class="queue-foot"><button id="phenotype" disabled>按个体统计作图 ↗</button><button id="export" disabled>导出全部 CSV</button>
+          <details><summary>保存与续读</summary><p>保存标注 JSON。下次重新选择同一批图像，再载入标注。</p><button id="save" disabled>保存标注</button><label class="file-button quiet">载入标注<input id="restore" type="file" accept=".json"></label></details>
+        </div>
+      </section>
+      <section class="viewer panel" aria-labelledby="image-title">
+        <div class="panel-head"><div><span class="overline">当前图像</span><h2 id="image-title">图像判读工作台</h2></div><div class="navigation"><button id="prev" aria-label="上一张" disabled>上一张</button><button id="next" aria-label="下一张" disabled>下一张</button></div></div>
+        <div id="surface"><div id="placeholder"><strong>在原图上选择测量区域</strong><p>支持 PNG、JPEG 和单页未压缩灰度 TIFF。文件在本机浏览器读取。</p></div><div id="stage" hidden><canvas id="canvas" aria-label="图像。拖动绘制矩形 ROI，也可用下方坐标输入。"></canvas><div id="outline" hidden></div></div></div>
+        <div class="image-meta"><span id="info">尚未载入图像</span><label id="contrast-box" hidden><input type="checkbox" id="contrast" checked> 自动显示范围</label></div>
+        <fieldset id="measurement" disabled><legend>矩形 ROI</legend>
+          <div class="roi-row"><label>X<input id="rx" type="number" min="0" step="1"></label><label>Y<input id="ry" type="number" min="0" step="1"></label><label>宽<input id="rw" type="number" min="1" step="1"></label><label>高<input id="rh" type="number" min="1" step="1"></label><button id="apply-roi">测量</button><button id="clear-roi">清除</button></div>
+          <div class="values"><div><small>有效像素</small><output id="n">—</output></div><div><small>平均强度</small><output id="mean">—</output></div><div><small>最小 / 最大</small><output id="range">—</output></div><div><small>强度总和</small><output id="sum">—</output></div></div>
+          <div class="measure-foot"><label>测量通道<select id="channel"><option value="G">绿色 G</option><option value="R">红色 R</option><option value="B">蓝色 B</option><option value="Gray">原始灰度</option></select></label><button id="batch">应用至同尺寸未画 ROI 的图</button></div>
+        </fieldset>
+      </section>
+      <section class="score panel" aria-labelledby="score-title">
+        <div class="panel-head"><h2 id="score-title">逐图记录</h2></div>
+        <fieldset id="record" disabled>
+          <label>独立样本 / 虫号<input id="sample" autocomplete="off" placeholder="同一虫的不同图沿用同一编号"></label>
+          <div class="pair"><label>批次<input id="batchId" autocomplete="off"></label><label>组别盲码<input id="group" autocomplete="off"></label></div>
+          <div class="pair"><label>日龄（天）<input id="age" type="number" min="0" step="1" autocomplete="off"></label><label>品系<input id="strain" autocomplete="off"></label></div>
+          <label>判读状态<select id="status"><option>未判读</option><option>已判读</option><option>待复核</option><option>不可判</option></select></label>
+          <label>分类标签<input id="category" placeholder="按任务自定义" autocomplete="off"></label>
+          <div class="pair"><label>离散点数<input id="count" type="number" min="0" step="1" placeholder="留空或填 0"></label><label>弥散信号<select id="diffuse"><option value="">未记录</option><option>无</option><option>有</option><option>不确定</option></select></label></div>
+          <label>备注 / 复核依据<textarea id="note" rows="3" placeholder="例如通道、Z 层、可疑点位置"></textarea></label>
+          <label class="check"><input type="checkbox" id="candidate">候选展示图</label>
+          <label class="check"><input type="checkbox" id="primary">以此图记录该个体的最终判读</label>
+        </fieldset>
+        <p class="hint">点数由人工判读。未判读、不可判及尚未核准的数值不会作为最终点数导出。</p>
+      </section>
+    </div>
+    <p id="message" class="message" role="status" aria-live="polite">支持拖入多张图片。使用左右方向键切换当前筛选内的图像。</p>
+    <details class="help" id="format-help"><summary>测量口径与文件要求</summary>
+      <p>左上角为 (0, 0)，矩形包含从起点起的指定宽 × 高像素。PNG/JPEG 测量浏览器解码后的 8 位显示通道，忽略非完全不透明像素。16 位 PNG、动画、多页 TIFF、原生 CZI 请先导出单平面。JPEG 有损，合并通道、投影和伪彩色均会改变结果的含义。</p>
+      <p>8/16 位无符号、单样本、单页、未压缩的条带式灰度 TIFF 直接读取整数，自动显示范围只影响预览。每图限 16,777,216 像素、256 MiB。原图不会被写入，页面关闭前请导出记录。每行代表一张图，同虫多图仍是一个生物学观测单位。</p>
+    </details>
+    <section id="phenotype-panel" hidden aria-label="ExperiAnalysis 个体表型统计">
+      <button id="close-phenotype">← 返回阅图队列</button>
+      <iframe id="phenotype-frame" title="个体表型统计与来源图"></iframe>
+    </section>
+  </main>
+  <script>
+    const helpLink = document.getElementById('site-guide');
+    helpLink.addEventListener('click', () => {
+      if (helpLink.hash === '#format-help') document.getElementById('format-help').open = true;
+    });
+    if (/\/assets\/experiimage\//i.test(location.pathname)) {
+      const siteMark = new Image();
+      siteMark.onload = () => {
+        document.getElementById('site-home').href = '../../index.html';
+        helpLink.href = '../../image/index.html';
+        helpLink.target = '_blank';
+        helpLink.rel = 'noopener';
+      };
+      siteMark.src = '../../assets/experitome-mark.svg';
+    }
+  </script>
+</body>
+</html>

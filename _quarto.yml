@@ -1,248 +1,511 @@
-project:
-  type: website
-  output-dir: _site
-  pre-render:
-    - python scripts/build_profile.py
-    - python scripts/build_public.py
-  render:
-    - about.qmd
-    - analysis/browser-workbench.qmd
-    - analysis/diann-filter.qmd
-    - analysis/diann-settings.qmd
-    - analysis/index.qmd
-    - analysis/plot-style.qmd
-    - analysis/practice-cases.qmd
-    - analysis/proteomics-packages.qmd
-    - analysis/proteomics-workflow.qmd
-    - data/index.qmd
-    - index.qmd
-    - instruments/index.qmd
-    - licensing/index.qmd
-    - maintenance/entries/2026-10-19-01.qmd
-    - maintenance/entries/2026-10-19-02.qmd
-    - maintenance/entries/2026-10-19-03.qmd
-    - maintenance/entries/2026-10-19-04.qmd
-    - maintenance/entries/2026-10-19-05.qmd
-    - maintenance/entries/2026-10-19-06.qmd
-    - maintenance/entries/2026-10-19-07.qmd
-    - maintenance/entries/2026-10-19-08.qmd
-    - maintenance/entries/2026-10-20-01.qmd
-    - maintenance/entries/2026-10-22-01.qmd
-    - maintenance/entries/2026-10-22-02.qmd
-    - maintenance/entries/2026-10-22-03.qmd
-    - maintenance/entries/2026-10-22-04.qmd
-    - maintenance/entries/2026-10-23-01.qmd
-    - maintenance/entries/2026-10-23-02.qmd
-    - maintenance/entries/2026-10-24-01-experianalysis.qmd
-    - maintenance/entries/2026-10-24-02-experitome-workspace-nodes.qmd
-    - maintenance/entries/2026-10-25-01-public-analysis-profile.qmd
-    - maintenance/entries/2026-10-27-01-atlas-mapping.qmd
-    - maintenance/entries/2026-10-29-01-workspace-review-and-local-analysis-charts.qmd
-    - maintenance/entries/2026-11-11-01-experiprotocol-and-workbench.qmd
-    - maintenance/entries/2026-11-18-01-multiomics-workspace.qmd
-    - maintenance/entries/2026-11-18-02-analysis-figures.qmd
-    - maintenance/entries/2026-11-18-03-source-qc-workspaces.qmd
-    - maintenance/entries/2026-11-20-01-reader-and-figures.qmd
-    - maintenance/entries/2026-11-21-01-protocol-routes.qmd
-    - maintenance/entries/2026-11-21-02-website-release.qmd
-    - maintenance/index.qmd
-    - materials/buffers/BUF-BCA-001_工作液.qmd
-    - materials/buffers/BUF-TURBOID-001_富集缓冲液.qmd
-    - materials/buffers/BUF-WORM-001_SDS裂解液.qmd
-    - materials/buffers/index.qmd
-    - materials/index.qmd
-    - materials/reagents/MAT-001_P1048.qmd
-    - materials/reagents/MAT-002_A55865.qmd
-    - materials/reagents/MAT-003_90057.qmd
-    - materials/reagents/MAT-004_23275.qmd
-    - materials/reagents/MAT-005_A801297.qmd
-    - materials/reagents/MAT-015_2215.qmd
-    - materials/reagents/MAT-043_S3014.qmd
-    - materials/reagents/MAT-047_C1016.qmd
-    - materials/reagents/MAT-051_B6220.qmd
-    - materials/reagents/MAT-052_BL165B.qmd
-    - materials/reagents/MAT-054_A600560.qmd
-    - materials/reagents/MAT-058_H433401.qmd
-    - materials/reagents/MAT-059_A600485.qmd
-    - materials/reagents/MAT-060_1340GR100.qmd
-    - materials/reagents/MAT-065_T917415.qmd
-    - materials/reagents/MAT-066_179124.qmd
-    - materials/reagents/MAT-067_51456.qmd
-    - materials/reagents/MAT-068_T885402.qmd
-    - materials/reagents/MAT-069_I799261.qmd
-    - materials/reagents/MAT-070_M102702.qmd
-    - materials/reagents/MAT-071_F809715.qmd
-    - materials/reagents/MAT-072_M813903.qmd
-    - materials/reagents/MAT-073_A864782.qmd
-    - materials/reagents/MAT-096_A32965.qmd
-    - materials/reagents/MAT-097_20357.qmd
-    - materials/reagents/MAT-098_90516.qmd
-    - materials/reagents/MAT-099_1122-01.qmd
-    - materials/reagents/MAT-100_identity.qmd
-    - materials/reagents/MAT-101_identity.qmd
-    - materials/reagents/MAT-102_identity.qmd
-    - materials/reagents/MAT-103_identity.qmd
-    - materials/reagents/MAT-104_identity.qmd
-    - profile/index.qmd
-    - protocols/index.qmd
-    - protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd
-    - protocols/modules/MOD-PROT-002_蛋白沉淀.qmd
-    - protocols/modules/MOD-PROT-003_胰酶消化.qmd
-    - protocols/modules/MOD-PROT-004_C18-StageTip脱盐.qmd
-    - protocols/modules/MOD-PROT-005_肽段定量与上样.qmd
-    - protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd
-    - protocols/modules/MOD-TURBOID-002_TurboID标记与验证.qmd
-    - protocols/modules/MOD-WORM-001_线虫收集与裂解.qmd
-    - protocols/preparation.qmd
-    - protocols/turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd
-    - protocols/worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd
-    - protocols/worm/crispr.qmd
-    - protocols/worm/culture.qmd
-    - review/MOD-PROT-001_BCA审核.qmd
-    - review/MOD-PROT-002_沉淀审核.qmd
-    - review/MOD-TURBOID-001_富集审核.qmd
-    - review/MOD-TURBOID-002_标记与验证审核.qmd
-    - review/MOD-WORM-001_裂解审核.qmd
-    - review/details/MAT-096.qmd
-    - review/details/MOD-PROT-001.qmd
-    - review/details/MOD-PROT-002.qmd
-    - review/details/MOD-PROT-003.qmd
-    - review/details/MOD-PROT-004.qmd
-    - review/details/MOD-PROT-005.qmd
-    - review/details/MOD-TURBOID-001.qmd
-    - review/details/MOD-TURBOID-002.qmd
-    - review/details/MOD-WORM-001.qmd
-    - review/details/index.qmd
-    - review/index.qmd
-    - review/launch-checklist.qmd
-    - review/materials_identity.qmd
-    - review/project-identity.qmd
-    - review/publishing.qmd
-    - review/readiness.qmd
-    - review/reagents_20261018.qmd
-    - review/updates_20261019.qmd
-    - review/versions/MOD-PROT-001.qmd
-    - review/versions/MOD-PROT-002.qmd
-    - review/versions/MOD-PROT-003.qmd
-    - review/versions/MOD-PROT-004.qmd
-    - review/versions/MOD-PROT-005.qmd
-    - review/versions/MOD-TURBOID-001.qmd
-    - review/versions/MOD-TURBOID-002.qmd
-    - review/versions/MOD-WORM-001.qmd
-    - review/versions/PROT-TURBOID-001.qmd
-    - review/versions/PROT-WORM-001.qmd
-    - review/versions/index.qmd
-    - roadmap.qmd
-    - sources/index.qmd
-    - standards/index.qmd
-    - standards/quality-checklist.qmd
-    - standards/reference-frameworks.qmd
-    - tools/index.qmd
-  resources:
-    - atlas/**
-    - analysis/app/**
-    - LICENSE
-    - LICENSES/*.txt
-    - LICENSES/*.json
-    - AUTHORS.md
-    - CONTRIBUTING.md
-    - CITATION.cff
-    - profile/public-cv.md
-    - assets/**
-    - materials/reagent_catalog.csv
-    - templates/*.txt
-    - analysis/diann/*.zip
-    - analysis/diann/*.json
-    - analysis/diann/README.md.txt
-website:
-  site-url: https://heshuaihan.github.io/ExperiTome/
-  title: ExperiTome
-  favicon: assets/experitome-logo-v1.png
-  search: true
-  navbar:
-    logo: assets/experitome-logo-v1.png
-    logo-alt: ExperiTome
-    left:
-      - text: ExperiProtocol
-        href: protocols/index.qmd
-      - text: ExperiAtlas
-        href: data/index.qmd
-      - text: ExperiAnalysis
-        href: analysis/index.qmd
-      - text: Resources
-        href: materials/index.qmd
-      - text: About
-        href: about.qmd
-      - text: Author
-        href: profile/index.qmd
-  sidebar:
-    style: docked
-    collapse-level: 1
-    contents:
-      - text: ExperiTome
-        href: index.qmd
-      - text: ExperiProtocol
-        href: protocols/index.qmd
-      - text: ExperiAtlas
-        href: data/index.qmd
-      - text: ExperiAnalysis
-        href: analysis/index.qmd
-      - section: 实验路线
-        contents:
-          - protocols/worm/culture.qmd
-          - protocols/worm/crispr.qmd
-          - protocols/worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd
-          - protocols/turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd
-      - section: 操作模块
-        contents:
-          - protocols/preparation.qmd
-          - protocols/modules/MOD-TURBOID-002_TurboID标记与验证.qmd
-          - protocols/modules/MOD-WORM-001_线虫收集与裂解.qmd
-          - protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd
-          - protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd
-          - protocols/modules/MOD-PROT-002_蛋白沉淀.qmd
-          - protocols/modules/MOD-PROT-003_胰酶消化.qmd
-          - protocols/modules/MOD-PROT-004_C18-StageTip脱盐.qmd
-          - protocols/modules/MOD-PROT-005_肽段定量与上样.qmd
-      - section: 配套资料
-        contents:
-          - materials/index.qmd
-          - materials/buffers/index.qmd
-          - instruments/index.qmd
-          - standards/index.qmd
-          - sources/index.qmd
-          - about.qmd
-          - profile/index.qmd
-          - roadmap.qmd
-          - licensing/index.qmd
-      - section: 版本与维护
-        contents:
-          - maintenance/index.qmd
-          - review/versions/index.qmd
-          - review/readiness.qmd
-          - review/index.qmd
-  page-footer:
-    left: "ExperiTome · Shuaihan He"
-    right:
-      - text: "Content: CC BY 4.0 · Code: MIT"
-        href: licensing/index.qmd
-format:
-  html:
-    theme:
-      - cosmo
-      - assets/protocol.scss
-    include-after-body: assets/protocol-footer.html
-    toc: true
-    toc-title: 本页导航
-    toc-depth: 2
-    lang: zh
-    link-external-newwindow: true
-    callout-appearance: simple
-    callout-icon: false
-    smooth-scroll: true
-    anchor-sections: true
-    grid:
-      sidebar-width: 220px
-      body-width: 820px
-      margin-width: 180px
-      gutter-width: 24px
+{
+  "project": {
+    "type": "website",
+    "output-dir": "_site",
+    "pre-render": [
+      "python scripts/build_profile.py",
+      "python scripts/build_public.py"
+    ],
+    "render": [
+      "about.qmd",
+      "analysis/browser-workbench.qmd",
+      "analysis/diann-filter.qmd",
+      "analysis/diann-settings.qmd",
+      "analysis/index.qmd",
+      "analysis/plot-style.qmd",
+      "analysis/practice-cases.qmd",
+      "analysis/proteomics-packages.qmd",
+      "analysis/proteomics-workflow.qmd",
+      "data/index.qmd",
+      "data/orthology-example.qmd",
+      "data/paper-datasets.qmd",
+      "image/index.qmd",
+      "index.qmd",
+      "instruments/index.qmd",
+      "licensing/index.qmd",
+      "maintenance/entries/2026-10-19-01.qmd",
+      "maintenance/entries/2026-10-19-02.qmd",
+      "maintenance/entries/2026-10-19-03.qmd",
+      "maintenance/entries/2026-10-19-04.qmd",
+      "maintenance/entries/2026-10-19-05.qmd",
+      "maintenance/entries/2026-10-19-06.qmd",
+      "maintenance/entries/2026-10-19-07.qmd",
+      "maintenance/entries/2026-10-19-08.qmd",
+      "maintenance/entries/2026-10-20-01.qmd",
+      "maintenance/entries/2026-10-22-01.qmd",
+      "maintenance/entries/2026-10-22-02.qmd",
+      "maintenance/entries/2026-10-22-03.qmd",
+      "maintenance/entries/2026-10-22-04.qmd",
+      "maintenance/entries/2026-10-23-01.qmd",
+      "maintenance/entries/2026-10-23-02.qmd",
+      "maintenance/entries/2026-10-24-01-experianalysis.qmd",
+      "maintenance/entries/2026-10-24-02-experitome-workspace-nodes.qmd",
+      "maintenance/entries/2026-10-25-01-public-analysis-profile.qmd",
+      "maintenance/entries/2026-10-27-01-atlas-mapping.qmd",
+      "maintenance/entries/2026-10-29-01-workspace-review-and-local-analysis-charts.qmd",
+      "maintenance/entries/2026-11-11-01-experiprotocol-and-workbench.qmd",
+      "maintenance/entries/2026-11-18-01-multiomics-workspace.qmd",
+      "maintenance/entries/2026-11-18-02-analysis-figures.qmd",
+      "maintenance/entries/2026-11-18-03-source-qc-workspaces.qmd",
+      "maintenance/entries/2026-11-20-01-reader-and-figures.qmd",
+      "maintenance/entries/2026-11-21-01-protocol-routes.qmd",
+      "maintenance/entries/2026-11-21-02-website-release.qmd",
+      "maintenance/entries/2026-11-29-01-worm-crispr.qmd",
+      "maintenance/entries/2026-12-01-01-protocol-expansion.qmd",
+      "maintenance/entries/2026-12-01-02-protocol-route-cards.qmd",
+      "maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd",
+      "maintenance/entries/2026-12-01-04-research-workflows.qmd",
+      "maintenance/entries/2026-12-01-05-product-workspaces.qmd",
+      "maintenance/entries/2026-12-01-06-product-review.qmd",
+      "maintenance/entries/2026-12-01-07-study-pathway-phenotype.qmd",
+      "maintenance/entries/2026-12-01-08-pathway-library-protocol-submissions.qmd",
+      "maintenance/entries/2026-12-02-01-v050-release.qmd",
+      "maintenance/index.qmd",
+      "materials/buffers/BUF-BCA-001_工作液.qmd",
+      "materials/buffers/BUF-TURBOID-001_富集缓冲液.qmd",
+      "materials/buffers/BUF-WORM-001_SDS裂解液.qmd",
+      "materials/buffers/index.qmd",
+      "materials/index.qmd",
+      "materials/reagents/MAT-001_P1048.qmd",
+      "materials/reagents/MAT-002_A55865.qmd",
+      "materials/reagents/MAT-003_90057.qmd",
+      "materials/reagents/MAT-004_23275.qmd",
+      "materials/reagents/MAT-005_A801297.qmd",
+      "materials/reagents/MAT-015_2215.qmd",
+      "materials/reagents/MAT-043_S3014.qmd",
+      "materials/reagents/MAT-047_C1016.qmd",
+      "materials/reagents/MAT-051_B6220.qmd",
+      "materials/reagents/MAT-052_BL165B.qmd",
+      "materials/reagents/MAT-054_A600560.qmd",
+      "materials/reagents/MAT-058_H433401.qmd",
+      "materials/reagents/MAT-059_A600485.qmd",
+      "materials/reagents/MAT-060_1340GR100.qmd",
+      "materials/reagents/MAT-065_T917415.qmd",
+      "materials/reagents/MAT-066_179124.qmd",
+      "materials/reagents/MAT-067_51456.qmd",
+      "materials/reagents/MAT-068_T885402.qmd",
+      "materials/reagents/MAT-069_I799261.qmd",
+      "materials/reagents/MAT-070_M102702.qmd",
+      "materials/reagents/MAT-071_F809715.qmd",
+      "materials/reagents/MAT-072_M813903.qmd",
+      "materials/reagents/MAT-073_A864782.qmd",
+      "materials/reagents/MAT-096_A32965.qmd",
+      "materials/reagents/MAT-097_20357.qmd",
+      "materials/reagents/MAT-098_90516.qmd",
+      "materials/reagents/MAT-099_1122-01.qmd",
+      "materials/reagents/MAT-100_identity.qmd",
+      "materials/reagents/MAT-101_identity.qmd",
+      "materials/reagents/MAT-102_identity.qmd",
+      "materials/reagents/MAT-103_identity.qmd",
+      "materials/reagents/MAT-104_identity.qmd",
+      "pathway/index.qmd",
+      "profile/index.qmd",
+      "protocols/index.qmd",
+      "protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd",
+      "protocols/modules/MOD-PROT-002_蛋白沉淀.qmd",
+      "protocols/modules/MOD-PROT-003_胰酶消化.qmd",
+      "protocols/modules/MOD-PROT-004_C18-StageTip脱盐.qmd",
+      "protocols/modules/MOD-PROT-005_肽段定量与上样.qmd",
+      "protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd",
+      "protocols/modules/MOD-TURBOID-002_TurboID标记与验证.qmd",
+      "protocols/modules/MOD-WORM-001_线虫收集与裂解.qmd",
+      "protocols/preparation.qmd",
+      "protocols/routes/microscopy.qmd",
+      "protocols/routes/protein-validation.qmd",
+      "protocols/routes/worm-aging.qmd",
+      "protocols/routes/worm-culture.qmd",
+      "protocols/routes/worm-genetics.qmd",
+      "protocols/submit.qmd",
+      "protocols/turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd",
+      "protocols/turboid/on-beads-digestion.qmd",
+      "protocols/worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd",
+      "protocols/worm/aging-cohort.qmd",
+      "protocols/worm/crispr.qmd",
+      "protocols/worm/cryopreservation.qmd",
+      "protocols/worm/culture-turboid.qmd",
+      "protocols/worm/culture.qmd",
+      "protocols/worm/da9-rab3-scoring.qmd",
+      "protocols/worm/isotope-15n.qmd",
+      "protocols/worm/locomotion.qmd",
+      "protocols/worm/microinjection.qmd",
+      "protocols/worm/microscopy-lsm980.qmd",
+      "protocols/worm/pcr-cloning.qmd",
+      "protocols/worm/transgenic-lines.qmd",
+      "protocols/worm/turboid-wb-if.qmd",
+      "review/MOD-PROT-001_BCA审核.qmd",
+      "review/MOD-PROT-002_沉淀审核.qmd",
+      "review/MOD-TURBOID-001_富集审核.qmd",
+      "review/MOD-TURBOID-002_标记与验证审核.qmd",
+      "review/MOD-WORM-001_裂解审核.qmd",
+      "review/details/MAT-096.qmd",
+      "review/details/MOD-PROT-001.qmd",
+      "review/details/MOD-PROT-002.qmd",
+      "review/details/MOD-PROT-003.qmd",
+      "review/details/MOD-PROT-004.qmd",
+      "review/details/MOD-PROT-005.qmd",
+      "review/details/MOD-TURBOID-001.qmd",
+      "review/details/MOD-TURBOID-002.qmd",
+      "review/details/MOD-WORM-001.qmd",
+      "review/details/index.qmd",
+      "review/index.qmd",
+      "review/launch-checklist.qmd",
+      "review/materials_identity.qmd",
+      "review/project-identity.qmd",
+      "review/publishing.qmd",
+      "review/readiness.qmd",
+      "review/reagents_20261018.qmd",
+      "review/updates_20261019.qmd",
+      "review/versions/MOD-PROT-001.qmd",
+      "review/versions/MOD-PROT-002.qmd",
+      "review/versions/MOD-PROT-003.qmd",
+      "review/versions/MOD-PROT-004.qmd",
+      "review/versions/MOD-PROT-005.qmd",
+      "review/versions/MOD-TURBOID-001.qmd",
+      "review/versions/MOD-TURBOID-002.qmd",
+      "review/versions/MOD-WORM-001.qmd",
+      "review/versions/PROT-TURBOID-001.qmd",
+      "review/versions/PROT-WORM-001.qmd",
+      "review/versions/index.qmd",
+      "roadmap.qmd",
+      "sources/index.qmd",
+      "standards/index.qmd",
+      "standards/quality-checklist.qmd",
+      "standards/reference-frameworks.qmd",
+      "tools/index.qmd"
+    ],
+    "resources": [
+      "atlas/**",
+      "analysis/app/**",
+      "LICENSE",
+      "LICENSES/*.txt",
+      "LICENSES/*.json",
+      "AUTHORS.md",
+      "CONTRIBUTING.md",
+      "CITATION.cff",
+      "profile/public-cv.md",
+      "assets/**",
+      "materials/reagent_catalog.csv",
+      "data/paper-reader.html",
+      "data/study-compare.html",
+      "data/reference-examples/tsumagari-2023-hippocampus.tsv",
+      "templates/*.txt",
+      "templates/experiprotocol-template.md",
+      "templates/experiprotocol-template.docx",
+      "templates/experiprotocol-template.pdf",
+      "analysis/diann/*.zip",
+      "analysis/diann/*.json",
+      "analysis/diann/README.md.txt"
+    ]
+  },
+  "website": {
+    "site-url": "https://heshuaihan.github.io/ExperiTome/",
+    "title": "ExperiTome",
+    "favicon": "assets/experitome-mark.svg",
+    "search": true,
+    "navbar": {
+      "logo": "assets/experitome-mark.svg",
+      "logo-alt": "ExperiTome",
+      "left": [
+        {
+          "text": "ExperiProtocol",
+          "href": "protocols/index.qmd"
+        },
+        {
+          "text": "ExperiAtlas",
+          "href": "data/index.qmd"
+        },
+        {
+          "text": "ExperiAnalysis",
+          "href": "analysis/index.qmd"
+        },
+        {
+          "text": "ExperiImage",
+          "href": "image/index.qmd"
+        },
+        {
+          "text": "ExperiPathway",
+          "href": "pathway/index.qmd"
+        }
+      ],
+      "right": [
+        {
+          "text": "资源与项目",
+          "menu": [
+            {
+              "text": "试剂与配液",
+              "href": "materials/index.qmd"
+            },
+            {
+              "text": "仪器",
+              "href": "instruments/index.qmd"
+            },
+            {
+              "text": "实验方法模板",
+              "href": "protocols/index.qmd#protocol-template"
+            },
+            {
+              "text": "提交实验方法",
+              "href": "protocols/submit.qmd"
+            },
+            {
+              "text": "---"
+            },
+            {
+              "text": "关于 ExperiTome",
+              "href": "about.qmd"
+            },
+            {
+              "text": "作者",
+              "href": "profile/index.qmd"
+            },
+            {
+              "text": "更新记录",
+              "href": "maintenance/index.qmd"
+            }
+          ]
+        }
+      ]
+    },
+    "sidebar": [
+      {
+        "id": "protocol",
+        "title": "ExperiProtocol",
+        "style": "docked",
+        "collapse-level": 1,
+        "contents": [
+          {
+            "text": "实验路线与模板",
+            "href": "protocols/index.qmd"
+          },
+          {
+            "text": "提交实验方法",
+            "href": "protocols/submit.qmd"
+          },
+          {
+            "section": "线虫实验",
+            "contents": [
+              {
+                "section": "培养与品系保存",
+                "href": "protocols/routes/worm-culture.qmd",
+                "contents": [
+                  "protocols/worm/culture.qmd",
+                  "protocols/worm/culture-turboid.qmd",
+                  "protocols/worm/cryopreservation.qmd"
+                ]
+              },
+              {
+                "section": "建系与基因编辑",
+                "href": "protocols/routes/worm-genetics.qmd",
+                "contents": [
+                  "protocols/worm/pcr-cloning.qmd",
+                  "protocols/worm/microinjection.qmd",
+                  "protocols/worm/crispr.qmd",
+                  "protocols/worm/transgenic-lines.qmd"
+                ]
+              },
+              {
+                "section": "衰老与表型测量",
+                "href": "protocols/routes/worm-aging.qmd",
+                "contents": [
+                  "protocols/worm/aging-cohort.qmd",
+                  "protocols/worm/locomotion.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "蛋白质组学",
+            "contents": [
+              {
+                "section": "总蛋白质组制样",
+                "href": "protocols/worm/PROT-WORM-001_线虫蛋白质质谱样品制备.qmd",
+                "contents": [
+                  "protocols/worm/isotope-15n.qmd",
+                  "protocols/preparation.qmd",
+                  "protocols/modules/MOD-WORM-001_线虫收集与裂解.qmd",
+                  "protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd",
+                  "protocols/modules/MOD-PROT-002_蛋白沉淀.qmd",
+                  "protocols/modules/MOD-PROT-003_胰酶消化.qmd",
+                  "protocols/modules/MOD-PROT-004_C18-StageTip脱盐.qmd",
+                  "protocols/modules/MOD-PROT-005_肽段定量与上样.qmd"
+                ]
+              },
+              {
+                "section": "TurboID 富集质谱",
+                "href": "protocols/turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd",
+                "contents": [
+                  "protocols/modules/MOD-TURBOID-002_TurboID标记与验证.qmd",
+                  "protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd",
+                  "protocols/turboid/on-beads-digestion.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "蛋白检测",
+            "href": "protocols/routes/protein-validation.qmd",
+            "contents": [
+              {
+                "text": "WB 与 IF 制片",
+                "href": "protocols/worm/turboid-wb-if.qmd"
+              }
+            ]
+          },
+          {
+            "section": "显微成像",
+            "href": "protocols/routes/microscopy.qmd",
+            "contents": [
+              "protocols/worm/microscopy-lsm980.qmd",
+              "protocols/worm/da9-rab3-scoring.qmd"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "atlas",
+        "title": "ExperiAtlas",
+        "style": "docked",
+        "contents": [
+          {
+            "text": "数据与工作台",
+            "href": "data/index.qmd"
+          },
+          {
+            "text": "整表比对",
+            "href": "data/study-compare.html"
+          },
+          {
+            "text": "论文数据集",
+            "href": "data/paper-datasets.qmd"
+          },
+          {
+            "text": "跨物种同源实例",
+            "href": "data/orthology-example.qmd"
+          }
+        ]
+      },
+      {
+        "id": "analysis",
+        "title": "ExperiAnalysis",
+        "style": "docked",
+        "collapse-level": 1,
+        "contents": [
+          {
+            "text": "分析与作图",
+            "href": "analysis/index.qmd"
+          },
+          {
+            "text": "工作台使用指南",
+            "href": "analysis/browser-workbench.qmd"
+          },
+          {
+            "text": "绘图与模板选择",
+            "href": "analysis/plot-style.qmd"
+          },
+          {
+            "section": "蛋白质组分析",
+            "contents": [
+              "analysis/diann-settings.qmd",
+              "analysis/diann-filter.qmd",
+              "analysis/proteomics-workflow.qmd",
+              "analysis/proteomics-packages.qmd",
+              "analysis/practice-cases.qmd"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "image",
+        "title": "ExperiImage",
+        "style": "docked",
+        "contents": [
+          {
+            "text": "图像阅片指南",
+            "href": "image/index.qmd"
+          },
+          {
+            "text": "批量阅图工作台",
+            "href": "assets/experiimage/index.html"
+          }
+        ]
+      },
+      {
+        "id": "pathway",
+        "title": "ExperiPathway",
+        "style": "docked",
+        "contents": [
+          {
+            "text": "通路与数据来源",
+            "href": "pathway/index.qmd"
+          },
+          {
+            "text": "通路图对照",
+            "href": "assets/experipathway/index.html"
+          }
+        ]
+      },
+      {
+        "id": "resources",
+        "title": "实验资料",
+        "style": "docked",
+        "contents": [
+          "materials/index.qmd",
+          "materials/buffers/index.qmd",
+          "instruments/index.qmd",
+          "standards/index.qmd",
+          "standards/quality-checklist.qmd",
+          "standards/reference-frameworks.qmd",
+          "sources/index.qmd"
+        ]
+      },
+      {
+        "id": "project",
+        "title": "项目与维护",
+        "style": "docked",
+        "contents": [
+          "about.qmd",
+          "profile/index.qmd",
+          "roadmap.qmd",
+          "licensing/index.qmd",
+          "maintenance/index.qmd",
+          "review/index.qmd",
+          "review/versions/index.qmd",
+          "review/readiness.qmd"
+        ]
+      }
+    ],
+    "page-footer": {
+      "left": "ExperiTome · Shuaihan He",
+      "right": [
+        {
+          "text": "Content: CC BY 4.0 · Code: MIT",
+          "href": "licensing/index.qmd"
+        }
+      ]
+    }
+  },
+  "format": {
+    "html": {
+      "theme": [
+        "cosmo",
+        "assets/protocol.scss"
+      ],
+      "include-after-body": "assets/protocol-footer.html",
+      "toc": true,
+      "toc-title": "本页导航",
+      "toc-depth": 2,
+      "lang": "zh",
+      "link-external-newwindow": true,
+      "callout-appearance": "simple",
+      "callout-icon": false,
+      "smooth-scroll": true,
+      "anchor-sections": true,
+      "grid": {
+        "sidebar-width": "220px",
+        "body-width": "820px",
+        "margin-width": "180px",
+        "gutter-width": "24px"
+      }
+    }
+  }
+}

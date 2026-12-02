@@ -1,10 +1,100 @@
 ---
-title: "绘图风格：大字、简轴、无背景"
-subtitle: "ANA-VIS-001 · v0.1.0 · 方法草案"
-description: "常规科研图的视觉约定、例外与可复用R/Python主题。"
+title: "科研绘图与模板选择"
+subtitle: "ANA-VIS-001 · v0.3.0"
+description: "从观测表、差异结果与跨物种配对表作图，核对图注、相关系数和导出尺寸。"
 ---
 
-默认风格概括为：**字要清楚，轴要简洁，背景留白，颜色统一，数据优先。** 常规二维图只保留下方X轴和左侧Y轴，去掉上/右边框、装饰背景和默认网格。热图等有实际编码意义的色块保留。
+手头有原始观测值，可以先画出每个样本。手头有差异结果，可以查看丰度的变化方向，或比较同一组条目在两个物种中的变化。下列三个例子均使用合成数据，复制表格即可核对结果。
+
+[画分组散点](app/plot.html?kind=groups){.btn .btn-primary} [画火山图](app/plot.html?kind=volcano){.btn .btn-outline-secondary} [画双变量散点](app/plot.html?kind=scatter){.btn .btn-outline-secondary}
+
+## 从数据选图
+
+| 想回答的问题 | 准备什么 | 推荐入口 |
+|---|---|---|
+| 每组的独立观测如何分布？ | 每行一个样本，保留样本编号、组别和测量值。同一对象在不同条件下重复测量时，沿用同一个编号。 | [分组散点](#observations) |
+| 哪些条目变化大，同时有统计支持？ | 每行一个受检条目，保留比较方向、log₂FC、原始 P 或校正值。 | [火山图](#differential) |
+| 两列测量值是否共同变化？ | 每行是一个已对齐的单位。例如一对同源基因的两种测量值，或同一样本在两种方法下的读数。 | [双变量散点与相关系数](#paired-values) |
+| 样本是否聚在一起？某些特征在哪些样本相对高？ | 特征 × 样本数值矩阵。先核对尺度和缺失情况，按需附样本分组表。 | [PCA](app/plot.html?kind=pca) · [表达热图](app/plot.html?kind=expression) |
+| 以后怎样用同一套样式重画？ | 选一张基准图，记录图幅、字号、点形和统计口径，保存对应输入表。 | [候选模板与复用](#presets) · [R / Python 主题](#themes) |
+
+## 分组散点的样本单位与图注 {#observations}
+
+假设每次独立培养得到一个样本，先将该培养内各线虫的 30 秒弯曲次数取均值。下表每行是一次培养的均值。原始记录仍保留每条线虫的编号与两次计数，方便核对哪一层构成图上的一个点。
+
+```csv
+sample,group,value
+C1,Control,12
+C2,Control,15
+C3,Control,18
+R1,Rescue,13
+R2,Rescue,16
+R3,Rescue,19
+```
+
+将表粘贴到[分组散点](app/plot.html?kind=groups)，点击“绘制当前数据”。两组独立培养，保持“连接配对观测”关闭。预期每组各有 3 个点，中位数分别为 15 和 16。打开“显示四分位区间与中位数”后，可按以下文字写图注。
+
+> 每点代表一次独立培养内线虫的平均弯曲次数（次 / 30 s），每组 3 次培养。箱体覆盖第 25 至第 75 百分位数，箱内横线为中位数。数据为合成示例。
+
+若用下方 G 系列候选模板绘制同一张表，图中汇总量可以是均值与样本标准差。使用该设置时，图注改为“点为各次培养均值，右侧短横线与误差线表示组均值 ± SD”。本例 Control 为 15 ± 3，Rescue 为 16 ± 3。一个样本内反复计数只贡献一个汇总值；取样批次、每批动物数和技术重复数应在实验记录中分别保留。[线虫运动表型的采集记录](../protocols/worm/locomotion.qmd)
+
+## 火山图的比较方向与显著性列 {#differential}
+
+下表假设比较方向为老龄 / 年轻，正值表示老龄组丰度较高。四个条目构成这个示例的完整检验集合，`FDR` 列为四个原始 P 经 Benjamini–Hochberg 校正后的结果。
+
+```csv
+id,log2FC,P,FDR
+feature-a,-1.10,0.008,0.032
+feature-b,0.50,0.020,0.040
+feature-c,0.90,0.040,0.0533333333
+feature-d,0.15,0.700,0.700
+```
+
+用[火山图](app/plot.html?kind=volcano)粘贴上表，选择 FDR 并绘制。左侧的 feature-a 表示丰度降低。纵轴使用 −log₁₀(FDR) 时，feature-c 低于 0.05 对应的水平线。切换到原始 P 并重新绘制，feature-c 会移到水平线上方。核对纵轴名称后，再记录着色规则。
+
+| 用本例复核的规则 | 满足规则的条目 |
+|---|---|
+| 仅 FDR ≤ 0.05（单项作图默认显著性设置） | feature-a、feature-b |
+| FDR ≤ 0.05 且 &#124;log₂FC&#124; ≥ 0.58（单项作图可设置） | feature-a |
+| 原始 P < 0.05 且 &#124;log₂FC&#124; > 0.58（V 系列候选示范口径） | feature-a、feature-c |
+
+> 每点代表一个受检条目。横轴为 log₂（老龄组 / 年轻组），纵轴为 −log₁₀(FDR)。本例按四个条目进行 BH 校正，FDR ≤ 0.05 的条目按变化方向着色。数据为合成示例。
+
+当一组全部缺测、另一组有观测时，在旁表列出该条目、两组实际观测数及判定规则。只有得到有限 log₂FC 和有效显著性值的条目才能按这两个量定位。总数表中分列受检上调、受检下调与单组检出，便于追溯 on/off 的来源。
+
+## 跨物种双变量散点与完整配对 {#paired-values}
+
+假设有五对一对一同源基因。两物种都在物种内先计算老龄 / 年轻的 log₂FC；下表按基因对对齐后绘图。如果真实数据含一对多关系，可在配对表保留每个伙伴的 ID 和映射类型，并说明同一个基因在哪些行重复出现。[同源关系查询实例](../data/orthology-example.qmd)
+
+```csv
+id,log2FC_worm,log2FC_mouse
+pair-a,0.1,0.1
+pair-b,0.2,0.4
+pair-c,0.3,0.2
+pair-d,0.4,0.7
+pair-e,0.5,
+```
+
+1. 打开[双变量散点](app/plot.html?kind=scatter)，粘贴数据，选择 `log2FC_worm` 为横轴，`log2FC_mouse` 为纵轴，点击“绘制当前数据”。
+2. 图下会显示 **4 行完整配对，1 行因缺失排除**。最后一行在小鼠中缺少效应估计，仍保留在输入表。
+3. 在“相关系数”中切换方法。Pearson 衡量两列数值的线性关系，本例 *r* ≈ 0.781。Spearman 衡量两列排序的一致性，本例 *ρ* = 0.800。
+
+> 每点代表一对同源基因在两种动物中的老龄 / 年轻 log₂FC。5 对中有 4 对同时具备两侧估计值，Spearman ρ = 0.800。数据为合成示例。
+
+## 候选模板与复用 {#presets}
+
+打开本地版[绘图基准候选](app/figure-styles.html)，也可以从单项作图顶部进入。同类候选使用相同的合成数据、图幅和坐标范围，先按最终排版的大小比较，再选择要保留的点、轴和配色。
+
+| 候选 | 适合比较的细节 |
+|---|---|
+| G1 / G2 / G3 · 分组散点 | G1 在点后叠加浅色均值柱。G2 使用实心点与粗轴。G3 用空心点和较细轴线。三者均展示独立观测。 |
+| V1 / V2 / V3 · 火山图 | V1 用经典红蓝表示方向。V2 进一步淡化背景条目。V3 使用陶红和灰蓝；按目标标签与点云的对比度选择。 |
+
+每张卡片列出字号、轴线宽度和点面积。下载 SVG 可核对编辑效果。需要在另一份数据上复画时，保留所选模板包，按包内说明运行合成例，再用自己的表替换输入。复用 G 模板需提供 `group,value`；V 模板需提供 `id,log2FC` 与所选的 `P` 或 `q`。如将上表示例的 BH 校正列映射成 `q`，请保留原表，并在图注注明实际校正方法。
+
+**建议随图保存的一行记录**　例如“G2；105 × 77 mm；11 pt；轴线 1.35 pt；点面积 27 pt²；Control 在左；单位为次 / 30 s；每点一次培养；均值 ± SD”。对于火山图，再记比较方向、使用的显著性列、阈值和高亮条目。候选编号供讨论，确定常用基准后连同参数一起保留。
+
+GraphPad Prism 的图形设置可分别调整点、线、误差表示和配对连线。ExperiAnalysis 的 G/V 候选由 Matplotlib 绘制，下面的 R 主题由 ggplot2 的 `theme_classic()` 和 `theme()` 组合。若希望在 R 中使用第三方 ggprism，可另外采用 `ggprism::theme_prism()` 并记录包版本。[Prism 图形设置](https://www.graphpad.com/guides/prism/latest/user-guide/using_format_graph_xy.htm) · [ggprism 主题参数](https://csdaw.github.io/ggprism/reference/theme_prism.html)
 
 ## 常规图直接照这个做
 
@@ -40,12 +130,13 @@ description: "常规科研图的视觉约定、例外与可复用R/Python主题�
 
 本图为人工合成点和均值线，仅展示风格，不代表实际实验。可下载[透明PNG](../assets/plot-style/clean-xy-example.png)或[可编辑SVG](../assets/plot-style/clean-xy-example.svg)。
 
-## 直接复用主题
+## 直接复用主题 {#themes}
 
 **Python / Matplotlib：**下载[clean-xy.mplstyle](../assets/plot-style/clean-xy.mplstyle)，在其所在目录使用：
 
 ```python
 import matplotlib.pyplot as plt
+x, y = [1, 2, 3], [0.5, 0.7, 1.0]
 with plt.style.context("clean-xy.mplstyle"):
     fig, ax = plt.subplots(figsize=(7.2, 4.8), layout="constrained")
     ax.plot(x, y)
@@ -58,15 +149,26 @@ with plt.style.context("clean-xy.mplstyle"):
 
 ```r
 source("theme-clean-xy.R")
-p <- p + theme_experitome()
+p <- ggplot2::ggplot(data.frame(x = 1:3, y = c(0.5, 0.7, 1.0)),
+                     ggplot2::aes(x, y)) +
+  ggplot2::geom_point() + ggplot2::labs(x = "X / unit", y = "Y / unit") +
+  theme_experitome()
 ggplot2::ggsave("panel.png", p, width = 7.2, height = 4.8,
                units = "in", dpi = 600, bg = "transparent")
 ```
 
-主题仅改变视觉，不做归一化、补值、统计或图形数据变换。Python样例本轮已执行；R模板按已有ggplot2主题精简，本轮未运行R。实现细节可查[Matplotlib轴线示例](https://matplotlib.org/stable/gallery/spines/spines.html)和[ggplot2主题说明](https://ggplot2.tidyverse.org/reference/theme.html)。
+这两段代码可各自运行，示例使用三个人工数值。作图时沿用已保存的数据尺度、统计模型与筛选条件。[Matplotlib 轴线示例](https://matplotlib.org/stable/gallery/spines/spines.html) · [ggplot2 主题说明](https://ggplot2.tidyverse.org/reference/theme.html)
 
 ## 导出与检查
 
-默认保留独立panel，PNG用于预览/拼版，SVG/PDF用于矢量编辑或投稿；分辨率和字体嵌入最终按具体期刊要求。逐张检查文字、轴单位、图例、样本点、误差线、色标、裁切与透明效果；只改外观时读取已有数值重画，不重跑模型。
+在[单项作图](app/plot.html)中，可先选“配色”（经典、青绿与陶橙、蓝与橙）和“图内字体”（Arial、Georgia、Courier New）。有分组颜色控件的图可以逐组指定颜色。拼成多图面板时，可关闭“显示图标题”，在整页图注里说明比较方向。
 
-v0.1.0 · 2026-10-19。根据当前确认的视觉约定及论文共享主题整理，不改变原研究脚本或结果。原创说明CC BY 4.0，主题代码MIT。[分析入口](index.qmd) · [本轮维护](../maintenance/entries/2026-10-19-05.qmd)
+| 交付用途 | 工作台设置 | 核对方法 |
+|---|---|---|
+| PPT 中继续编辑文字与线条 | 选 90 mm 单栏、180 mm 双栏或 40–300 mm 自定宽度；选择白底或透明背景，下载 SVG。 | 插入目标版面后检查字体有无替换、图例有无遮挡。 |
+| 需要指定宽度和像素数的图片 | 选择 PNG。按毫米指定宽度时可选 150、300 或 600 像素 / 英寸。例如 90 mm、300 像素 / 英寸得到约 1063 px 宽。 | “汇报”固定为 1920 px 宽。用输出文件的实际像素宽度核对。 |
+| 交付一页矢量图 | 选择“打印 / 存为 PDF”，在浏览器打印面板中选“另存为 PDF”。 | 需要准确尺寸时使用 100% 比例，并核对 PDF 页宽。 |
+
+把最终图与用到的输入表、比较方向、完整配对数或每组样本数、阈值和版面参数放在一起。若点来自显微图像，可随图保留阅片清单中的图像编号、ROI 像素坐标和判读状态。[ExperiImage 阅片指南](../image/index.qmd)
+
+v0.3.0 · 2026-12-01。新增双变量相关练习与配色、字体、版面、导出说明。R / Python 通用主题沿用 v0.1.0。原创说明 CC BY 4.0，主题代码 MIT。[分析入口](index.qmd) · [最初的主题与合成样例](../maintenance/entries/2026-10-19-05.qmd)

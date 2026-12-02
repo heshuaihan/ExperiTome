@@ -121,3 +121,5 @@ export function makeDemo(mode='proteomics'){
 export function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 export function tableToTSV(rows){if(!rows.length)return '';const keys=Object.keys(rows[0]);const cell=v=>String(v??'').replace(/[\t\r\n]/g,' ');return keys.join('\t')+'\n'+rows.map(r=>keys.map(k=>cell(r[k])).join('\t')).join('\n')+'\n';}
 export async function makeResultZip(...args){return (await import('./export.mjs')).makeResultZip(...args);}
+const crcTable=Array.from({length:256},(_,i)=>{let n=i;for(let j=0;j<8;j++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+export function crc32(data){let c=0xffffffff;for(const b of data)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}

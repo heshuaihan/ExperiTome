@@ -1,0 +1,66 @@
+---
+title: "提交实验方法"
+subtitle: "ExperiProtocol"
+description: "向 ExperiProtocol 投稿新方法、修订现有步骤或分享使用经验，由维护者核对与收录。"
+body-classes: "library-home protocol-home"
+toc: false
+format:
+  html:
+    css: ../assets/protocol-submit.css
+---
+
+欢迎提交新方法、现有条目的修订和使用经验。先在本页准备稿件，再登录 GitHub，在项目公开的 Issues 页面点 **Create（创建）**。创建后会得到一个编号，可以用它补充资料、回复维护者或跟进收录进度。
+
+```{=html}
+<form id="protocol-submission" class="protocol-submission" hidden>
+  <div class="submission-fields">
+    <div>
+      <label for="submission-kind">投稿类型</label>
+      <select id="submission-kind" name="kind">
+        <option>新方法</option><option>修订现有方法</option><option>使用经验</option>
+      </select>
+    </div>
+    <div>
+      <label for="submission-basis">方法依据 <small>选填</small></label>
+      <select id="submission-basis" name="basis">
+        <option value="">请选择依据</option><option>亲自操作</option><option>按文献或说明书整理</option><option>实际操作并参考文献</option><option>尚待核实</option>
+      </select>
+    </div>
+  </div>
+  <label for="submission-title">方法或条目名称 <small>必填</small></label>
+  <input id="submission-title" name="title" type="text" required maxlength="150" placeholder="例如：线虫运动行为计数">
+  <label for="submission-method" id="submission-method-label">方法或修订内容 <small>必填</small></label>
+  <p class="field-note" id="submission-hint">写明适用样品、编号步骤和判断终点。已有完整文档时，可先写方法摘要，在 GitHub 创建前附上文件。</p>
+  <textarea id="submission-method" name="method" rows="7" required aria-describedby="submission-hint"></textarea>
+  <div class="submission-fields">
+    <div>
+      <label for="submission-source">来源或相关条目 <small>选填</small></label>
+      <input id="submission-source" name="source" type="text" placeholder="论文 DOI、说明书、条目链接或版本">
+    </div>
+    <div>
+      <label for="submission-credit">希望显示的署名 <small>选填</small></label>
+      <input id="submission-credit" name="credit" type="text" placeholder="姓名、团队名或公开昵称">
+    </div>
+  </div>
+  <p class="field-note">Issues 中的文字和附件对外公开。请只提交有权分享的内容，保留第三方资料的出处。</p>
+  <div class="submission-actions">
+    <button class="btn btn-primary" type="submit">预览投稿</button>
+    <button class="btn btn-outline-secondary" id="submission-download" type="button">下载 Markdown 草稿</button>
+  </div>
+</form>
+<noscript><p>可下载下方的方法模板，填好后在 <a href="https://github.com/heshuaihan/ExperiTome/issues/new">GitHub 新建投稿</a>，添加标题和正文或附件。</p></noscript>
+<section id="submission-preview" class="submission-preview" aria-labelledby="submission-preview-heading" hidden>
+  <h2 id="submission-preview-heading" tabindex="-1">投稿预览</h2>
+  <p id="submission-preview-title"></p>
+  <pre id="submission-body"></pre>
+  <p class="field-note" id="submission-next"></p>
+  <div class="submission-actions">
+    <a id="submission-github" class="btn btn-primary" target="_blank" rel="noopener noreferrer">在 GitHub 继续提交 ↗</a>
+    <button id="submission-copy" class="btn btn-outline-secondary" type="button">复制投稿正文</button>
+  </div>
+</section>
+<p id="submission-status" class="submission-status" role="status" aria-live="polite"></p>
+<script defer src="../assets/protocol-submit.js"></script>
+```
+
+[下载 Word、Markdown 或 PDF 模板](index.qmd#protocol-template) · [查看项目公开投稿](https://github.com/heshuaihan/ExperiTome/issues?q=is%3Aissue%20%22ExperiProtocol%20%E6%8A%95%E7%A8%BF%22%20in%3Atitle) · [内容许可与署名](../licensing/index.qmd)

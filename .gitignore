@@ -4,3 +4,10 @@ __pycache__/
 *.pyc
 
 **/*.quarto_ipynb
+/atlas/papers/adler-2020-hippocampus.tsv.gz
+/atlas/papers/tsumagari-2023-hippocampus.tsv.gz
+/data/paper-reader.html
+/data/reference-examples/tsumagari-2023-hippocampus.tsv
+/data/study-compare.html
+/templates/experiprotocol-template.docx
+/templates/experiprotocol-template.pdf

@@ -47,7 +47,9 @@
     label.textContent = state.liked ? '已点赞' : '点赞';
     disclosure.textContent = demo
       ? (persistent ? '计数含初始展示值与本浏览器交互；不是全站访客统计。' : '计数含初始展示值；本次交互为临时状态。')
-      : (persistent ? '本机浏览与点赞记录' : '本次浏览与点赞记录');
+      : (persistent ? '本地预览 · 浏览与点赞仅在本机浏览器保存。' : '本地预览 · 浏览与点赞仅在当前页面暂存。');
+    root.title = disclosure.textContent;
+    disclosure.classList?.remove('visually-hidden');
   }
   read();
   let visited = false;

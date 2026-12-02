@@ -16,11 +16,10 @@ function el(parent, tag, attrs = {}, content) {
 function text(parent, value, x, y, attrs = {}) {
   return el(parent, 'text', {x, y, fill:'#111111', 'font-family':'Arial, sans-serif', 'font-size':12, ...attrs}, value);
 }
-function color(fdr) {
+function shade(fdr, [low, high]) {
   if (fdr === null) return '#bdbdbd';
   // Fixed scale keeps the same FDR visually comparable across charts.
   const t = Math.max(0, Math.min(1, -Math.log10(Math.max(fdr, 1e-10)) / 5));
-  const low = [253,224,221], high = [165,15,21];
   return '#' + low.map((v,i) => Math.round(v + (high[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
 function abbreviated(s, max = 38) {
@@ -37,7 +36,8 @@ function termLines(value) {
 }
 
 /** Render one ORA or ranked GSEA collection; returns its self-contained SVG. */
-export function drawPathway(container, rows, {method = 'ora', title, alpha = .05, limit = 12} = {}) {
+export function drawPathway(container, rows, {method = 'ora', title, alpha = .05, limit = 12, ramp = [[253,224,221],[165,15,21]]} = {}) {
+  const color = fdr => shade(fdr, ramp);
   if (!container || !container.ownerDocument) throw new TypeError('A DOM container is required');
   const ranked = /gsea|ranked/i.test(String(method));
   const supplied = method === 'supplied';

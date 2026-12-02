@@ -1,0 +1,36 @@
+.protocol-submission, .submission-preview {
+  max-width: 48rem;
+  margin: 1.35rem 0;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--lab-line, #cbd8d4);
+  border-radius: .45rem;
+  background: var(--lab-tint, #f4f8f6);
+}
+.protocol-submission[hidden], .submission-preview[hidden] { display: none; }
+.submission-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.protocol-submission label { display: block; margin: 0 0 .3rem; font-weight: 650; color: var(--lab-ink, #243b3c); }
+.protocol-submission label small { margin-left: .3rem; font-size: .75rem; font-weight: 400; color: var(--lab-muted, #516863); }
+.protocol-submission :is(input,select,textarea) {
+  display: block; width: 100%; min-height: 2.65rem; margin: 0 0 1rem;
+  padding: .45rem .6rem; border: 1px solid #9eafab; border-radius: .3rem; background: #fff;
+  color: var(--lab-ink, #243b3c); font: inherit;
+}
+.protocol-submission textarea { min-height: 7rem; resize: vertical; }
+.protocol-submission :is(input,select,textarea):focus-visible {
+  outline: 2px solid var(--lab-accent, #176d60); outline-offset: 2px;
+}
+.protocol-submission .field-note, .submission-preview .field-note {
+  margin: 0 0 .7rem; color: var(--lab-muted, #405850); font-size: .93rem;
+}
+.submission-actions { display: flex; gap: .55rem; flex-wrap: wrap; }
+.submission-actions .btn { min-height: 2.55rem; padding: .45rem .8rem; }
+.submission-preview { background: #fff; }
+.submission-preview h2 { margin-top: 0; }
+#submission-preview-title { overflow-wrap: anywhere; font-weight: 650; }
+#submission-body {
+  max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: inherit; font-size: .93rem; padding: .8rem; background: var(--lab-tint, #f4f8f6);
+  user-select: text;
+}
+.submission-status:empty { display: none; }
+@media (max-width: 620px) { .submission-fields { grid-template-columns: 1fr; gap: 0; } }

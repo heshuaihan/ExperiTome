@@ -11,6 +11,27 @@ const cleanHeader = (value) => String(value ?? '').trim().toLowerCase().replace(
 const nonempty = (value) => String(value ?? '').trim();
 const isBlank = (value) => value == null || String(value).trim() === '';
 
+// Keep the browser's suggested mappings consistent with the table reader.
+const plotColumns = {
+  x: ['x', 'measurementx', 'log2fcx'],
+  y: ['y', 'measurementy', 'log2fcy'],
+  id: ['id', 'featureid', 'feature', 'gene', 'geneid', 'protein'],
+  logFC: ['log2fc', 'logfc', 'log2foldchange', 'log2foldchangeestimate'],
+  FDR: ['fdr', 'padj', 'q', 'qvalue', 'adjpval', 'adjpvalue', 'adjustedp', 'adjustedpvalue', 'adjp', 'padjust', 'padjusted'],
+  PValue: ['pvalue', 'pval', 'p', 'rawpvalue', 'pvalue_raw'],
+  term: ['term', 'name', 'description', 'pathway'],
+  ratio: ['ratio', 'generatio'],
+  count: ['count', 'overlap', 'hits'],
+};
+
+export function suggestPlotColumn(header, key) {
+  for (const alias of plotColumns[key]) {
+    const match = header.find(name => cleanHeader(name) === cleanHeader(alias));
+    if (match !== undefined) return match;
+  }
+  return '';
+}
+
 function parseRows(text, maxRows, label) {
   if (typeof text !== 'string' || !text.trim()) throw Error(label + '不能为空。');
   return delimitedRows(text, maxRows);
@@ -118,20 +139,23 @@ function warningsForMatrix(data, use) {
 
 function pearson(x, y) {
   if (x.length < 2 || x.length !== y.length) return null;
-  let scale = 0;
-  for (let i = 0; i < x.length; i++) scale = Math.max(scale, Math.abs(x[i]), Math.abs(y[i]));
-  if (scale === 0) return null;
+  let scaleX = 0, scaleY = 0;
+  for (let i = 0; i < x.length; i++) {
+    scaleX = Math.max(scaleX, Math.abs(x[i]));
+    scaleY = Math.max(scaleY, Math.abs(y[i]));
+  }
+  if (scaleX === 0 || scaleY === 0) return null;
   let meanX = 0, meanY = 0;
   for (let i = 0; i < x.length; i++) {
-    meanX += x[i] / scale;
-    meanY += y[i] / scale;
+    meanX += x[i] / scaleX;
+    meanY += y[i] / scaleY;
   }
   meanX /= x.length;
   meanY /= y.length;
   let covariance = 0, varianceX = 0, varianceY = 0;
   for (let i = 0; i < x.length; i++) {
-    const dx = x[i] / scale - meanX;
-    const dy = y[i] / scale - meanY;
+    const dx = x[i] / scaleX - meanX;
+    const dy = y[i] / scaleY - meanY;
     covariance += dx * dy;
     varianceX += dx * dx;
     varianceY += dy * dy;
@@ -152,6 +176,31 @@ function averageRanks(values) {
     start = end;
   }
   return ranks;
+}
+
+function parseScatter(text, options) {
+  const {header, rows} = parseRows(text, MAX_INTERACTIVE_ROWS + 1, '散点图表');
+  if (rows.length > MAX_INTERACTIVE_ROWS) throw Error('散点图最多支持 12,000 行。');
+  const mapping = options.columns || {};
+  const x = resolveColumn(header, mapping.x, plotColumns.x, '横轴');
+  const y = resolveColumn(header, mapping.y, plotColumns.y, '纵轴');
+  if (x === y) throw Error('请选择两列不同的测量值。');
+  const id = suggestPlotColumn(header, 'id');
+  const idIndex = header.indexOf(id);
+  const points = [];
+  for (const [index, row] of rows.entries()) {
+    const read = key => numeric(row[key], {allowMissing: true, label: '第 ' + (index + 2) + ' 行 ' + header[key]});
+    const a = read(x), b = read(y);
+    if (a !== null && b !== null) {
+      points.push({x: a, y: b, label: (idIndex >= 0 && row[idIndex]) || 'Row ' + (index + 2)});
+    }
+  }
+  if (points.length < 2) throw Error('至少需要两行同时具有横轴和纵轴数值的观测。');
+  const method = options.method || 'pearson';
+  if (!['pearson', 'spearman'].includes(method)) throw Error('请选择 Pearson 或 Spearman 相关。');
+  const xs = points.map(point => point.x), ys = points.map(point => point.y);
+  const coefficient = method === 'spearman' ? pearson(averageRanks(xs), averageRanks(ys)) : pearson(xs, ys);
+  return {points, coefficient, method, xLabel: header[x], yLabel: header[y], excluded: rows.length - points.length};
 }
 
 function sampleCorrelation(matrix, sampleCount, method) {
@@ -468,12 +517,9 @@ function parseVolcano(text, options = {}) {
   const mapping = options.columns ?? {};
   const metric = options.metric ?? (mapping.PValue && !mapping.FDR ? 'PValue' : 'FDR');
   if (!['FDR', 'PValue'].includes(metric)) throw Error('火山图 metric 必须为 FDR 或 PValue。');
-  const idIndex = resolveColumn(header, mapping.id, ['id', 'featureid', 'feature', 'gene', 'geneid', 'protein'], '特征 ID', 0);
-  const logFCIndex = resolveColumn(header, mapping.logFC, ['log2fc', 'logfc', 'log2foldchange', 'log2foldchangeestimate'], 'log2FC');
-  const pAliases = metric === 'FDR'
-    ? ['fdr', 'adjpvalue', 'adjustedp', 'adjustedpvalue', 'padj', 'qvalue', 'adjp', 'p_adjusted']
-    : ['pvalue', 'p', 'rawpvalue', 'pvalue_raw'];
-  const pIndex = resolveColumn(header, mapping[metric] ?? (metric === 'FDR' ? mapping.adjustedP : undefined), pAliases, metric);
+  const idIndex = resolveColumn(header, mapping.id, plotColumns.id, '特征 ID', 0);
+  const logFCIndex = resolveColumn(header, mapping.logFC, plotColumns.logFC, 'log2FC');
+  const pIndex = resolveColumn(header, mapping[metric] ?? (metric === 'FDR' ? mapping.adjustedP : undefined), plotColumns[metric], metric);
   const ids = validateUniqueIds(rows.map((row) => row[idIndex]), '火山图表');
   const differential = rows.map((row, rowIndex) => {
     const id = ids[rowIndex];
@@ -492,10 +538,10 @@ function parseEnrichment(text, options = {}) {
     throw Error('富集表数据行数超过 ' + MAX_INTERACTIVE_ROWS + ' 个交互图表上限；数据未被截断。');
   }
   const mapping = options.columns ?? {};
-  const termIndex = resolveColumn(header, mapping.term, ['term', 'name', 'description', 'pathway'], 'term');
-  const ratioIndex = resolveColumn(header, mapping.ratio, ['ratio', 'generatio', 'gene_ratio'], 'ratio');
-  const countIndex = resolveColumn(header, mapping.count, ['count', 'overlap', 'hits'], 'count');
-  const fdrIndex = resolveColumn(header, mapping.FDR, ['fdr', 'padj', 'padjust', 'padjusted', 'adjpvalue', 'adjustedpvalue', 'qvalue'], 'FDR');
+  const termIndex = resolveColumn(header, mapping.term, plotColumns.term, 'term');
+  const ratioIndex = resolveColumn(header, mapping.ratio, plotColumns.ratio, 'ratio');
+  const countIndex = resolveColumn(header, mapping.count, plotColumns.count, 'count');
+  const fdrIndex = resolveColumn(header, mapping.FDR, plotColumns.FDR, 'FDR');
   const output = rows.map((row, rowIndex) => {
     const term = String(row[termIndex] ?? '');
     if (!term.trim()) throw Error('富集表第 ' + (rowIndex + 2) + ' 行 term 为空。');
@@ -572,6 +618,8 @@ export function plotExample(kind) {
     matrix.map((row) => row.join(',')).join('\n') + '\n';
 
   switch (kind) {
+    case 'scatter':
+      return example('id,x,y\nA,0.15,0.31\nB,0.24,0.18\nC,0.35,0.52\nD,0.44,0.38\nE,0.51,0.65\nF,0.56,0.57\nG,0.64,0.72\nH,0.72,0.66\nI,0.81,0.87\nJ,0.89,0.79\n');
     case 'groups':
       return example(
         'sample,Group 1,Group 2\nG1_1,10,12\nG1_2,11,13\nG1_3,9,15\nG1_4,12,14\n',
@@ -593,6 +641,8 @@ export function plotExample(kind) {
 
 export function parsePlotData(kind, text, groupText = '', options = {}) {
   switch (kind) {
+    case 'scatter':
+      return parseScatter(text, options);
     case 'groups':
       return parseGroups(text, options);
     case 'correlation': {

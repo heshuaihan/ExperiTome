@@ -7,7 +7,7 @@ last_reviewed: "2026-10-19"
 
 本标准面向受过基本实验训练、但不熟悉本方法的成员：从用途和输入开始，按编号步骤操作，能判断何时完成，并能找到关键参数的出处。**v0.2是本库的编写与记录规范草案；它不代表实验方法已经验证，也不是期刊认证或投稿合规证明。**
 
-[操作模块模板](../templates/protocol-template.qmd.txt) · [配液模板](../templates/buffer-template.qmd.txt) · [仪器模板](../templates/instrument-template.qmd.txt) · [执行记录](../templates/run-record.md.txt) · [验证记录](../templates/validation-record.md.txt) · [检查清单与迁移范围](quality-checklist.qmd) · [总维护记录模板](../templates/maintenance-entry.qmd.txt) · [LC-MS与分析记录](../templates/lcms-analysis-record.md.txt)
+[下载操作模块模板（Word、Markdown、A4 PDF）](../protocols/index.qmd#protocol-template) · [网站维护用 Quarto 模板](../templates/protocol-template.qmd.txt) · [配液模板](../templates/buffer-template.qmd.txt) · [仪器模板](../templates/instrument-template.qmd.txt) · [执行记录](../templates/run-record.md.txt) · [验证记录](../templates/validation-record.md.txt) · [检查清单与迁移范围](quality-checklist.qmd) · [总维护记录模板](../templates/maintenance-entry.qmd.txt) · [LC-MS与分析记录](../templates/lcms-analysis-record.md.txt)
 
 ## 规范依据与本库取舍
 

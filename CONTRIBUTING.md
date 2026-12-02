@@ -2,7 +2,7 @@
 
 ## 维护方式
 
-当前由 Shuaihan He（何帅涵）个人维护。仓库公开后，可通过 Issue 反馈问题或提交 Pull Request；是否合并由维护者判断。不要求贡献者提供与修订无关的个人信息。
+当前由 Shuaihan He（何帅涵）维护。访客可以从网站的 ExperiProtocol 目录选择「提交实验方法」，填写新方法或现有条目的修订，交由维护者审阅。也可在仓库打开公开 Issue，或通过 Pull Request 提交具体修改。[项目 Issues](https://github.com/heshuaihan/ExperiTome/issues)
 
 ## 内容要求
 

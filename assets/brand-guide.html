@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ExperiTome 主标与实验、数据、分析、图像和通路五个工具的图形含义、标识下载和用色说明。">
+  <link rel="icon" type="image/svg+xml" href="experitome-mark.svg">
+  <title>标识与下载 · ExperiTome</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142f42;
+      --muted: #526471;
+      --line: #d8e0e5;
+      --paper: #fff;
+      font-family: "Source Sans 3", Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.65; }
+    a { color: #175951; text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid #236781; outline-offset: 4px; }
+    img { display: block; max-width: 100%; }
+    main, .masthead, footer { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .masthead, .masthead a { display: flex; align-items: center; }
+    .masthead { min-height: 4.25rem; justify-content: space-between; gap: 1rem; }
+    .brand-name { gap: .55rem; color: var(--ink); font-weight: 750; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; }
+    nav a { min-height: 2.75rem; font-size: .94rem; }
+    .intro { padding-block: clamp(2.35rem, 5vw, 4.8rem) 1.4rem; }
+    h1,h2,h3,p { margin: 0; }
+    h1 { font-family: "STIX Two Text", Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif; font-size: clamp(2.15rem, 5vw, 3.25rem); line-height: 1.2; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.5rem, 3vw, 1.95rem); }
+    h3 { line-height: 1.22; font-size: 1.3rem; }
+    .intro p { margin-top: .8rem; color: var(--muted); }
+    .master { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; border-block: 1px solid #9bafb9; background: var(--paper); }
+    .specimen {
+      min-height: 15rem;
+      display: grid;
+      place-content: center;
+      padding: 2rem;
+      background-color: #edf5f4;
+    }
+    .signature { width: min(100%, 24rem); padding: 1rem; }
+    .master-copy { align-self: center; padding: clamp(1.45rem, 3.3vw, 2.4rem); }
+    .master-copy h2 { font-size: 1.45rem; }
+    .master-copy p,.product p { margin-block: .45rem .9rem; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+    .links a { display: inline-flex; align-items: center; min-height: 2.55rem; font-size: .94rem; font-weight: 600; }
+    .section { margin-block: clamp(2.25rem, 5vw, 3.8rem); scroll-margin-block-start: 1rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 1rem; margin-top: 1rem; }
+    .product { display: flex; flex-direction: column; padding: clamp(.9rem, 1.7vw, 1.3rem); background: var(--tint); border-block-start: 4px solid var(--accent); border-radius: .2rem; }
+    .product .links a { color: var(--accent); }
+    .protocol { --accent: #17675d; --tint: #eaf4f1; }
+    .atlas { --accent: #285e91; --tint: #edf4fa; }
+    .analysis { --accent: #a34b30; --tint: #fbf0e9; }
+    .image-tool { --accent: #6d4a90; --tint: #f3eff8; }
+    .product-sample { height: 5.5rem; display: flex; align-items: center; }
+    .product-sample img { width: 3.6rem; height: 3.6rem; }
+    .product p { font-size: 1rem; }
+    .product .links { margin-top: auto; }
+    .pathway-tool { --accent: #536530; --tint: #f2f5e9; }
+    .applications { display: grid; gap: 1.5rem 3.25rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .applications h2 { margin-bottom: .65rem; }
+    .applications p,footer { color: var(--muted); }
+    .sizes,.palette { padding: 0; margin: 1rem 0 0; display: flex; list-style: none; }
+    .sizes { gap: 1.25rem; align-items: end; }
+    .sizes li { display: grid; justify-items: center; gap: .45rem; color: var(--muted); font: .84rem/1.4 ui-monospace,Consolas,monospace; }
+    .palette { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .65rem; }
+    .swatch { display: block; padding-top: .45rem; border-top: .65rem solid var(--swatch); }
+    .swatch strong { display: block; font-size: .92rem; }
+    .swatch code { color: var(--muted); font-size: .83rem; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; padding-block: 1.25rem 2.2rem; border-top: 1px solid var(--line); font-size: .94rem; }
+    .concept { padding-block: .85rem; margin-block: .85rem 2rem; border-block: 1px solid var(--line); }
+    .concept summary { cursor: pointer; font-weight: 650; }
+    .concept summary:focus-visible { outline: 3px solid #006caa; outline-offset: 3px; }
+    .concept figure { margin: 1rem auto; max-width: 48rem; }
+    .concept img { width: 100%; height: auto; }
+    .concept figcaption { margin-top: .5rem; color: var(--muted); }
+    @media(max-width: 62rem) { .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media(max-width: 47rem) {
+      .master,.applications { grid-template-columns: 1fr; }
+      .specimen { min-height: 10.5rem; }
+    }
+    @media(max-width: 32rem) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product { display: grid; grid-template-columns: 4rem minmax(0,1fr); column-gap: 1rem; align-items: center; }
+      .product-sample { grid-row: span 3; height: auto; }
+      .product-sample img { width: 3.4rem; height: 3.4rem; }
+      .product p { margin-bottom: .2rem; }
+    }
+    @media(max-width: 26rem) {
+      main,.masthead,footer { width: calc(100% - 2rem); }
+      nav { column-gap: .6rem; }
+      .palette { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media print {
+      header,footer,.links { display: none; }
+      body { background: white; }
+      .master,.product,.applications { break-inside: avoid; }
+      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .product { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <a class="brand-name" href="../index.html" data-source-preview="../output/local-preview/index.html">
+        <img src="experitome-mark.svg" width="32" height="32" alt="">ExperiTome
+      </a>
+      <nav aria-label="本页导航"><a href="#products">产品标识</a><a href="#usage">尺寸与用色</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>标识与下载</h1>
+      <p>把 ExperiTome 放进实验讲义、组会幻灯片或软件说明时，可在这里选取对应的标识。</p>
+    </div>
+    <section class="master" aria-labelledby="master-heading">
+      <div class="specimen"><img class="signature" src="experitome-wordmark.svg" width="348" alt="ExperiTome 折页 E 与项目名称"></div>
+      <div class="master-copy">
+        <h2 id="master-heading">折页里的 E</h2>
+        <p>书页从同一条书脊展开，组成 ExperiTome 的首字母 E。讲义封面可使用横版组合，网页导航或页签可使用独立图标。主标深青色为 <code>#1D6D6C</code>。</p>
+        <div class="links" aria-label="ExperiTome 资源">
+          <a href="experitome-mark.svg" download>图标 SVG</a>
+          <a href="experitome-wordmark.svg" download>横版 SVG</a>
+          <a href="experitome-logo-v1.png" download>原稿 PNG</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">五个产品标识</h2>
+      <div class="product-grid">
+        <article class="product protocol">
+          <div class="product-sample"><img src="experiprotocol-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiProtocol</h3>
+          <p>展开的实验手册。用于实验路线、操作步骤和材料记录。</p>
+          <div class="links">
+            <a href="experiprotocol-mark.svg" download aria-label="下载 ExperiProtocol 图标 SVG">图标 SVG</a>
+            <a href="experiprotocol-wordmark.svg" download aria-label="下载 ExperiProtocol 横版 SVG">横版 SVG</a>
+          </div>
+        </article>
+        <article class="product atlas">
+          <div class="product-sample"><img src="experiatlas-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiAtlas</h3>
+          <p>三个由曲线相连的节点。用于组学结果整表比对、论文证据与跨物种查询。</p>
+          <div class="links">
+            <a href="experiatlas-mark.svg" download aria-label="下载 ExperiAtlas 图标 SVG">图标 SVG</a>
+            <a href="experiatlas-wordmark.svg" download aria-label="下载 ExperiAtlas 横版 SVG">横版 SVG</a>
+          </div>
+        </article>
+        <article class="product analysis">
+          <div class="product-sample"><img src="experianalysis-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiAnalysis</h3>
+          <p>柱形与观测点。用于数据分析工作台、绘图模板及分析报告。</p>
+          <div class="links">
+            <a href="experianalysis-mark.svg" download aria-label="下载 ExperiAnalysis 图标 SVG">图标 SVG</a>
+            <a href="experianalysis-wordmark.svg" download aria-label="下载 ExperiAnalysis 横版 SVG">横版 SVG</a>
+          </div>
+        </article>
+        <article class="product image-tool">
+          <div class="product-sample"><img src="experiimage-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiImage</h3>
+          <p>取景框中的轮廓线与荧光点。用于显微图像判读、感兴趣区域标注和测量记录。</p>
+          <div class="links">
+            <a href="experiimage-mark.svg" download aria-label="下载 ExperiImage 图标 SVG">图标 SVG</a>
+            <a href="experiimage-wordmark.svg" download aria-label="下载 ExperiImage 横版 SVG">横版 SVG</a>
+          </div>
+        </article>
+        <article class="product pathway-tool">
+          <div class="product-sample"><img src="experipathway-mark.svg" width="72" height="72" alt=""></div>
+          <h3>ExperiPathway</h3>
+          <p>一个入口分成两条反应分支。用于在通路图上定位节点、对照组学测量。</p>
+          <div class="links">
+            <a href="experipathway-mark.svg" download aria-label="下载 ExperiPathway 图标 SVG">图标 SVG</a>
+            <a href="experipathway-wordmark.svg" download aria-label="下载 ExperiPathway 横版 SVG">横版 SVG</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <div id="usage" class="section applications">
+      <section aria-labelledby="size-heading">
+        <h2 id="size-heading">尺寸与留白</h2>
+        <p>浏览器标签使用独立 E 图标；导航和演示文稿可配项目名称。将标识等比放在浅色底上，四周留出至少四分之一图标宽度。</p>
+        <ul class="sizes" aria-label="主标实际显示尺寸">
+          <li><img src="experitome-mark.svg" width="16" height="16" alt="">16 px</li>
+          <li><img src="experitome-mark.svg" width="24" height="24" alt="">24 px</li>
+          <li><img src="experitome-mark.svg" width="32" height="32" alt="">32 px</li>
+          <li><img src="experitome-mark.svg" width="48" height="48" alt="">48 px</li>
+        </ul>
+      </section>
+      <section aria-labelledby="color-heading">
+        <h2 id="color-heading">产品识别色</h2>
+        <p>在网站入口和文档导航中，用轮廓、名称与颜色共同标明产品。绘制数据图时，按实验分组或变量选择配色，在图例中说明。</p>
+        <ul class="palette" aria-label="色值">
+          <li class="swatch" style="--swatch:#17675d"><strong>实验青</strong><code>#17675D</code></li>
+          <li class="swatch" style="--swatch:#285e91"><strong>图谱蓝</strong><code>#285E91</code></li>
+          <li class="swatch" style="--swatch:#a34b30"><strong>分析铜</strong><code>#A34B30</code></li>
+          <li class="swatch" style="--swatch:#6d4a90"><strong>影像紫</strong><code>#6D4A90</code></li>
+          <li class="swatch" style="--swatch:#536530"><strong>通路橄榄绿</strong><code>#536530</code></li>
+        </ul>
+      </section>
+    </div>
+    <details class="concept">
+      <summary>查看首版概念图与原稿</summary>
+      <figure>
+        <picture><source type="image/webp" srcset="experitome-hero.webp"><img src="experitome-hero.png" width="1672" height="941" alt="首版概念图。展开的记录本连接实验方法、组学分析与数据资源。"></picture>
+        <figcaption>2026 年 10 月的概念图描绘了最初的三个方向。图中笔记和曲线为项目插画。<a href="experitome-hero.png" download>下载原稿 PNG</a></figcaption>
+      </figure>
+    </details>
+  </main>
+  <footer><span>ExperiTome · Shuaihan He（何帅涵）</span><a href="../licensing/index.html" data-source-preview="../output/local-preview/licensing/index.html">许可范围与署名</a></footer>
+  <script>
+    // Local source pages link to the workspace preview. Rendered copies use their adjacent pages.
+    if (location.protocol === "file:" && location.pathname.endsWith("/website/assets/brand-guide.html")) {
+      for (const link of document.querySelectorAll("[data-source-preview]")) link.href = link.dataset.sourcePreview;
+    }
+  </script>
+</body>
+</html>

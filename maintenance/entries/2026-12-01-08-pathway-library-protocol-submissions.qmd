@@ -1,0 +1,22 @@
+---
+title: "三物种通路图库与实验方法投稿"
+maintenance_id: "MAINT-20261201-08"
+date: "2026-12-01"
+search: false
+---
+
+## 通路图库
+
+ExperiPathway 使用 WikiPathways 2026 年 11 月 10 日月度归档。线虫收录 60 张、小鼠 214 张、人 1,131 张，合计 1,405 张。每张图保留自己的原始布局，选中后载入。1,275 张图登记了可匹配的基因、RNA 或蛋白节点，可叠加组学表；另外 130 张人类通路图可浏览原图。[通路指南](../../pathway/index.qmd) · [工作台](../../assets/experipathway/index.html) · [来源与版本](../../assets/experipathway/NOTICE.txt)
+
+维护时核对了三个物种 SVG 归档的 Git 对象、SHA-256、压缩包 CRC 与 XML，并逐一检查图谱编号。该版本的三个官方 GMT 文件合计 1,262 条带基因集的记录。没有 GMT 记录的图仍保留在图库中。Reactome 和 KEGG 查询继续指向各自的官方条目。[WikiPathways 月度数据](https://data.wikipathways.org/20261110/)
+
+## 方法投稿
+
+从首页、实验路线目录或方法模板区进入「提交实验方法」，可以投稿新方法、修订现有条目或补充使用经验。页面生成中文投稿预览和可下载的 Markdown 草稿。访客在项目的 GitHub Issues 页面确认创建后取得编号，可继续补充附件和跟进讨论。维护者审阅后决定是否收录。[投稿入口](../../protocols/submit.qmd) · [项目 Issues](https://github.com/heshuaihan/ExperiTome/issues)
+
+已核对仓库启用 Issues，并用浏览器检查必填项、包含中文与特殊字符的短稿、长稿全文复制和下载、编辑预览及窄屏布局。测试使用本地草稿，公开队列中没有创建测试投稿。
+
+## 其他维护
+
+补齐阅图页与逐虫统计页的返回导航，核对了整站、独立工具包和单独打开 HTML 时可用的入口；站点介绍和路线图也已同步。此次供本地审阅，实验操作及其方法版本沿用原记录。

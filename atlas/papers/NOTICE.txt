@@ -1,0 +1,35 @@
+ExperiAtlas paper datasets
+
+Li et al. (2020), High neural activity accelerates the decline of cognitive
+plasticity with age in Caenorhabditis elegans. eLife 9:e59711.
+DOI https://doi.org/10.7554/eLife.59711
+Original authors' Supplementary file 1
+https://cdn.elifesciences.org/articles/59711/elife-59711-supp1-v1.csv.zip
+Copyright Li et al., CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: Selected 8 mean CPM fields and 4 age contrasts (logFC, PValue, FDR).
+Kept original identifiers and CSV row numbers. Serialized as compressed TSV.
+
+Adler P, Chiang C-K, Mayne J, Ning Z, Zhang X, Xu B, Cheng H-YM, Figeys D (2020).
+Aging Disrupts the Circadian Patterns of Protein Expression in the Murine Hippocampus.
+Frontiers in Aging Neuroscience 11:368. DOI https://doi.org/10.3389/fnagi.2019.00368
+Copyright 2020 Adler, Chiang, Mayne, Ning, Zhang, Xu, Cheng and Figeys.
+CC BY, as stated in the original publication:
+https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2019.00368/full
+Archived originals, Supplementary Data 1 and 2:
+https://pmc-oa-opendata.s3.amazonaws.com/PMC6974521.1/Table_1.XLSX
+https://pmc-oa-opendata.s3.amazonaws.com/PMC6974521.1/Table_2.XLSX
+Changes: Extracted original group identifiers, gene names and 12 mean log10 LFQ
+time-point columns. Each row retains its worksheet number and spreadsheet row.
+The two age cohorts remain separate. Serialized as compressed TSV.
+
+Tsumagari K, Sato Y, Aoyagi H, Okano H, Kuromitsu J (2023). Proteomic
+characterization of aging-driven changes in the mouse brain by co-expression
+network analysis. Scientific Reports 13:18191. https://doi.org/10.1038/s41598-023-45570-w
+Copyright the authors, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Supplementary Table S3, "Welch's test" worksheet, 6910 hippocampal proteins.
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-023-45570-w/MediaObjects/41598_2023_45570_MOESM4_ESM.xlsx
+Changes: Selected the original accessions, symbols, 24 vs 3 month log2 ratios,
+Welch q-values and source row numbers. Added study metadata and converted to TSV.
+Publisher and PMC archive workbook SHA-256: b501c18e2703f259a850640342612d63466455def6549433463236afc5830b99
+PMC copy: https://pmc-oa-opendata.s3.amazonaws.com/PMC10598061.1/41598_2023_45570_MOESM4_ESM.xlsx
+Extracted TSV SHA-256: fbdb4e4893f64d8aec85abea36537fbd3f64f51f4c37bde0534490391559c505

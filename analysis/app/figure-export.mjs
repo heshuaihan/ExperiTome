@@ -1,8 +1,11 @@
+import {crc32} from './core.mjs';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MAX_DIMENSION = 8192;
 const MAX_PIXELS = 20000000;
 const MAX_SVG_BYTES = 12000000;
 const FONT_STACK = 'Arial, sans-serif';
+export const figureFonts = {sans: FONT_STACK, serif: 'Georgia, serif', mono: 'Courier New, monospace'};
 
 function xmlEscape(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -86,13 +89,13 @@ function assertSelfContained(markup) {
   }
 }
 
-function addTextFontIsolation(markup) {
+function addTextFontIsolation(markup, font) {
   return markup.replace(/<text\b([^>]*)>/gi, (_whole, attributes) => {
     const size = readAttribute(attributes, 'font-size') || '12';
     const weight = readAttribute(attributes, 'font-weight') || '400';
     const cssSize = /^\d+(?:\.\d+)?$/.test(size) ? size + 'px' : size;
-    const style = 'font-family:Arial,sans-serif !important;font-size:' + cssSize + ' !important;font-weight:' + weight + ' !important;';
-    let updated = setAttribute(attributes, 'font-family', FONT_STACK);
+    const style = 'font-family:' + font.replace(/, /g, ',') + ' !important;font-size:' + cssSize + ' !important;font-weight:' + weight + ' !important;';
+    let updated = setAttribute(attributes, 'font-family', font);
     updated = setAttribute(updated, 'style', style);
     return '<text' + updated + '>';
   });
@@ -130,6 +133,7 @@ function visibleTitle(lines, x, baseline, fontSize) {
 }
 
 export function serializeFigure(svg, options = {}) {
+  const font = Object.hasOwn(figureFonts, options.font) ? figureFonts[options.font] : FONT_STACK;
   const maxDimension = positiveLimit(options.maxDimension, MAX_DIMENSION, MAX_DIMENSION, '最大尺寸');
   const maxBytes = positiveLimit(options.maxBytes, MAX_SVG_BYTES, MAX_SVG_BYTES, 'SVG 字节上限');
   let markup = sourceMarkup(svg).trim().replace(/^<\?xml[^>]*>\s*/i, '');
@@ -141,7 +145,7 @@ export function serializeFigure(svg, options = {}) {
   const requestedWidth = options.width ?? options.widthPx;
   const sourceWidth = numericLength(readAttribute(attributes, 'width')) || originalViewBox.width;
   const width = Math.round(requestedWidth == null ? sourceWidth : Number(requestedWidth));
-  if (!Number.isFinite(width) || width < 1 || width > maxDimension) {
+  if (!Number.isFinite(width) || width < 1 || (options.widthMm == null && width > maxDimension)) {
     throw new RangeError('SVG 导出宽度必须为 1 至 ' + maxDimension + ' px。');
   }
   const titleText = options.title == null ? '' : String(options.title).trim();
@@ -151,16 +155,21 @@ export function serializeFigure(svg, options = {}) {
   const viewBoxY = originalViewBox.y - titlePadding;
   const viewBoxHeight = originalViewBox.height + titlePadding;
   const height = Math.round(width * viewBoxHeight / originalViewBox.width);
-  if (!Number.isFinite(height) || height < 1 || height > maxDimension) {
+  if (!Number.isFinite(height) || height < 1 || (options.widthMm == null && height > maxDimension)) {
     throw new RangeError('SVG 导出高度超出尺寸上限。');
   }
   const background = options.background ?? 'white';
   if (!['white', 'transparent'].includes(background)) throw new TypeError('背景只支持 white 或 transparent。');
   attributes = setAttribute(attributes, 'xmlns', SVG_NS);
   attributes = setAttribute(attributes, 'viewBox', originalViewBox.x + ' ' + viewBoxY + ' ' + originalViewBox.width + ' ' + viewBoxHeight);
-  attributes = setAttribute(attributes, 'width', width + 'px');
-  attributes = setAttribute(attributes, 'height', height + 'px');
-  attributes = setAttribute(attributes, 'font-family', FONT_STACK);
+  const printWidth = options.widthMm;
+  if (printWidth != null && (!Number.isFinite(printWidth) || printWidth <= 0)) {
+    throw new RangeError('SVG 印刷宽度必须为正数，单位为 mm。');
+  }
+  const printHeight = printWidth == null ? null : Number((printWidth * viewBoxHeight / originalViewBox.width).toFixed(6));
+  attributes = setAttribute(attributes, 'width', printWidth == null ? width + 'px' : printWidth + 'mm');
+  attributes = setAttribute(attributes, 'height', printHeight == null ? height + 'px' : printHeight + 'mm');
+  attributes = setAttribute(attributes, 'font-family', font);
   if (titleText) {
     attributes = setAttribute(attributes, 'role', 'img');
     attributes = setAttribute(attributes, 'aria-label', titleText);
@@ -184,16 +193,42 @@ export function serializeFigure(svg, options = {}) {
   if (closeIndex < openLength) throw new TypeError('SVG 缺少闭合标签。');
   markup = '<svg' + attributes + '>' + metadataTitle + backgroundRect + titleMarkup +
     markup.slice(openLength, closeIndex) + '</svg>';
-  markup = addTextFontIsolation(markup);
+  markup = addTextFontIsolation(markup, font);
   const bytes = new TextEncoder().encode(markup).byteLength;
   if (bytes > maxBytes) throw new RangeError('SVG 内容超过导出字节上限。');
   return markup;
 }
 
+// PNG pHYs stores pixels per metre. Replace the browser's default resolution
+// with the requested print density, leaving all compressed image data intact.
+export async function pngWithResolution(blob, ppi) {
+  if (!Number.isFinite(ppi) || ppi <= 0 || ppi > 10000) throw Error('PNG 分辨率无效。');
+  const density = Math.round(ppi / .0254);
+  const chunk = new Uint8Array(21);
+  const physical = new DataView(chunk.buffer);
+  physical.setUint32(0, 9);
+  physical.setUint32(4, 0x70485973);
+  physical.setUint32(8, density);
+  physical.setUint32(12, density);
+  chunk[16] = 1;
+  physical.setUint32(17, crc32(chunk.subarray(4,17)));
+  const source = new Uint8Array(await blob.arrayBuffer());
+  const view = new DataView(source.buffer);
+  const slices = [source.subarray(0, 8)];
+  for (let offset=8; offset<source.length;) {
+    const end=offset+12+view.getUint32(offset), type=view.getUint32(offset+4);
+    if (end>source.length) throw Error('PNG 数据块不完整。');
+    if (type!==0x70485973) slices.push(source.subarray(offset,end));
+    if (type===0x49484452) slices.push(chunk);
+    offset=end;
+  }
+  return new Blob(slices,{type:'image/png'});
+}
+
 export async function exportFigurePng(svg, options = {}) {
   const maxDimension = positiveLimit(options.maxDimension, MAX_DIMENSION, MAX_DIMENSION, '最大尺寸');
   const maxPixels = positiveLimit(options.maxPixels, MAX_PIXELS, MAX_PIXELS, '最大像素数');
-  const markup = serializeFigure(svg, { ...options, maxDimension });
+  const markup = serializeFigure(svg, { ...options, widthMm: undefined, maxDimension });
   const root = markup.match(/<svg\b([^>]*)>/i);
   const width = numericLength(readAttribute(root[1], 'width'));
   const height = numericLength(readAttribute(root[1], 'height'));
@@ -223,12 +258,13 @@ export async function exportFigurePng(svg, options = {}) {
       context.clearRect(0, 0, width, height);
     }
     context.drawImage(image, 0, 0, width, height);
-    return await new Promise((resolve, reject) => {
+    const png = await new Promise((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
         else reject(new Error('浏览器未能生成 PNG 文件。'));
       }, 'image/png');
     });
+    return options.widthMm ? pngWithResolution(png,options.ppi || width*25.4/options.widthMm) : png;
   } finally {
     globalThis.URL.revokeObjectURL(objectUrl);
   }

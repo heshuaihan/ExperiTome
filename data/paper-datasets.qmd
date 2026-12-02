@@ -1,0 +1,66 @@
+---
+title: "论文数据集"
+subtitle: "从原表读数，再查跨物种对应"
+description: "按组织、组学、年龄与取样条件选取参考研究，下载完整差异表或追溯论文原表。"
+body-classes: "atlas-home"
+format:
+  html:
+    css: ../assets/paper-preview.css
+---
+
+在[整表比对](study-compare.html)中，可将自己的结果表与下面三项研究对照，也可加入其他研究的标准差异表。各研究保留自己的比较方向和来源行。
+
+## 选择研究
+
+| 研究与入口 | 组织与测量 | 可查范围 |
+|---|---|---|
+| [Li 等，eLife 2020 · 查 *cdka-1*](paper-reader.html#paper=li-2020-oxygen&gene=WBGene00011955) | 线虫氧感神经元与全虫，成虫 D1、D7，7% 或 21% O₂ | 20,160 个基因，8 个条件的 mean CPM，4 组日龄比较的 logFC、P、FDR |
+| [Adler 等，Frontiers in Aging Neuroscience 2020 · 查 *Syt1*](paper-reader.html#paper=adler-2020-hippocampus&gene=Syt1) | 雄性小鼠海马，9–10 周和 44–52 周，各 12 个昼夜时间点 | 年轻组 1,426 条、中年组 1,416 条蛋白组记录，原表平均 log10 LFQ 强度 |
+| [Tsumagari 等，Scientific Reports 2023](#mouse-age) | 雄性小鼠海马，TMT 蛋白组，24 月龄对 3 月龄，每组 6 只 | 6,910 条蛋白记录，作者报告的 log₂FC、Welch 检验 q 值和工作表行号 |
+
+## 线虫 · 氧感神经元的年龄变化
+
+Li 等使用带有 *npr-1(ad609)* 的 KL123 品系，用 *Pgcy-37*::GFP 标记并分选氧感神经元，从同批样品分选前留样测量全虫 RNA。作者在两种氧浓度下分别比较成虫第 1 天和第 7 天，每个实验条件有 4 个生物学重复。检索页保留每组的平均 CPM，也保留作者用 DESeq2 拟合后报告的差异统计。[论文与方法](https://doi.org/10.7554/eLife.59711) · [Supplementary file 1，作者原始 CSV 压缩包](https://cdn.elifesciences.org/articles/59711/elife-59711-supp1-v1.csv.zip)
+
+```{=html}
+<section class="paper-preview" aria-labelledby="paper-title">
+  <header class="paper-head"><span>ExperiAtlas · 论文数据</span><cite>eLife / 2020</cite></header>
+  <h3 id="paper-title"><i>cdka-1</i> 在线虫成年期的 RNA 表达</h3>
+  <div class="paper-controls" hidden><fieldset><legend>培养氧浓度</legend><label><input type="radio" name="oxygen" value="21" checked>21% O₂</label><label><input type="radio" name="oxygen" value="7">7% O₂</label></fieldset></div>
+  <div class="paper-graph" aria-live="polite"></div>
+  <table class="paper-values"><caption>原表的平均 CPM，按氧浓度和组织列出</caption><thead><tr><th>氧浓度</th><th>样本</th><th>D1</th><th>D7</th></tr></thead>
+    <tbody><tr data-oxygen="21"><td>21%</td><th scope="row">氧感受神经元</th><td>601.3802051</td><td>122.5425176</td></tr>
+    <tr data-oxygen="21"><td>21%</td><th scope="row">全虫</th><td>11.02007679</td><td>8.057261642</td></tr>
+    <tr data-oxygen="7"><td>7%</td><th scope="row">氧感受神经元</th><td>753.1945774</td><td>44.24358633</td></tr>
+    <tr data-oxygen="7"><td>7%</td><th scope="row">全虫</th><td>10.14172652</td><td>13.57906636</td></tr></tbody>
+  </table>
+  <footer><span>KL123 · <i>npr-1(ad609)</i> · 平均 CPM · 对数纵轴</span><a href="paper-reader.html#paper=li-2020-oxygen&amp;gene=WBGene00011955">查看原表行</a><a href="https://elifesciences.org/articles/59711#supplementary-material">Li 等，补充文件 1 ↗</a></footer>
+</section>
+<script defer src="../assets/paper-preview.js"></script>
+```
+
+以 *cdka-1*（`WBGene00011955`）为例，在原 CSV 第 8001 行，21% O₂ 氧感神经元的平均 CPM 从 D1 的 601.3802051 降至 D7 的 122.5425176。该条件的 D7 对 D1 模型给出 logFC −1.964566656，FDR 0.0000743。原表的均值描述组别，模型列回答日龄差异；导出时两个口径各自保留。
+
+[核对 *cdka-1* 的八组读数](paper-reader.html#paper=li-2020-oxygen&gene=WBGene00011955){.btn .btn-primary} · [查看两个小鼠同源候选](orthology-example.qmd)
+
+## 小鼠 · 海马蛋白的昼夜变化
+
+Adler 等在持续黑暗条件下，每隔 4 小时取海马，从 CT2 到 CT46。CT 以此前的光暗周期为基准。两个年龄组各自筛选在每个时间点都有至少两个生物学重复定量的蛋白；同一时点的两组数据来自不同动物。Supplementary Data 1 和 2 分别报告各组的平均 log10 LFQ 强度。[论文](https://doi.org/10.3389/fnagi.2019.00368) · [年轻组原表](https://pmc-oa-opendata.s3.amazonaws.com/PMC6974521.1/Table_1.XLSX) · [中年组原表](https://pmc-oa-opendata.s3.amazonaws.com/PMC6974521.1/Table_2.XLSX)
+
+检索 *Syt1* 或 `P46096`，可核对突触结合蛋白 1。在 CT2，年轻组原表第 463 行是 8.61967086791992，中年组原表第 464 行是 8.6124807993571。检验昼夜节律还需完整时间序列和相应统计；单个时间点只能描述该条件下的读数。
+
+[核对 *Syt1* 的两个昼夜](paper-reader.html#paper=adler-2020-hippocampus&gene=Syt1){.btn .btn-primary}
+
+## 小鼠 · 海马蛋白组的年龄差异 {#mouse-age}
+
+Tsumagari、Sato、Aoyagi、Okano 和 Kuromitsu 分别测量 3、15、24 月龄雄性小鼠的海马与皮层。这里选用补充表 S3 的海马数据，保留 `Welch's test` 工作表全部 6,910 行的 UniProt 编号、基因名、24 月龄对 3 月龄的 log₂FC、对应 q 值与行号。正值表示老龄组丰度较高。例如 *Syt1*（P46096）的 log₂FC 为 −0.19535，q 为 0.1920。本站选列、添加研究信息并转为 TSV，沿用原作者的 CC BY 4.0 许可。[论文](https://doi.org/10.1038/s41598-023-45570-w) · [补充表 S3 原件](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-023-45570-w/MediaObjects/41598_2023_45570_MOESM4_ESM.xlsx) · [许可](https://creativecommons.org/licenses/by/4.0/)
+
+[下载完整 TSV](reference-examples/tsumagari-2023-hippocampus.tsv){.btn .btn-primary download="tsumagari-2023-hippocampus.tsv"}　[与我的表比较](study-compare.html)
+
+## 带走一份可回查的结果
+
+1. 在工作台选择研究，输入原表使用的基因名、WormBase ID（线虫）或 UniProt accession（小鼠）。
+2. 用「下载匹配行与来源 TSV」保存原始行号、定量列、DOI 和来源文件哈希。鼠蛋白组的多个成员共享同一条原表记录。
+3. 用「查跨物种对应」在新标签页打开预填的映射查询。工作台会保留同源候选，论文测量仍归属作者实际测量的物种与样本。
+
+Li 等的 RNA 数据按 CC BY 4.0 使用，Adler 等的蛋白组数据按原文 CC BY 使用。本站选取原表列并转换为可检索 TSV，实验设计和作者署名见对应研究。
