@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>树突棘 · Dendritic spine</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="dendrite"><path d="M12 84Q34 79 54 82Q67 82 62 70L56 58Q47 56 45 47C41 33 53 25 66 29Q82 33 77 47Q76 56 68 59L74 73Q79 84 94 80L117 76V97Q89 102 62 98Q34 95 12 103Z" fill="#a9d4d6" stroke="#2c5360" stroke-width="2.4"/></g>
+  <g id="postsynaptic-density"><path d="M49 36Q59 26 71 34" fill="none" stroke="#b0a0c9" stroke-width="5"/></g>
+</svg>

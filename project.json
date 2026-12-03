@@ -9,7 +9,7 @@
   "planned_languages": [
     "en"
   ],
-  "site_version": "0.6.0",
+  "site_version": "0.7.0",
   "maintainer": {
     "name_en": "Shuaihan He",
     "name_zh": "何帅涵",
@@ -270,7 +270,7 @@
   "repository_url": "https://github.com/heshuaihan/ExperiTome",
   "site_url": "https://heshuaihan.github.io/ExperiTome/",
   "publication_status": "site-published",
-  "release_status": "0.6.0-authorized-for-publication",
+  "release_status": "0.7.0-authorized",
   "prepared_on": "2026-10-18",
   "naming_status": "confirmed",
   "name_check_date": "2026-10-18",
@@ -314,18 +314,18 @@
   "website_status": "deployed",
   "maintenance_mode": "local-first",
   "release_policy": "publish-authorized-release",
-  "library_revision": "2026-12-02-v0.6.0",
+  "library_revision": "2026-12-03-v0.7.0",
   "standard_version": "0.2",
   "logo_asset": "assets/experitome-mark.svg",
   "logo_original_asset": "assets/experitome-logo-v1.png",
   "logo_version": "v1",
   "logo_generated_on": "2026-10-19",
-  "release_authorized_on": "2026-12-02",
-  "last_published_version": "0.5.0",
-  "last_published_commit": "682e0a7641d8f1802b00f923e6f2a519e33c50cc",
-  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/46830737445",
+  "release_authorized_on": "2026-12-03",
+  "last_published_version": "0.6.0",
+  "last_published_commit": "85c7f026b7cbe46a0800ab7c3cc7c80051ff3802",
+  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/46903347300",
   "last_publication_date": "2026-12-02",
   "experiatlas_url": "https://heshuaihan.github.io/ExperiTome/atlas/",
   "experianalysis_url": "https://heshuaihan.github.io/ExperiTome/analysis/app/",
-  "last_payload_commit": "682e0a7641d8f1802b00f923e6f2a519e33c50cc"
+  "last_payload_commit": "85c7f026b7cbe46a0800ab7c3cc7c80051ff3802"
 }

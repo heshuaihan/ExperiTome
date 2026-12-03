@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>叶绿体剖面</title>
+  <desc>ExperiVisualization · Copyright 2026 Shuaihan He · SPDX-License-Identifier: MIT</desc>
+<metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="envelope" transform="rotate(-13 64 64)" stroke-width="2.6"><ellipse cx="64" cy="64" rx="51" ry="31" fill="#d7e9c6" stroke="#336d58"/><ellipse cx="64" cy="64" rx="46" ry="26" fill="#e8f1d4" stroke="#92b689"/></g>
+  <g id="lamellae" stroke="#81aa80" stroke-width="3" fill="none"><path d="M30 74Q41 61 58 65T92 56"/></g>
+  <g id="grana" fill="none" stroke="#41846b" stroke-width="4" stroke-linecap="round"><path d="m29 68 13-3m-13 7 13-3m-12 7 13-3m10-14 15-3m-15 7 15-3m-14 7 15-3m10-12 13-3m-13 7 13-3m-12 7 13-3"/></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>叶片横切面 · Leaf mesophyll cross section</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="upper-epidermis"><rect x="12" y="22" width="103" height="12" rx="5" fill="#d7deb1" stroke="#2c5360" stroke-width="2.2"/><path d="M27 24v8" fill="none" stroke="#9fae82" stroke-width="1.4"/><path d="M45 24v8" fill="none" stroke="#9fae82" stroke-width="1.4"/><path d="M63 24v8" fill="none" stroke="#9fae82" stroke-width="1.4"/><path d="M81 24v8" fill="none" stroke="#9fae82" stroke-width="1.4"/><path d="M99 24v8" fill="none" stroke="#9fae82" stroke-width="1.4"/></g>
+  <g id="palisade"><rect x="15" y="36" width="9" height="29" rx="4" fill="#abc994" stroke="#658862" stroke-width="1.4"/><rect x="25.5" y="36" width="9" height="32" rx="4" fill="#dbeaca" stroke="#658862" stroke-width="1.4"/><rect x="36" y="36" width="9" height="29" rx="4" fill="#abc994" stroke="#658862" stroke-width="1.4"/><rect x="46.5" y="36" width="9" height="32" rx="4" fill="#dbeaca" stroke="#658862" stroke-width="1.4"/><rect x="57" y="36" width="9" height="29" rx="4" fill="#abc994" stroke="#658862" stroke-width="1.4"/><rect x="67.5" y="36" width="9" height="32" rx="4" fill="#dbeaca" stroke="#658862" stroke-width="1.4"/><rect x="78" y="36" width="9" height="29" rx="4" fill="#abc994" stroke="#658862" stroke-width="1.4"/><rect x="88.5" y="36" width="9" height="32" rx="4" fill="#dbeaca" stroke="#658862" stroke-width="1.4"/><rect x="99" y="36" width="9" height="29" rx="4" fill="#abc994" stroke="#658862" stroke-width="1.4"/></g>
+  <g id="spongy"><ellipse cx="25" cy="78" rx="11" ry="6" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/><ellipse cx="51" cy="75" rx="13" ry="6" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/><ellipse cx="78" cy="79" rx="11" ry="7" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/><ellipse cx="98" cy="73" rx="9" ry="5" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/><ellipse cx="40" cy="89" rx="9" ry="4" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/><ellipse cx="69" cy="90" rx="11" ry="4" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/><ellipse cx="94" cy="88" rx="8" ry="4" fill="#c9d9a3" stroke="#75936c" stroke-width="1.4"/></g>
+  <g id="lower-epidermis"><rect x="13" y="96" width="61" height="8" rx="3" fill="#d6ddae" stroke="#2c5360" stroke-width="2.2"/><rect x="83" y="96" width="30" height="8" rx="3" fill="#d6ddae" stroke="#2c5360" stroke-width="2.2"/></g>
+</svg>

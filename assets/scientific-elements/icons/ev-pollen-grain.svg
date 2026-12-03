@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>花粉粒示意 · Pollen grain schematic</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="wall"><ellipse cx="64" cy="64" rx="33" ry="33" fill="#ecd19a" stroke="#2c5360" stroke-width="2"/><g transform="rotate(0 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(22.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(45 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(67.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(90 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(112.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(135 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(157.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(180 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(202.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(225 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(247.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(270 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(292.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(315 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g><g transform="rotate(337.5 64 64)"><path d="M61 33 64 24 67 33" fill="#e7b36a" stroke="#796745" stroke-width="1.5"/></g></g>
+  <g id="apertures"><ellipse cx="52" cy="54" rx="5" ry="12" fill="#c4a674" stroke="#9c815a" stroke-width="1.2"/><ellipse cx="76" cy="72" rx="5" ry="10" fill="#c4a674" stroke="#9c815a" stroke-width="1.2"/></g>
+  <g id="exine-texture"><ellipse cx="65" cy="43" rx="1.8" ry="1.8" fill="#a88a5e" stroke="none" stroke-width="2"/><ellipse cx="46" cy="76" rx="1.8" ry="1.8" fill="#a88a5e" stroke="none" stroke-width="2"/><ellipse cx="62" cy="86" rx="1.8" ry="1.8" fill="#a88a5e" stroke="none" stroke-width="2"/><ellipse cx="82" cy="54" rx="1.8" ry="1.8" fill="#a88a5e" stroke="none" stroke-width="2"/><ellipse cx="57" cy="69" rx="1.8" ry="1.8" fill="#a88a5e" stroke="none" stroke-width="2"/><ellipse cx="71" cy="59" rx="1.8" ry="1.8" fill="#a88a5e" stroke="none" stroke-width="2"/></g>
+</svg>

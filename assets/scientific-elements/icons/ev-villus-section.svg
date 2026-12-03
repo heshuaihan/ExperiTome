@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>小肠绒毛剖面 · Intestinal villus section</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="epithelium"><path d="M32 107Q31 76 40 45Q47 15 64 13Q81 14 87 46Q94 78 92 107Z" fill="#f4c5af" stroke="#2c5360" stroke-width="2.4"/><path d="M41 106Q39 68 50 40Q54 23 64 23Q74 27 78 49Q86 78 83 106Z" fill="#fcf1d7" stroke="#b88778" stroke-width="1.6"/></g>
+  <g id="lacteal"><path d="M64 103V52" fill="none" stroke="#2c5360" stroke-width="9"/><path d="M64 103V52" fill="none" stroke="#73ac89" stroke-width="6"/></g>
+  <g id="capillary-loop"><path d="M49 103Q45 77 52 52Q56 34 63 34Q76 35 77 70L78 104" fill="none" stroke="#d78272" stroke-width="3.6"/></g>
+</svg>

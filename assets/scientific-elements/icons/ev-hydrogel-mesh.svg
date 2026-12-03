@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>水凝胶网络 · Hydrogel mesh</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="polymers"><path d="M12 43Q32 28 42 44T72 44T113 41M11 72Q32 54 44 72T75 73T116 66M23 99Q42 84 56 97T103 91" fill="none" stroke="#4f99a7" stroke-width="4"/><path d="M26 20Q18 41 33 55T38 101M64 18Q49 37 62 57T68 108M98 22Q81 43 96 59T99 99" fill="none" stroke="#73ac89" stroke-width="4"/></g>
+  <g id="crosslinks"><ellipse cx="26" cy="36" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="58" cy="47" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="91" cy="47" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="37" cy="65" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="65" cy="79" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="97" cy="74" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="37" cy="94" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/><ellipse cx="70" cy="99" rx="3.8" ry="3.8" fill="#e7b36a" stroke="#2c5360" stroke-width="1"/></g>
+</svg>

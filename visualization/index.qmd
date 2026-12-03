@@ -105,7 +105,9 @@ format:
 
 ## 科研矢量素材
 
-按类别或关键词查找线虫、神经元、细胞器、成像仪器和实验耗材。预览中可下载原始 SVG、复制作者署名，或将素材放进画布组合成图。
+从 28 类、2,856 个图形中按关键词、领域或来源找图，涵盖植物与藻类、免疫与血液、人体与器官、微生物、生态及实验仪器等。可以下载单个 SVG、复制对应署名，也可从 12 张可编辑模板中选一张开始拼图。
+
+[下载 v0.7.0 完整离线绘图工作台（ZIP）](https://github.com/heshuaihan/ExperiTome/releases/download/v0.7.0/ExperiVisualization-studio.zip)
 
 [浏览全部素材](elements.qmd){.viz-primary} · [打开空白画布](compose.qmd)
 

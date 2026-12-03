@@ -1,0 +1,34 @@
+name: Release offline figure studio
+on:
+  push:
+    tags: ['v[0-9]*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and verify offline studio
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess, sys, zipfile
+          from pathlib import Path
+          version = json.loads(Path("project.json").read_bytes())["site_version"]
+          if os.environ["GITHUB_REF_NAME"] != "v" + version:
+              raise SystemExit("Tag must match the software version")
+          archive = Path("ExperiVisualization-studio.zip")
+          subprocess.run([sys.executable, "scripts/figure_library/package_studio.py", str(archive)], check=True)
+          with zipfile.ZipFile(archive) as package:
+              assert package.testzip() is None
+              prefix = "assets/scientific-elements/"
+              for item in json.loads(package.read(prefix + "catalog.json"))["items"]:
+                  assert hashlib.sha256(package.read(prefix + item["svg"])).hexdigest() == item["sha256"]
+                  package.getinfo(prefix + item["bundle"])
+          PY
+      - name: Publish verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ExperiVisualization-studio.zip --verify-tag --title "ExperiTome $GITHUB_REF_NAME" --notes "ExperiVisualization 离线工作台。解压后打开 index.html，可检索素材、使用模板、导出和重开 SVG。图形及许可来源见包内署名清单。"

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>软骨细胞与陷窝 · Chondrocytes in cartilage lacunae</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="matrix"><path d="M15 35Q46 20 73 33T114 35L110 93Q88 105 65 94T14 98Z" fill="#ccdee4" stroke="#2c5360" stroke-width="2.4"/></g>
+  <g id="lacunae"><ellipse cx="36" cy="53" rx="12" ry="10" fill="#eff4f0" stroke="#86a5ab" stroke-width="1.6"/><ellipse cx="67" cy="72" rx="17" ry="13" fill="#eff4f0" stroke="#86a5ab" stroke-width="1.6"/><ellipse cx="95" cy="53" rx="10" ry="8" fill="#eff4f0" stroke="#86a5ab" stroke-width="1.6"/></g>
+  <g id="cells"><ellipse cx="36" cy="54" rx="5" ry="4.5" fill="#b0a0c9" stroke="#687b91" stroke-width="1.2"/><ellipse cx="59" cy="73" rx="5" ry="4.5" fill="#b0a0c9" stroke="#687b91" stroke-width="1.2"/><ellipse cx="74" cy="70" rx="5" ry="4.5" fill="#b0a0c9" stroke="#687b91" stroke-width="1.2"/><ellipse cx="95" cy="53" rx="5" ry="4.5" fill="#b0a0c9" stroke="#687b91" stroke-width="1.2"/></g>
+</svg>

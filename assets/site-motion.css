@@ -1,0 +1,50 @@
+/* Shared presentation layer for site navigation, tool controls and result feedback. */
+:where(button, select, summary, input, textarea, a[href], [tabindex="0"]):focus-visible {
+  outline: 2px solid #277588;
+  outline-offset: 3px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --experi-motion-fast: 145ms;
+    --experi-motion-ease: cubic-bezier(.2,.72,.28,1);
+  }
+  :where(nav a, button:not(:disabled), summary, .btn, .work-link, .viz-primary,
+         [role="tab"], input, select, textarea) {
+    transition: color var(--experi-motion-fast), background-color var(--experi-motion-fast),
+      border-color var(--experi-motion-fast), box-shadow var(--experi-motion-fast);
+  }
+  :where(.work-card, .viz-card, .el-card, .fc-thumbs button, .pb-choice-grid li, .pb-route-flow li, [data-motion-card]) {
+    transition: translate var(--experi-motion-fast) var(--experi-motion-ease),
+      border-color var(--experi-motion-fast), box-shadow var(--experi-motion-fast);
+  }
+  :where(.work-card, .viz-card, .pb-choice-grid li, .pb-route-flow li, [data-motion-card]):focus-within {
+    box-shadow: 0 2px 9px #24495620;
+  }
+  :where(main, header) h1 {
+    animation: experi-title-in 210ms var(--experi-motion-ease);
+  }
+  :where(main details[open]) > :where(p, ul, ol, .callout):first-of-type {
+    animation: experi-detail-in 170ms ease-out;
+  }
+  :where(button:not(:disabled), .btn, .work-link, [role="tab"]):active {
+    filter: brightness(.94);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(.work-card, .viz-card, .el-card, .fc-thumbs button, .pb-choice-grid li, .pb-route-flow li, [data-motion-card]):hover {
+      translate: 0 -2px;
+      box-shadow: 0 4px 12px #24495621;
+    }
+  }
+  @keyframes experi-detail-in {
+    from { opacity: .64; }
+    to { opacity: 1; }
+  }
+  @keyframes experi-title-in {
+    from { opacity: .78; translate: 0 3px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within, html { scroll-behavior: auto; }
+}

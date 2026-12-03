@@ -1,0 +1,252 @@
+token	zh
+antibody	抗体
+antibodies	抗体
+immunoglobulin	免疫球蛋白
+immunoglobulin g	免疫球蛋白G
+antigen	抗原
+antigen presenting cell	抗原呈递细胞
+b cell	B细胞
+t cell	T细胞
+lymphocyte	淋巴细胞
+macrophage	巨噬细胞
+monocyte	单核细胞
+neutrophil	中性粒细胞
+eosinophil	嗜酸性粒细胞
+basophil	嗜碱性粒细胞
+dendritic cell	树突状细胞
+natural killer cell	自然杀伤细胞
+plasma cell	浆细胞
+mast cell	肥大细胞
+red blood cell	红细胞
+erythrocyte	红细胞
+white blood cell	白细胞
+platelet	血小板
+neuron	神经元
+neurons	神经元
+motor neuron	运动神经元
+sensory neuron	感觉神经元
+interneuron	中间神经元
+astrocyte	星形胶质细胞
+microglia	小胶质细胞
+oligodendrocyte	少突胶质细胞
+schwann cell	施旺细胞
+glia	胶质细胞
+brain	脑
+cerebral cortex	大脑皮层
+cortex	皮层
+hippocampus	海马
+cerebellum	小脑
+thalamus	丘脑
+hypothalamus	下丘脑
+brainstem	脑干
+spinal cord	脊髓
+nerve	神经
+synapse	突触
+axon	轴突
+dendrite	树突
+myelin	髓鞘
+neural tube	神经管
+retina	视网膜
+eye	眼
+ear	耳
+heart	心脏
+artery	动脉
+vein	静脉
+blood vessel	血管
+capillary	毛细血管
+endothelium	内皮
+lung	肺
+liver	肝脏
+kidney	肾脏
+nephron	肾单位
+stomach	胃
+intestine	肠
+small intestine	小肠
+colon	结肠
+pancreas	胰腺
+spleen	脾脏
+skin	皮肤
+bone	骨
+cartilage	软骨
+muscle	肌肉
+skeletal muscle	骨骼肌
+epithelial cell	上皮细胞
+epithelium	上皮组织
+connective tissue	结缔组织
+adipose tissue	脂肪组织
+blood	血液
+lymph node	淋巴结
+thyroid	甲状腺
+adrenal gland	肾上腺
+bladder	膀胱
+uterus	子宫
+ovary	卵巢
+testis	睾丸
+placenta	胎盘
+cell	细胞
+cell membrane	细胞膜
+plasma membrane	质膜
+nucleus	细胞核
+nucleolus	核仁
+mitochondrion	线粒体
+mitochondria	线粒体
+chloroplast	叶绿体
+ribosome	核糖体
+endoplasmic reticulum	内质网
+golgi apparatus	高尔基体
+lysosome	溶酶体
+peroxisome	过氧化物酶体
+vacuole	液泡
+vesicle	囊泡
+cytoskeleton	细胞骨架
+microtubule	微管
+centrosome	中心体
+centriole	中心粒
+chromosome	染色体
+chromatin	染色质
+nucleosome	核小体
+plasmid	质粒
+bacterium	细菌
+bacteria	细菌
+bacterial cell	细菌细胞
+fungus	真菌
+fungi	真菌
+yeast	酵母
+virus	病毒
+bacteriophage	噬菌体
+viral particle	病毒颗粒
+parasite	寄生虫
+helminth	蠕虫
+protozoan	原生动物
+amoeba	变形虫
+paramecium	草履虫
+nematode	线虫
+worm	蠕虫
+insect	昆虫
+fly	果蝇
+mosquito	蚊
+bee	蜜蜂
+butterfly	蝴蝶
+spider	蜘蛛
+crustacean	甲壳动物
+fish	鱼
+zebrafish	斑马鱼
+frog	蛙
+mouse	小鼠
+rat	大鼠
+rabbit	兔
+cat	猫
+dog	犬
+primate	灵长类
+embryo	胚胎
+zygote	合子
+oocyte	卵母细胞
+sperm	精子
+stem cell	干细胞
+embryonic stem cell	胚胎干细胞
+organoid	类器官
+blastocyst	囊胚
+plant	植物
+leaf	叶
+root	根
+flower	花
+pollen	花粉
+seed	种子
+stoma	气孔
+guard cell	保卫细胞
+xylem	木质部
+phloem	韧皮部
+root hair	根毛
+plant cell	植物细胞
+algae	藻类
+moss	苔藓
+fungal cell	真菌细胞
+amino acid	氨基酸
+protein	蛋白质
+peptide	肽
+enzyme	酶
+receptor	受体
+ion channel	离子通道
+membrane channel	膜通道
+transporter	转运蛋白
+antibody structure	抗体结构
+collagen	胶原蛋白
+actin	肌动蛋白
+myosin	肌球蛋白
+hemoglobin	血红蛋白
+insulin	胰岛素
+hormone	激素
+lipid	脂质
+phospholipid	磷脂
+carbohydrate	碳水化合物
+sugar	糖
+nucleotide	核苷酸
+nucleic acid	核酸
+dna	DNA
+rna	RNA
+mrna	信使RNA
+trna	转运RNA
+ribosomal rna	核糖体RNA
+double helix	双螺旋
+base pair	碱基对
+chromosome pair	染色体对
+gene	基因
+promoter	启动子
+exon	外显子
+intron	内含子
+protein domain	蛋白结构域
+cell culture	细胞培养
+culture flask	培养瓶
+petri dish	培养皿
+well plate	孔板
+microplate	微孔板
+pipette	移液器
+micropipette	微量移液器
+pipette tip	移液器吸头
+test tube	试管
+centrifuge tube	离心管
+falcon tube	离心管
+conical tube	锥形离心管
+vial	样品瓶
+beaker	烧杯
+flask	烧瓶
+measuring cylinder	量筒
+graduated cylinder	量筒
+funnel	漏斗
+syringe	注射器
+needle	针
+scalpel	手术刀
+forceps	镊子
+scissors	剪刀
+microscope	显微镜
+light microscope	光学显微镜
+electron microscope	电子显微镜
+confocal microscope	共聚焦显微镜
+slide	载玻片
+coverslip	盖玻片
+objective lens	物镜
+lens	透镜
+camera	相机
+sensor	传感器
+detector	探测器
+spectrometer	光谱仪
+sequencer	测序仪
+centrifuge	离心机
+incubator	培养箱
+shaker	振荡器
+thermometer	温度计
+balance	天平
+computer	计算机
+monitor	显示器
+keyboard	键盘
+hard drive	硬盘
+microchip	微芯片
+nanoparticle	纳米颗粒
+hydrogel	水凝胶
+extracellular matrix	细胞外基质
+basement membrane	基底膜
+cell junction	细胞连接
+tight junction	紧密连接
+gap junction	缝隙连接
+adherens junction	黏着连接
+

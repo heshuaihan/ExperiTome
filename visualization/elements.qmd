@@ -1,7 +1,7 @@
 ---
 title: "科研矢量素材库"
 subtitle: "ExperiVisualization"
-description: "搜索线虫、神经元、细胞器和实验仪器的开放 SVG 素材，核对来源与许可，下载或加入科研拼图。"
+description: "按学科与来源浏览生命科学开放图形，下载原始 SVG 或在画布中组合。"
 body-classes: "element-library"
 toc: false
 format:
@@ -16,8 +16,9 @@ format:
 ```{=html}
 <div class="el-library" id="el-library">
   <div class="el-controls" role="search" aria-label="筛选科研素材">
-    <label>搜索素材<input id="el-query" type="search" placeholder="例如：线虫、移液器、mitochondria" autocomplete="off"></label>
+    <label>搜索素材<input id="el-query" type="search" placeholder="例如：气孔、抗体、nephron" autocomplete="off"></label>
     <label>按类别<select id="el-category"><option value="">所有类别</option></select></label>
+    <label>按来源<select id="el-source-filter"><option value="">全部来源</option><option value="ExperiVisualization">项目原创</option><option value="Bioicons">Bioicons</option></select></label>
     <label>按许可<select id="el-license"><option value="">所有许可</option></select></label>
   </div>
   <div class="el-results"><p id="el-count" role="status">正在读取素材目录…</p><button id="el-reset" type="button" hidden>重置筛选</button></div>
@@ -31,14 +32,19 @@ format:
       <div class="el-large"><img id="el-preview" alt=""></div>
       <div class="el-detail-body">
         <p class="el-sub" id="el-type"></p><h2 id="el-title"></h2><p id="el-original" lang="en"></p>
-        <dl><dt>原作者</dt><dd><a id="el-author" target="_blank" rel="noopener noreferrer"></a></dd><dt>许可</dt><dd><a id="el-terms" target="_blank" rel="noopener noreferrer"></a></dd><dt>来源</dt><dd><a id="el-source" target="_blank" rel="noopener noreferrer">Bioicons 原始文件 ↗</a></dd></dl>
+        <dl><dt>原作者</dt><dd><a id="el-author" target="_blank" rel="noopener noreferrer"></a></dd><dt>许可</dt><dd><a id="el-terms" target="_blank" rel="noopener noreferrer"></a></dd><dt>来源</dt><dd><a id="el-source" target="_blank" rel="noopener noreferrer"></a></dd></dl>
         <p id="el-usage"></p>
-        <div class="el-actions"><a id="el-compose" class="el-primary">加入画布</a><a id="el-download" download>下载 SVG</a><button type="button" id="el-copy">复制署名</button></div>
+        <div class="el-actions"><a id="el-compose" class="el-primary">加入画布</a><a id="el-download" download>下载 SVG</a><a id="el-license-download" download hidden>下载许可文本</a><button type="button" id="el-copy">复制署名</button></div>
         <p id="el-feedback" role="status"></p>
         <textarea id="el-credit" aria-label="素材署名文本" readonly hidden></textarea>
       </div>
     </div>
   </dialog>
+  <details class="el-citation"><summary>论文图怎么引用？</summary>
+    <p>使用本站图形时，点「复制署名」即可取得该素材的作者、来源和许可。在画布里可一次复制整张图使用的素材署名。修改过的 CC BY 图注明改动，改编 CC BY-SA 图还应核对相同方式共享条款。</p>
+    <p>如果你在 BioRender 用其图标制作论文成图，请按账号的发表许可导出，复制该图专属引用和链接，放进图注或参考文献。BioRender 条款限制把单个图标提取后供他人下载复用。<a href="https://help.biorender.com/hc/en-gb/articles/17605511350685-How-to-cite-your-BioRender-figure">官方引用说明</a> · <a href="https://www.biorender.com/individual-terms">使用条款</a> · <a href="https://www.biorender.com/library">BioRender 图库</a></p>
+    <p><a href="../assets/scientific-elements/coverage.json" download>下载 Bioicons 完整覆盖清单</a></p>
+  </details>
 </div>
 <script src="../assets/scientific-elements/catalog.js" defer></script>
 <script src="../assets/scientific-elements/library.js" defer></script>
@@ -46,6 +52,6 @@ format:
 
 ## 来源与使用
 
-素材来自 Bioicons。每张原图保留作者发布的 SVG，点击缩略图可查看作者、具体许可和原始文件，也可将素材加入画布。使用 CC BY 素材请保留署名、来源和许可链接，并注明自己作过的修改。CC0 素材可自由使用，页面也提供来源记录。
+ExperiVisualization 原创 SVG 与画布代码采用 MIT 许可。Bioicons 图形逐项标注作者、上游来源、许可与静态化修改。目录同时支持项目原创、开放原图及相应的可编辑模板。
 
-[查看 Bioicons 项目](https://github.com/duerrsimon/bioicons/tree/30f1dd71314bf99d22668318769e5f91834660ee) · [下载全部署名](../assets/scientific-elements/NOTICE.txt){download="bioicons-credits.txt"} · [下载来源与校验清单](../assets/scientific-elements/catalog.json){download="bioicons-catalog.json"}
+[查看 Bioicons 项目](https://github.com/duerrsimon/bioicons/tree/30f1dd71314bf99d22668318769e5f91834660ee) · [下载全部署名](../assets/scientific-elements/NOTICE.txt){download="figure-credits.txt"} · [下载来源与校验清单](../assets/scientific-elements/catalog.json){download="figure-catalog.json"}

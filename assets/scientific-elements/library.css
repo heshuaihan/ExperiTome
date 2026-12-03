@@ -8,7 +8,7 @@
   margin: 1.7rem 0 2.4rem;
 }
 .el-library [hidden] { display: none !important; }
-.el-controls { display: grid; grid-template-columns: minmax(12rem, 2fr) 1fr 1fr; gap: .9rem; align-items: end; }
+.el-controls { display: grid; grid-template-columns: minmax(12rem, 2fr) 1fr 1fr 1fr; gap: .9rem; align-items: end; }
 .el-controls label { display: grid; gap: .3rem; color: var(--el-ink); font-weight: 650; }
 .el-controls :is(input, select) { box-sizing: border-box; width: 100%; min-width: 0; padding: .52rem .65rem; border: 1px solid #b9aab0; border-radius: .36rem; color: var(--el-ink); background: #fff; font: inherit; font-weight: 400; }
 .el-results, .el-pages, .el-actions, .el-dialog-top { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }

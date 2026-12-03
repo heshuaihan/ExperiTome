@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>线粒体与内膜嵴 · Mitochondrion cristae section</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="outer-membrane"><path d="M18 76Q10 53 38 37C60 22 93 23 106 43Q123 67 93 88C70 104 31 107 18 76Z" fill="#f4c5af" stroke="#2c5360" stroke-width="2.4"/></g>
+  <g id="inner-membrane"><path d="M26 72Q19 57 38 44Q46 37 50 39L48 56Q48 64 53 59L62 35Q69 31 76 34L66 58Q63 66 69 61L84 36Q91 33 96 41L83 65Q80 73 88 67L103 49Q112 69 90 82Q82 88 79 87L83 74Q84 66 78 73L66 93Q56 96 52 92L61 76Q64 68 58 73L43 91Q31 87 26 72Z" fill="#f7dbad" stroke="#a26358" stroke-width="2.4"/></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>野外采水瓶</title>
+  <desc>ExperiVisualization · Copyright 2026 Shuaihan He · SPDX-License-Identifier: MIT</desc>
+<metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="bottle" fill="#edf7f7" stroke="#365d68" stroke-width="3"><path d="M48 26H78V36Q91 42 91 54V103Q91 110 84 110H42Q35 110 35 103V54Q35 42 48 36Z"/></g>
+  <g id="water" fill="#77c6cb"><path d="M38 66Q52 58 64 65T88 65V103Q88 107 83 107H43Q38 107 38 103Z"/></g>
+  <g id="cap" fill="#517478" stroke="#365d68" stroke-width="2"><rect x="45" y="14" width="36" height="15" rx="3"/><path d="M51 17v9m7-9v9m7-9v9m7-9v9" stroke="#c2dad7"/></g>
+  <g id="label"><rect x="45" y="71" width="36" height="20" rx="2" fill="#fffaf0"/><path d="M51 78h23m-23 6h15" stroke="#99a6a1" stroke-width="2"/></g>
+</svg>

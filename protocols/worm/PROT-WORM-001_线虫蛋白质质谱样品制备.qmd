@@ -5,30 +5,40 @@ description: "线虫总蛋白提取、清理、消化与质谱制样。"
 status: "草案"
 version: "0.3"
 last_reviewed: "2026-10-18"
+presentation_updated: "2026-12-03"
 order: 1
+format:
+  html:
+    css: ../../assets/protocol-builder/route.css
 ---
 
 [← 全部实验路线](../index.qmd)
 
 ## 样品分流
 
-| 手头样品或目标 | 从这里进入 |
-|---|---|
-| 从虫体做不富集的总蛋白组 | 依下表从收虫开始。 |
-| 需要 ¹⁵N 代谢标记或重标参照 | 先做[¹⁵N 线虫标记与质控](isotope-15n.qmd)。记录混合发生在虫体、蛋白或肽段哪一级，按验证过的设计汇入相应阶段。 |
-| 已有裂解液、蛋白沉淀或肽段 | 走[按样品状态查步骤](../preparation.qmd)，不必重做上游。 |
-| 目标是富集生物素化蛋白 | 另走[TurboID 富集质谱路线](../turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd)。 |
+::: {.pb-choice-grid}
+
+- [从虫体开始做总蛋白组](#prep-steps) [从收虫进入下方六步制样流程。]{.pb-choice-detail}
+- [需要 ¹⁵N 代谢标记或重标参照](isotope-15n.qmd) [先做标记与质控，记录在虫体、蛋白或肽段哪一级混合，再按已验证的设计汇入。]{.pb-choice-detail}
+- [已有裂解液、蛋白沉淀或肽段](../preparation.qmd) [按当前样品状态直接选定量、复溶、消化或脱盐步骤。]{.pb-choice-detail}
+- [富集生物素化蛋白](../turboid/PROT-TURBOID-001_TurboID链霉亲和素富集质谱.qmd) [进入 TurboID 标记与亲和富集质谱路线。]{.pb-choice-detail}
+
+:::
 
 ## 制样顺序
 
-| 顺序 | 操作 | 交接要点 |
-|---|---|---|
-| 1 | [线虫收集与裂解](../modules/MOD-WORM-001_线虫收集与裂解.qmd) | 取得澄清裂解液。 |
-| 2 | [BCA 蛋白定量](../modules/MOD-PROT-001_蛋白定量与留样.qmd) | 取独立小份；剩余原样按用途分装。 |
-| 3 | [蛋白沉淀与复溶](../modules/MOD-PROT-002_蛋白沉淀.qmd) | 记录复溶总体积；在还原/烷基化前取小份 BCA，并更新剩余量。 |
-| 4 | [还原、烷基化与消化](../modules/MOD-PROT-003_胰酶消化.qmd) | 按剩余蛋白质量加酶，写明尿素条件、温度、时间和酸化后 pH。 |
-| 5 | [C18 脱盐](../modules/MOD-PROT-004_C18-StageTip脱盐.qmd) | 按肽段量分柱，抽干后复溶；提前预算定量耗样量。 |
-| 6 | [肽段定量与上样](../modules/MOD-PROT-005_肽段定量与上样.qmd) | 由浓度与目标质量计算进样体积。 |
+::: {#prep-steps .pb-route-flow}
+
+1. [线虫收集与裂解](../modules/MOD-WORM-001_线虫收集与裂解.qmd) [取得澄清裂解液。]{.pb-choice-detail}
+2. [BCA 蛋白定量](../modules/MOD-PROT-001_蛋白定量与留样.qmd) [取独立小份测定，剩余原样按用途分装。]{.pb-choice-detail}
+3. [蛋白沉淀与复溶](../modules/MOD-PROT-002_蛋白沉淀.qmd) [记录复溶总体积，在还原或烷基化前取小份做 BCA，并更新剩余量。]{.pb-choice-detail}
+4. [还原、烷基化与消化](../modules/MOD-PROT-003_胰酶消化.qmd) [按剩余蛋白质量加酶，写明尿素条件、温度、时间和酸化后 pH。]{.pb-choice-detail}
+5. [C18 脱盐](../modules/MOD-PROT-004_C18-StageTip脱盐.qmd) [按肽段量分柱，抽干后复溶，提前预算定量耗样量。]{.pb-choice-detail}
+6. [肽段定量与上样](../modules/MOD-PROT-005_肽段定量与上样.qmd) [由浓度与目标质量计算进样体积。]{.pb-choice-detail}
+
+:::
+
+[用这六步搭建自己的流程](../routes/builder.html?route=proteomics)
 
 ## 样品预算
 

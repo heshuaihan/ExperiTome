@@ -9,7 +9,7 @@ body-classes: "library-home protocol-home"
 
 按实验方向选择路线。每条路线说明样品从哪一步进入、何时分支，以及完成后交付什么。
 
-[提交实验方法](submit.qmd){.btn .btn-primary}　[下载方法模板](#protocol-template)
+[搭建我的实验流程](routes/builder.qmd){.btn .btn-primary}　[提交实验方法](submit.qmd)　[下载方法模板](#protocol-template)
 
 ::::: {.route-grid .protocol-route-library}
 :::: {.route-card .protocol-category}

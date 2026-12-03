@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>毛细血管横切面</title>
+  <desc>ExperiVisualization · Copyright 2026 Shuaihan He · SPDX-License-Identifier: MIT</desc>
+<metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="vessel-wall" fill="#f5c9bc" stroke="#a96660" stroke-width="2.8"><ellipse cx="64" cy="65" rx="46" ry="37"/><ellipse cx="64" cy="65" rx="37" ry="28" fill="#fff5ed"/></g>
+  <g id="endothelial-nuclei" fill="#a96e83"><ellipse cx="26" cy="51" rx="4" ry="8" transform="rotate(38 26 51)"/><ellipse cx="99" cy="82" rx="4" ry="8" transform="rotate(47 99 82)"/></g>
+  <g id="erythrocytes" fill="#da786b" stroke="#a65154" stroke-width="2"><ellipse cx="55" cy="60" rx="13" ry="8" transform="rotate(-22 55 60)"/><ellipse cx="78" cy="73" rx="10" ry="7" transform="rotate(24 78 73)"/></g>
+  <g id="central-pallor" fill="#efada0"><ellipse cx="55" cy="60" rx="5" ry="3"/><ellipse cx="78" cy="73" rx="4" ry="2.5"/></g>
+</svg>

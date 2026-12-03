@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>水通道蛋白示意 · Membrane water channel schematic</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="bilayer"><path d="M10 48H118V82H10Z" fill="#e8dbad" stroke="none" stroke-width="2.4"/><ellipse cx="11" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="19.8" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="28.6" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="37.400000000000006" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="46.2" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="55" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="63.800000000000004" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="72.60000000000001" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="81.4" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="90.2" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="99" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="107.80000000000001" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="116.60000000000001" cy="48" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="11" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="19.8" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="28.6" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="37.400000000000006" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="46.2" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="55" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="63.800000000000004" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="72.60000000000001" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="81.4" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="90.2" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="99" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="107.80000000000001" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/><ellipse cx="116.60000000000001" cy="82" rx="4" ry="4" fill="#a9d4d6" stroke="#617f89" stroke-width="1"/></g>
+  <g id="channel"><path d="M44 36Q58 39 60 51L57 67Q61 80 56 92Q46 98 42 87L46 65Q40 46 44 36Z" fill="#b0a0c9" stroke="#2c5360" stroke-width="2.4"/><path d="M84 36Q70 39 68 51L71 67Q67 80 72 92Q82 98 86 87L82 65Q88 46 84 36Z" fill="#b0a0c9" stroke="#2c5360" stroke-width="2.4"/></g>
+  <g id="water"><ellipse cx="62" cy="25" rx="4" ry="4" fill="#659fba" stroke="none" stroke-width="2"/><ellipse cx="65" cy="61" rx="3" ry="3" fill="#659fba" stroke="none" stroke-width="2"/><ellipse cx="66" cy="103" rx="4" ry="4" fill="#659fba" stroke="none" stroke-width="2"/></g>
+</svg>

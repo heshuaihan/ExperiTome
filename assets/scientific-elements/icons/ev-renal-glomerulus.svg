@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>肾小球与肾小囊 · Glomerulus and Bowman capsule</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="capsule"><path d="M47 32Q77 14 96 41Q115 68 88 87Q76 96 88 103L99 109 94 116Q72 111 72 96Q68 93 58 94Q29 92 27 66Q24 45 43 35" fill="#fcf1d7" stroke="#2c5360" stroke-width="2.4"/></g>
+  <g id="capillary-tuft"><path d="M16 42Q38 37 47 48C60 64 35 76 44 82C57 90 76 61 63 51C48 40 45 72 57 76C75 89 90 58 81 48C70 35 57 60 69 64Q81 69 90 54" fill="none" stroke="#ab6264" stroke-width="7"/><path d="M17 42Q35 38 45 46" fill="none" stroke="#d78272" stroke-width="6"/><path d="M81 46Q75 31 51 27L24 24" fill="none" stroke="#a85164" stroke-width="5"/></g>
+</svg>

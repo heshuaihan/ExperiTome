@@ -1,0 +1,62 @@
+---
+title: "搭建我的实验流程"
+subtitle: "ExperiProtocol"
+description: "从不同路线选取步骤、核对样品交接，保存并重开自己的流程草稿。"
+toc: false
+format:
+  html:
+    css: ../../assets/protocol-builder/builder.css
+    grid:
+      body-width: 1150px
+---
+
+[返回实验路线](../index.qmd)
+
+从方法库点选或拖入步骤，按手头样品调整顺序。这里保存的是个人流程草稿，各步骤的适用条件、验证状态和实验参数见链接的方法原文。
+
+```{=html}
+<div id="protocol-builder" class="protocol-builder" hidden>
+  <div class="pb-bar">
+    <label>起始路线<select id="pb-preset"></select></label>
+    <button type="button" id="pb-load">载入路线</button>
+    <button type="button" id="pb-open">打开草稿文件</button>
+    <input type="file" accept=".json,application/json" id="pb-file" hidden>
+  </div>
+  <div class="pb-columns">
+    <section class="pb-library" aria-label="方法卡片库">
+      <h2>方法卡片</h2>
+      <label>查找步骤<input id="pb-search" type="search" placeholder="如：裂解、成像、BCA"></label>
+      <label>实验方向<select id="pb-group"><option value="">全部方向</option></select></label>
+      <div id="pb-found" class="pb-count" role="status"></div>
+      <div id="pb-cards" class="pb-cards"></div>
+      <details class="pb-custom">
+        <summary>添加自己写的步骤</summary>
+        <form id="pb-custom-form">
+          <label>步骤名称<input name="title" required maxlength="160"></label>
+          <label>需要什么样品或资料<input name="input" required maxlength="500"></label>
+          <label>完成后交付什么<input name="output" required maxlength="500"></label>
+          <button type="submit">加入流程</button>
+        </form>
+      </details>
+    </section>
+    <section class="pb-plan" aria-label="我的实验流程">
+      <div class="pb-title-row"><label>流程名称<input id="pb-title" maxlength="160" placeholder="为这份流程命名"></label>
+      <button type="button" id="pb-undo" disabled>撤销编辑</button></div>
+      <h2 id="pb-order">步骤顺序</h2>
+      <p class="pb-hint">从上往下核对每一步的输入、输出。可拖动卡片，也可用「上移」「下移」排序。</p>
+      <div id="pb-drop">
+        <p id="pb-empty">点击方法卡片的「添加」，或将它拖到这里。</p>
+        <ol id="pb-steps" aria-labelledby="pb-order"></ol>
+      </div>
+      <div class="pb-actions">
+        <button type="button" id="pb-save" class="pb-primary">保存草稿 JSON</button>
+        <button type="button" id="pb-text">导出流程文本</button>
+      </div>
+      <p class="pb-hint">当前标签页会暂存编辑。保存 JSON 后可带到其他设备继续编辑。</p>
+    </section>
+  </div>
+  <p id="pb-status" role="status" aria-live="polite"></p>
+</div>
+<noscript>流程编辑器需要 JavaScript。仍可通过上方的实验路线目录查阅各个方法。</noscript>
+<script src="../../assets/protocol-builder/builder.js" defer></script>
+```

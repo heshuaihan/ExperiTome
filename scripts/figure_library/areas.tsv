@@ -1,0 +1,38 @@
+upstream	category	tags
+Amino-Acids	氨基酸与生物化学	氨基酸 amino acid amino acids
+Animals	模式动物与胚胎	动物 animal animals 动物学
+Blood_Immunology	免疫与血液	血液 blood 免疫 immunity immune
+Cell_culture	细胞培养与细胞系	细胞培养 cell culture 培养细胞
+Cell_lines	细胞培养与细胞系	细胞系 cell line cell lines
+Cell_membrane	细胞膜与囊泡	细胞膜 membrane 膜 囊泡 vesicle
+Cell_types	细胞与细胞器	细胞类型 cell type cell types
+Chemistry	分子结构与化学	化学 chemistry 化合物 molecule
+Chemo-_and_Bioinformatics	计算与生物信息	生物信息 bioinformatics 化学信息 cheminformatics
+Computer_hardware	计算与生物信息	计算机 computer hardware 硬件 工作站
+Epigenetics	基因组与表观遗传	表观遗传 epigenetics 染色质 chromatin 甲基化
+Extracellular_matrix	组织学与细胞连接	细胞外基质 extracellular matrix ECM 基底膜
+General_items	日常物品与环境	用品 objects 环境 environment
+Genetics	基因组与表观遗传	遗传学 genetics 基因 gene 遗传
+Genomics	基因组与表观遗传	基因组 genomics genome 测序
+Human_physiology	人体与器官	人体生理 human physiology 生理学
+Imaging	成像与分析仪器	成像 imaging 显微 microscopy
+Intracellular_components	细胞与细胞器	细胞内 intracellular 细胞器 organelle
+Lab_apparatus	取样与实验耗材	实验器材 laboratory apparatus labware
+Machine_Learning	计算与生物信息	机器学习 machine learning AI 人工智能
+Microbiology	微生物与真菌	微生物 microbiology bacteria bacterium 细菌
+Molecular_Biology	核酸与蛋白	分子生物学 molecular biology DNA RNA 蛋白
+Molecular_modelling	分子结构与化学	分子建模 molecular modelling molecular modeling 结构预测
+Nanotechnology	软物质与纳米材料	纳米技术 nanotechnology 纳米材料 nanoparticle
+Neuroscience	神经与组织	神经科学 neuroscience 神经元 neuron 脑 brain
+Nucleic_acids	核酸与蛋白	核酸 nucleic acid DNA RNA 寡核苷酸
+Oncology	临床与病理示意	肿瘤 oncology cancer 癌症
+Parasites	寄生生物	寄生虫 parasite parasites 寄生生物
+People-Other	人物与活动	人物 people person 人员
+Peptides	核酸与蛋白	肽 peptide peptides 多肽
+Plants_Algae	植物与藻类	植物 plant algae 藻类
+Procedures	实验操作示意	实验流程 procedure procedures 流程
+Receptors_channels	细胞膜与囊泡	受体 receptor channels 通道 离子通道
+Safety_symbols	实验室安全标识	安全标志 safety symbols 危险标识
+Scientific_graphs	数据与科学符号	科学图 scientific graphs chart graph 图表
+Tissues	组织学与细胞连接	组织 tissue tissues 组织学 histology
+Viruses	病毒形态	病毒 virus viruses 病毒学

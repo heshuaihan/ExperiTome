@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>土壤剖面层次 · Soil horizons</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="horizons"><path d="M18 34Q44 27 73 33Q95 35 110 30V101H18Z" fill="#c9a77c" stroke="#2c5360" stroke-width="2.4"/><path d="M19 35Q45 28 73 34Q96 36 109 31V51Q89 57 64 50T19 53Z" fill="#806149" stroke="none" stroke-width="2.4"/><path d="M19 70Q42 64 67 71T109 67V80Q83 87 58 79T19 84Z" fill="#af865d" stroke="none" stroke-width="2.4"/></g>
+  <g id="surface"><path d="M18 33Q42 27 72 33T109 30" fill="none" stroke="#73ac89" stroke-width="4"/><path d="M32 31q-1-9-6-14m7 14q2-12 9-15m38 16q-1-9-5-13m6 12 7-12" fill="none" stroke="#679775" stroke-width="2"/></g>
+  <g id="roots"><path d="M37 34q-2 15 5 25m-5-16-7 6m48-14-4 17 5 9" fill="none" stroke="#dfc398" stroke-width="1.8"/></g>
+</svg>

@@ -1,0 +1,50 @@
+---
+title: "BCA 蛋白浓度计算器"
+description: "用本板空白、BSA 标准和样品的 562 nm 吸光度拟合标准曲线，逐孔检查范围，回算预稀释前的蛋白浓度。"
+toc: false
+format:
+  html:
+    css: ../assets/bca-calculator/bca.css
+---
+
+[实验小工具](index.qmd) · [BCA 蛋白定量方法](../protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd#step-7) · [蛋白上样量计算](loading.qmd)
+
+~~~{=html}
+<div class="bca-tool" id="bca-tool">
+  <p>在浏览器里粘贴本板的 562 nm 原始读数，得到标准曲线、逐孔检查和原样浓度。读数在当前页面处理。</p>
+  <noscript>启用 JavaScript 后即可计算。</noscript>
+  <div class="bca-controls">
+    <label>本批加样体系<select id="bca-volume"><option value="25">25 µL 样品 + 200 µL 工作液</option><option value="10">10 µL 样品 + 200 µL 工作液</option></select></label>
+    <label>拟合模型<select id="bca-model"><option value="linear">线性 · 由浓度拟合净吸光度</option><option value="quadratic">二次 · 由浓度拟合净吸光度</option><option value="inverse">历史 Excel · 由净吸光度拟合浓度</option></select></label>
+  </div>
+  <details class="bca-plate">
+    <summary>从 96 孔板读数按孔号取值</summary>
+    <p>可粘贴 8 行 × 12 列的读数矩阵，或含行标 A–H 的 562 nm 酶标仪导出。保留空孔和分隔符。下方标准与样品的读数列可直接写 A1、A2 等孔号。</p>
+    <label>板阵列或原始 CSV<textarea id="bca-plate" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+  </details>
+  <div class="bca-inputs">
+    <label>空白与标准 <span>首列填 BSA 浓度（µg/mL），之后每列为一个复孔。空白浓度填 0。</span>
+      <textarea id="bca-standards" rows="9" spellcheck="false" autocomplete="off" placeholder="0&#9;A1&#9;A2&#10;125&#9;B1&#9;B2&#10;250&#9;C1&#9;C2"></textarea></label>
+    <label>待测样品 <span>每行填写样品名、预稀释倍数 D、至少两个复孔。D 为加入工作液前的倍数。</span>
+      <textarea id="bca-samples" rows="9" spellcheck="false" autocomplete="off" placeholder="样品 1&#9;5&#9;0.451&#9;0.449&#10;样品 2&#9;10&#9;A5&#9;A6"></textarea></label>
+  </div>
+  <p class="bca-note">从表格复制时用制表符分列，也可输入英文逗号分隔值。每个浓度写一行，至少两个不同的非零浓度；使用哪几个标准就填哪几个。空白、标品和样品均按本方法使用复孔。</p>
+  <div class="bca-actions"><button type="button" id="bca-run">计算浓度</button><button type="button" id="bca-example">载入合成示例</button></div>
+  <p id="bca-status" role="status" aria-live="polite" data-motion-result></p>
+  <section id="bca-results" hidden>
+    <h2>标准曲线</h2>
+    <div class="bca-curve"><div id="bca-chart"></div><div><p id="bca-equation"></p><p id="bca-range"></p><p id="bca-diagnostics"></p></div></div>
+    <details><summary>查看标准点与残差</summary><div class="bca-scroll" tabindex="0"><table><thead id="bca-fit-head"></thead><tbody id="bca-fit-body"></tbody></table></div></details>
+    <h2>原样浓度</h2>
+    <div class="bca-scroll" tabindex="0"><table><thead id="bca-result-head"></thead><tbody id="bca-result-body"></tbody></table></div>
+    <details><summary>查看逐孔读数与回算</summary><div class="bca-scroll" tabindex="0"><table><thead id="bca-well-head"></thead><tbody id="bca-well-body"></tbody></table></div></details>
+    <div class="bca-actions"><button type="button" id="bca-copy">复制结果表</button><button type="button" id="bca-download">下载完整 TSV</button></div>
+    <p id="bca-feedback" role="status"></p><textarea id="bca-fallback" aria-label="手动复制结果表" rows="4" readonly hidden></textarea>
+  </section>
+</div>
+<script src="../assets/bca-calculator/bca.js" defer></script>
+~~~
+
+每个浓度水平按平均净吸光度、等权参与拟合，扣空白后零浓度点也参与，保留拟合截距。样品逐孔回算，再计算复孔平均值与样本标准差。有效定量区间取本批非零标品与所选体系工作范围的交集。任一复孔超范围时保留该孔状态，待重测后再报告该样品的浓度。R² 和复孔 CV 供检查，不自动判定实验合格。
+
+例如稀释后为 500 µg/mL，预稀释 5 倍，原样浓度为 2.5 µg/µL（同数值 mg/mL）。历史 Excel 模型适用于复核以吸光度为自变量的线性趋势线；旧表若手工录入舍入后的系数，末位可能有差别。[BCA 方法与换算](../protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd#step-8) · [Pierce A55865 使用指南](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029423-BCAProteinWithDIlutionFreeBSA-UG.pdf)

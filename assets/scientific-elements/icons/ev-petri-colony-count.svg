@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>菌落计数平皿</title>
+  <desc>ExperiVisualization · Copyright 2026 Shuaihan He · SPDX-License-Identifier: MIT</desc>
+<metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="dish" stroke="#587d85"><ellipse cx="64" cy="67" rx="48" ry="40" stroke-width="2.8" fill="#cee1de"/><ellipse cx="64" cy="61" rx="47" ry="38" stroke-width="2.2" fill="#eff2d7"/><ellipse cx="64" cy="61" rx="41" ry="32" stroke-width="1.3" fill="#e8e8b9"/></g>
+  <g id="colonies" fill="#d0a167" stroke="#a17a51" stroke-width="1"><circle cx="42" cy="53" r="4"/><circle cx="58" cy="40" r="2.8"/><circle cx="73" cy="53" r="4.3"/><circle cx="89" cy="60" r="2.4"/><circle cx="63" cy="72" r="3.2"/><circle cx="38" cy="67" r="2.2"/><circle cx="78" cy="78" r="3.5"/><circle cx="51" cy="79" r="2.2"/></g>
+</svg>

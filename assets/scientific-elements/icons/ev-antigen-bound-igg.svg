@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+  <title>IgG 结合抗原 · Antigen bound IgG</title>
+  <desc>分层结构示意 · ExperiVisualization · SPDX-License-Identifier: MIT</desc>
+  <metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="heavy-chains"><path d="M60 102V77Q60 71 55 66L26 37" fill="none" stroke="#2c5360" stroke-width="12"/><path d="M60 102V77Q60 71 55 66L26 37" fill="none" stroke="#4f99a7" stroke-width="9"/><path d="M69 102V77Q69 71 74 66L103 37" fill="none" stroke="#2c5360" stroke-width="12"/><path d="M69 102V77Q69 71 74 66L103 37" fill="none" stroke="#4f99a7" stroke-width="9"/></g>
+  <g id="light-chains"><path d="M20 46 45 71" fill="none" stroke="#2c5360" stroke-width="10"/><path d="M20 46 45 71" fill="none" stroke="#e7b36a" stroke-width="7"/><path d="M109 46 84 71" fill="none" stroke="#2c5360" stroke-width="10"/><path d="M109 46 84 71" fill="none" stroke="#e7b36a" stroke-width="7"/></g>
+  <g id="hinge"><path d="M61 81h7m-7 6h7" fill="none" stroke="#a86a48" stroke-width="2.8"/></g>
+  <g id="antigen"><path d="M12 22Q10 12 21 12Q27 8 31 16Q42 16 40 25Q43 31 35 34L29 31L23 39Q11 39 13 30Q7 28 12 22Z" fill="#b0a0c9" stroke="#2c5360" stroke-width="2.4"/><ellipse cx="22" cy="22" rx="4" ry="2" fill="#e5dcee" stroke="none" stroke-width="2.2"/></g>
+</svg>

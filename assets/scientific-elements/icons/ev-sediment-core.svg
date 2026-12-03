@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>沉积物柱芯</title>
+  <desc>ExperiVisualization · Copyright 2026 Shuaihan He · SPDX-License-Identifier: MIT</desc>
+<metadata><![CDATA[MIT License
+
+Copyright (c) 2026 Shuaihan He
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.]]></metadata>
+  <g id="tube" fill="#f1f6f4" stroke="#315665" stroke-width="2.7"><path d="M45 14Q61 6 80 14V107Q65 120 45 107Z"/></g>
+  <g id="strata"><path fill="#d69d68" d="M48 52Q60 48 77 52V106Q62 116 48 106Z"/><path fill="#997457" d="M48 68Q66 76 77 65V78Q58 86 48 80Z"/><path fill="#785b51" d="M48 94Q63 96 77 87V106Q62 115 48 106Z"/><path fill="#9dcfc7" d="M48 29Q65 25 77 29V52Q62 49 48 52Z"/></g>
+  <g id="glass" fill="none" stroke="#738f94" stroke-width="2"><ellipse cx="62.5" cy="14" rx="17.5" ry="4"/><path d="M52 23V102M85 33h9m-9 18h6m-6 18h9m-9 18h6"/></g>
+</svg>

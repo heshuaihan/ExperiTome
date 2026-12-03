@@ -1,0 +1,46 @@
+id	name	originalName	category	tags
+ev-field-quadrat	野外调查样方	Field survey quadrat	生态与生物多样性	生态 采样 样方 quadrat field survey
+ev-sediment-core	沉积物柱芯	Sediment core	生态与生物多样性	地学 河流 湖泊 沉积 采样 环境 sediment stratigraphy
+ev-freshwater-sampler	野外采水瓶	Field water sample bottle	生态与生物多样性	生态 湖泊 水样 环境 采样 freshwater ecology water
+ev-leaf-stoma	气孔与保卫细胞	Stoma and guard cells	植物与藻类	植物 表皮 气孔 保卫细胞 stoma stomata guard cell leaf epidermis
+ev-chloroplast-section	叶绿体剖面	Chloroplast section	植物与藻类	植物 光合作用 基粒 类囊体 叶绿体 chloroplast photosynthesis thylakoids
+ev-capillary-section	毛细血管横切面	Capillary cross section	人体与器官	解剖 毛细血管 血管 内皮 血液 anatomy capillary endothelium
+ev-cuboidal-epithelium	单层立方上皮	Simple cuboidal epithelium	人体与器官	组织学 组织 上皮 基底膜 epithelium tissue histology
+ev-petri-colony-count	菌落计数平皿	Colony counting plate	微生物与真菌	菌落 平板 培养皿 计数 microbiology colonies plate
+ev-optical-cuvette	比色皿	Optical cuvette	成像与分析仪器	光谱 吸光度 比色皿 optics spectrophotometry cuvette
+ev-igg-monomer	IgG 抗体	IgG antibody monomer	免疫与血液	抗体 免疫球蛋白 antibody immunoglobulin immunology heavy light chain
+ev-fab-fragment	Fab 抗原结合片段	Antigen binding Fab fragment	免疫与血液	抗体 Fab antigen binding fragment immunology
+ev-fc-fragment	Fc 恒定区片段	Fc constant fragment	免疫与血液	抗体 Fc constant heavy chains immunology
+ev-antigen-bound-igg	IgG 结合抗原	Antigen bound IgG	免疫与血液	抗体 抗原 抗原抗体复合物 antibody antigen binding complex
+ev-antibody-fluorophore	荧光标记抗体	Fluorophore labelled antibody	免疫与血液	抗体 荧光 探针 fluorescent antibody label
+ev-neuron-bouton	突触前末梢	Presynaptic bouton	神经与组织	突触 神经递质 囊泡 synapse presynaptic bouton vesicles
+ev-myelinated-axon	髓鞘与郎飞结	Myelinated axon and node	神经与组织	神经科学 轴突 髓鞘 郎飞结 myelin node of Ranvier neuron
+ev-dendritic-spine	树突棘	Dendritic spine	神经与组织	神经 树突 棘 突触后 dendrite dendritic spine postsynaptic
+ev-rod-photoreceptor	杆状感光细胞	Rod photoreceptor schematic	神经与组织	视网膜 感光 视杆细胞 rod photoreceptor retina
+ev-lipid-vesicle	单层脂质囊泡	Unilamellar lipid vesicle	细胞膜与囊泡	脂质体 磷脂 双层 囊泡 liposome membrane vesicle bilayer
+ev-vesicle-cargo	载有溶质的囊泡	Solute filled vesicle	细胞膜与囊泡	脂质体 溶质 包封 liposome solute cargo vesicle
+ev-water-channel	水通道蛋白示意	Membrane water channel schematic	细胞膜与囊泡	水通道 磷脂膜 aquaporin water channel osmosis
+ev-nucleosome-core	核小体与连接 DNA	Nucleosome and linker DNA	基因组与表观遗传	组蛋白 染色质 DNA chromatin histone octamer nucleosome
+ev-mitochondrial-section	线粒体与内膜嵴	Mitochondrion cristae section	细胞与细胞器	线粒体 内膜 基质 嵴 mitochondrion cristae matrix
+ev-golgi-cisternae	高尔基体扁囊	Golgi cisternae and vesicles	细胞与细胞器	高尔基体 囊泡 扁囊 Golgi cisternae transport
+ev-nuclear-envelope	细胞核与核孔	Nucleus with nuclear pores	细胞与细胞器	细胞核 核仁 核孔 核膜 nucleus nucleolus nuclear pore
+ev-palisade-leaf	叶片横切面	Leaf mesophyll cross section	植物与藻类	表皮 栅栏组织 海绵组织 植物 光合作用 leaf palisade spongy mesophyll
+ev-root-hair-cell	根毛细胞	Root hair cell	植物与藻类	根表皮 吸收 植物 root hair epidermal cell water uptake
+ev-xylem-vessel	木质部导管	Xylem vessel with spiral thickening	植物与藻类	植物 输导组织 木质部 螺纹导管 xylem vascular spiral thickening
+ev-root-nodule	根瘤	Root nodules	植物与藻类	根 植物 根瘤 共生 root symbiosis legume nodule
+ev-pollen-grain	花粉粒示意	Pollen grain schematic	植物与藻类	花粉 生殖 植物 pollen grain sporopollenin
+ev-alveolar-sac	肺泡囊示意	Alveolar sac schematic	人体与器官	呼吸 肺泡 支气管 肺 respiratory lung alveoli alveolar sac
+ev-renal-glomerulus	肾小球与肾小囊	Glomerulus and Bowman capsule	人体与器官	肾 肾单位 肾小球 肾小囊 nephron glomerulus kidney
+ev-villus-section	小肠绒毛剖面	Intestinal villus section	人体与器官	小肠 绒毛 组织 毛细血管 淋巴管 gut histology villus lacteal
+ev-stratified-epithelium	复层上皮示意	Stratified epithelium schematic	组织学与细胞连接	上皮组织 基底层 组织学 epithelial histology stratified
+ev-cartilage-lacunae	软骨细胞与陷窝	Chondrocytes in cartilage lacunae	组织学与细胞连接	软骨 陷窝 细胞外基质 cartilage lacuna chondrocyte matrix
+ev-yeast-budding	出芽酵母	Budding yeast schematic	微生物与真菌	酵母 出芽 真核微生物 budding yeast cell
+ev-hypha-septum	菌丝隔膜	Septate fungal hypha	微生物与真菌	真菌 菌丝 隔膜 fungus hypha septum mycelium
+ev-porous-bead	多孔微球	Porous bead section	软物质与纳米材料	多孔 材料 微球 示意 载体 porous bead material particle
+ev-hydrogel-mesh	水凝胶网络	Hydrogel mesh	软物质与纳米材料	聚合物 交联 水凝胶 polymer crosslink hydrogel mesh
+ev-microplate-96	96 孔板俯视	96 well microplate top view	取样与实验耗材	BCA 酶标板 8行12列 实验器材 plate microplate BCA assay
+ev-spectrometer-prism	棱镜色散	Prism dispersion schematic	成像与分析仪器	光学 光谱 棱镜 分光 optics spectrum prism dispersion
+ev-gel-lanes	电泳胶条带示意	Electrophoresis band schematic	成像与分析仪器	电泳 条带 示意 gel electrophoresis lanes bands
+ev-soil-horizons	土壤剖面层次	Soil horizons	生态与生物多样性	土壤 剖面 土层 生态 pedology soil profile horizons
+ev-stream-transect	河流断面样线	Stream sampling transect	生态与生物多样性	河流 水文 样带 样线 生态 freshwater river transect sampling
+ev-tree-ring-core	树木年轮示意	Tree growth rings	生态与生物多样性	树木 年轮 树轮 树木年代学 tree growth rings dendrochronology

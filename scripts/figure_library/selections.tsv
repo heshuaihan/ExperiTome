@@ -1,0 +1,72 @@
+category	upstream	originalName	name	tags
+植物与藻类	Plants_Algae	ArabidopsisTopView	拟南芥莲座叶	植物学 rosette arabidopsis
+免疫与血液	Blood_Immunology	B-cell_1	B 淋巴细胞	免疫 B细胞 lymphocyte
+人体与器官	Tissues	Human_heart	人体心脏	解剖 心血管 anatomy heart
+微生物与真菌	Microbiology	Yeast	酵母细胞	微生物 真菌 budding yeast
+发育与类器官	Cell_types	2c_embryo	二细胞胚胎	卵裂 发育 cleavage embryo
+分子结构与化学	Molecular_modelling	dihedral	二面角	化学 构象 torsion angle
+生态与生物多样性	Animals	European_honey_bee_adult	西方蜜蜂成虫	传粉 生态 pollinator honeybee
+基因组与表观遗传	Epigenetics	single_nucleosome	核小体	染色质 组蛋白 chromatin histone
+植物与藻类	Plants_Algae	DicotSeedling	双子叶植物幼苗	萌发 seedling
+植物与藻类	Plants_Algae	Dicot_ApicalHook	幼苗顶端弯钩	顶钩 暗生长 hook
+植物与藻类	Plants_Algae	Leaf	叶片	器官 leaf
+植物与藻类	Plants_Algae	Lemna	浮萍	水生植物 duckweed
+植物与藻类	Plants_Algae	ArabidopsisSeedlings	拟南芥幼苗	发育 arabidopsis
+植物与藻类	Plants_Algae	Arabidopsis_NormalRoots	拟南芥根系	根 植物 root
+植物与藻类	Plants_Algae	MossColony	苔藓群落	苔藓 moss
+植物与藻类	Plants_Algae	Moss_Gametophore	苔藓配子托	发育 moss
+植物与藻类	Plants_Algae	Moss_Protonema	苔藓原丝体	发育 moss
+植物与藻类	Plants_Algae	TomatoFruit	番茄果实	果实 tomato
+植物与藻类	Plants_Algae	Rice	水稻	作物 crop rice
+植物与藻类	Plants_Algae	Soybean_cartoon	大豆	作物 crop soybean
+植物与藻类	Plants_Algae	Maize_Plant	玉米	作物 crop maize
+植物与藻类	Plants_Algae	Arabidopsis_Flower	拟南芥花	开花 flower
+植物与藻类	Plants_Algae	Arabidopsis_root_cross_section	拟南芥根横切面	根 解剖 root anatomy
+植物与藻类	Cell_types	Structure_of_Plant_Cell	植物细胞结构	细胞壁 plant cell
+免疫与血液	Blood_Immunology	plasma_cell	浆细胞	抗体分泌 antibody plasma
+免疫与血液	Blood_Immunology	plasmablast	浆母细胞	分化 plasmablast
+免疫与血液	Blood_Immunology	eosinophil	嗜酸性粒细胞	白细胞 granulocyte
+免疫与血液	Blood_Immunology	neutrophil	中性粒细胞	白细胞 granulocyte
+免疫与血液	Blood_Immunology	mast_cell_1	肥大细胞	免疫 mast cell
+免疫与血液	Blood_Immunology	t_cell_receptor	T 细胞受体	免疫 TCR T细胞
+免疫与血液	Blood_Immunology	immuneglobuline_igG_blue	IgG 抗体	免疫球蛋白 antibody
+免疫与血液	Blood_Immunology	MHC2	MHC II 类分子	抗原呈递 MHC class II
+免疫与血液	Blood_Immunology	mhc1	MHC I 类分子	抗原呈递 MHC class I
+免疫与血液	Cell_types	redbloodcell	红细胞	血液 erythrocyte
+人体与器官	Tissues	nephron_2d	肾单位	肾脏 肾小管 kidney nephron
+人体与器官	Human_physiology	healthy_liver	健康肝脏	器官 liver anatomy
+人体与器官	Human_physiology	fibrotic_liver	纤维化肝脏	肝纤维化 liver fibrosis
+人体与器官	Human_physiology	Anterior_view_of_the_elbow_joint	肘关节前面观	骨骼 关节 elbow anatomy
+人体与器官	Human_physiology	Anterior_view_of_the_shoulder_joint	肩关节前面观	骨骼 关节 shoulder anatomy
+人体与器官	Human_physiology	Lateral_view_of_right_hip_bone	右髋骨外侧面	骨骼 pelvis bone anatomy
+人体与器官	Cell_types	simple_cardiomyocyte	心肌细胞	心脏 肌肉 cardiomyocyte
+人体与器官	Cell_types	Smooth_muscle_cell_v2	平滑肌细胞	肌肉 smooth muscle
+发育与类器官	Cell_types	MII_Oocyte	MII 期卵母细胞	发育 生殖 oocyte
+发育与类器官	Cell_types	4c_embryo_style1	四细胞胚胎	卵裂 发育 cleavage embryo
+发育与类器官	Cell_types	8c_embryo	八细胞胚胎	卵裂 发育 cleavage embryo
+发育与类器官	Cell_types	morula_embryo	桑椹胚	发育 胚胎 morula
+发育与类器官	Cell_types	early_blastocyst_embryo	早期囊胚	发育 胚胎 blastocyst
+发育与类器官	Cell_culture	organoid	类器官	三维培养 organoid
+发育与类器官	Cell_culture	embedded_organoid	包埋的类器官	基质 三维培养 organoid
+发育与类器官	Cell_culture	stem_cell_colony	干细胞集落	干细胞 colony
+发育与类器官	Cell_types	iPSCs	诱导多能干细胞	重编程 stem cells iPSC
+微生物与真菌	Microbiology	fission_yeast	裂殖酵母	真菌 yeast
+微生物与真菌	Microbiology	generic-bacterium	细菌结构示意	微生物 bacterium
+微生物与真菌	Microbiology	Mycelium	菌丝体	真菌 hypha mycelium
+微生物与真菌	Microbiology	Conidia	分生孢子	真菌 fungi spore
+微生物与真菌	Microbiology	Bacillus_subtilis	枯草芽孢杆菌	微生物 bacillus subtilis
+分子结构与化学	Molecular_modelling	angle	键角	分子构型 bond angle
+分子结构与化学	Molecular_modelling	bond	化学键	化学 chemical bond
+分子结构与化学	Molecular_modelling	coarse-graining	分子粗粒化	分子模拟 coarse graining
+分子结构与化学	Molecular_modelling	van-der-waals	范德华相互作用	分子模拟 van der waals
+分子结构与化学	Molecular_modelling	protein-backbone-schematic	蛋白质主链	结构生物学 protein backbone
+基因组与表观遗传	Epigenetics	transcription_machinery	转录装置	转录 DNA transcription
+基因组与表观遗传	Intracellular_components	histone_complex	组蛋白复合体	染色质 核小体 histone
+基因组与表观遗传	Intracellular_components	histone_complex_acetylated	乙酰化组蛋白复合体	染色质 acetylation
+基因组与表观遗传	Genomics	ont_sequencing	纳米孔测序示意	序列读取 nanopore sequencing
+生态与生物多样性	Animals	honey_bee_hive	蜂巢	社会性昆虫 hive ecology
+生态与生物多样性	Animals	avocet	反嘴鹬	鸟类 水鸟 shorebird
+生态与生物多样性	Animals	stonefly	石蝇	昆虫 水生生态 stonefly
+生态与生物多样性	Animals	walking_stick	竹节虫	昆虫 拟态 stick insect
+生态与生物多样性	Animals	North_pacific_Spiny_dogfish	北太平洋棘鲨	海洋 鱼类 shark ecology
+生态与生物多样性	Animals	chlamydomonas	衣藻	淡水 单细胞藻类 green alga

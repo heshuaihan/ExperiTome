@@ -11,6 +11,7 @@
   const query = byId("el-query");
   const category = byId("el-category");
   const license = byId("el-license");
+  const source = byId("el-source-filter");
   const grid = byId("el-grid");
   const dialog = byId("el-dialog");
   const pageSize = 24;
@@ -33,8 +34,10 @@
     return el;
   }
   function credit(item) {
-    return item.originalName + " — " + item.author + " (" + item.authorUrl + "), via Bioicons. "
-      + item.url + " · " + item.license + " (" + item.licenseUrl + ").";
+    return item.originalName + " — " + item.author + " (" + item.authorUrl + "), via " + (item.collection || "Bioicons") + ". "
+      + item.url + " · " + item.license + " (" + item.licenseUrl + ")."
+      + (item.modification ? " " + item.modification : "")
+      + (item.noticeKey ? "\n" + catalog.licenseTexts[item.noticeKey] : "");
   }
   function showDetails(item) {
     selected = item;
@@ -50,13 +53,25 @@
     const terms = byId("el-terms");
     terms.href = item.licenseUrl;
     terms.textContent = item.license;
-    byId("el-source").href = item.url;
-    byId("el-usage").textContent = item.license.startsWith("CC0")
+    const original = item.collection === "ExperiVisualization";
+    byId("el-source").href = original ? preview.src : item.url;
+    byId("el-source").textContent = (item.collection || "Bioicons") + " 原始 SVG ↗";
+    byId("el-usage").textContent = original ? "项目原创分层 SVG，按 MIT 许可使用。再分发时请保留版权与许可声明。"
+      : item.license.startsWith("CC0")
       ? "原作者以 CC0 公开。可复制下方署名，在图注中记录来源。"
-      : "本库提供原始 SVG。发表时请标注作者、来源和许可，并说明你对素材作过的修改。";
+      : item.noticeKey ? "使用和再分发时，请保留作者、版权声明和对应许可文本。复制署名可取得完整文本。"
+      : "请保留作者、来源和许可，并说明你对素材作过的修改。" +
+        (item.license.startsWith("CC BY-SA") ? " 分享改编素材时还须遵守相同方式共享要求。" : "");
+    if (item.modification) byId("el-usage").textContent += " " + item.modification;
     const download = byId("el-download");
     download.href = preview.src;
     download.download = item.id + ".svg";
+    const licenseDownload = byId("el-license-download");
+    licenseDownload.hidden = !item.noticeKey;
+    if (item.noticeKey) {
+      licenseDownload.href = new URL("upstream-licenses/" + item.noticeKey + ".txt", root).href;
+      licenseDownload.download = item.author + "-" + item.noticeKey + "-LICENSE.txt";
+    }
     byId("el-compose").href = "compose.html?add=" + encodeURIComponent(item.id);
     const text = byId("el-credit");
     text.value = credit(item);
@@ -87,6 +102,7 @@
     const words = normalized(query.value.trim()).split(/\s+/u).filter(Boolean);
     const matches = catalog.items.filter(item =>
       (!category.value || category.value === item.category)
+      && (!source.value || source.value === (item.collection || "Bioicons"))
       && (!license.value || license.value === item.license)
       && words.every(word => searchText.get(item.id).includes(word)));
     const pages = Math.ceil(matches.length / pageSize);
@@ -102,14 +118,15 @@
     byId("el-back").disabled = page === 0;
     byId("el-next").disabled = page + 1 >= pages;
     byId("el-page").textContent = (page + 1) + " / " + pages;
-    byId("el-reset").hidden = !words.length && !category.value && !license.value;
+    byId("el-reset").hidden = !words.length && !category.value && !license.value && !source.value;
   }
   function resetPage() { page = 0; render(); }
   query.addEventListener("input", resetPage);
   category.addEventListener("change", resetPage);
   license.addEventListener("change", resetPage);
+  source.addEventListener("change", resetPage);
   byId("el-reset").addEventListener("click", () => {
-    query.value = category.value = license.value = "";
+    query.value = category.value = license.value = source.value = "";
     resetPage();
     query.focus();
   });
@@ -121,6 +138,24 @@
     });
   }
   byId("el-close").addEventListener("click", () => dialog.close());
+  byId("el-download").addEventListener("click", async event => {
+    const link = event.currentTarget;
+    if (new URL(link.href).origin === location.origin) return;
+    event.preventDefault();
+    const href = link.href, filename = link.download;
+    try {
+      const response = await fetch(href);
+      if (!response.ok) throw Error();
+      const objectUrl = URL.createObjectURL(await response.blob());
+      const save = document.createElement("a");
+      save.href = objectUrl;
+      save.download = filename;
+      save.click();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+    } catch {
+      byId("el-feedback").textContent = "下载失败，请重试或打开原始 SVG。";
+    }
+  });
   dialog.addEventListener("click", event => { if (event.target === dialog) {
     const b = dialog.getBoundingClientRect();
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
