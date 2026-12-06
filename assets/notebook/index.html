@@ -8,8 +8,9 @@
   <title>加密随手记 · ExperiTome</title>
   <link rel="stylesheet" href="notebook.css">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; connect-src https://api.github.com; object-src 'none'">
   <script defer src="vault.js"></script>
+  <script defer src="inbox.js"></script>
   <script defer src="notebook.js"></script>
 </head>
 <body>
@@ -35,7 +36,7 @@
         <button id="unlock" type="submit" class="primary">解锁</button>
       </form>
       <p class="feedback" id="unlock-status" role="status"></p>
-      <p class="privacy">无需注册。记录只在此浏览器加密保存，密码不会上传。请牢记密码，忘记后无法找回。</p>
+      <p class="privacy">默认只在此浏览器加密保存。维护者可在解锁后连接私人收件箱。密码不会上传，忘记后无法找回。</p>
     </div>
   </section>
   <noscript><p class="shell">请开启浏览器的 JavaScript 后访问加密随手记。</p></noscript>
@@ -43,10 +44,26 @@
     <div class="title-row">
       <div>
         <h1>加密随手记</h1>
-        <p>仅保存在此浏览器。换设备前请导出备份。</p>
+        <p id="storage-mode">本机加密保存。换设备前请导出备份。</p>
       </div>
       <a href="#history">历史记录</a>
     </div>
+    <section class="panel inbox">
+      <details id="inbox-settings">
+        <summary id="inbox-summary">私人收件箱 · 维护者连接</summary>
+        <p>连接后，新记录和附件会加密发送到维护者的 GitHub 私有仓库，供电脑整理。旧记录仅在你点「发送到收件箱」时发送。归档只影响本机。</p>
+        <form id="pair-form" autocomplete="off">
+          <p>用站主账号<a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=ExperiTome%20Mobile&amp;contents=write&amp;expires_in=90">创建专用令牌</a>。选择 Only select repositories，只选私人收件箱，Contents 选 Read and write。请勿选择官网或所有仓库。</p>
+          <label for="inbox-key">GitHub 精细授权令牌</label>
+          <input type="password" id="inbox-key" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" maxlength="300">
+          <small>令牌在本机加密保存，只传给 GitHub，不随备份导出。请勿发给他人。</small>
+          <button type="submit" class="primary" id="pair">连接并自动发送新记录</button>
+        </form>
+        <button type="button" id="unpair" hidden>断开并清除本机令牌</button>
+      </details>
+      <p id="delivery-status" class="feedback" role="status"></p>
+      <button type="button" id="retry" hidden>重试未送达记录</button>
+    </section>
     <form id="note-form" class="panel" autocomplete="off">
       <h2>新建记录</h2>
       <fieldset>

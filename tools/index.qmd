@@ -8,7 +8,7 @@ toc: false
 
 ## 实验资料库
 
-[打开随手记](../assets/notebook/index.html)　拍瓶签、记货号、保存语音。记录加密保存在当前浏览器，可导出加密备份。
+[打开随手记](../assets/notebook/index.html)　拍瓶签、记货号、保存语音。默认在本机加密保存，可导出加密备份。维护者可连接私人收件箱。
 
 ::: {.route-grid}
 ::: {.route-card}

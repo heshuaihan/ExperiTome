@@ -167,6 +167,7 @@
       }
     });
     card.append(toggle);
+    Inbox.decorate(card,row).catch(()=>{});
     return card;
   }
 
@@ -266,11 +267,12 @@
     output("status", "正在保存记录…");
     const hasVoice = !!voice;
     try {
-      await Notebook.save(row,photo,voice);
+      await Notebook.save(row,photo,voice,Inbox.connected());
       resetDraft(kind);
       output("status", hasVoice ? "已加密保存语音。" : "已加密保存到此浏览器。");
       filter.value = "open";
       refreshHistory({ clear: true });
+      void Inbox.flush();
     } catch (error) {
       if (!leaving) output("status", error.message, true);
     } finally {
@@ -405,11 +407,12 @@
     content.hidden = el("logout").hidden = el("export").hidden = false;
     el("backups").hidden = false;
     updateControls();
-    refreshHistory({clear:true});
+    void Inbox.start(()=>refreshHistory({clear:true}));
     if (navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
   }
   function clearPrivate() {
     leaving = true;
+    Inbox.stop();
     Notebook.lock();
     hidePrivateContent();
     releaseMedia();

@@ -143,6 +143,13 @@ input[type="password"] {width:100%;padding:.7rem;border:1px solid #9ab5b0;border
 .privacy {font-size:.87rem;line-height:1.6;color:var(--ink-muted);margin:.85rem 0 0}
 #backups {padding-bottom:max(2rem,env(safe-area-inset-bottom));margin-top:1rem}
 .gate:not([hidden]) ~ #backups {max-width:32rem}
+.inbox {margin-bottom:.85rem;padding:.8rem 1rem;overflow-wrap:anywhere}
+.inbox summary {cursor:pointer;font-weight:650;color:var(--teal);padding:.35rem 0}
+.inbox p,.inbox small {font-size:.9rem;line-height:1.55}
+.inbox .feedback:empty {display:none}
+.inbox button {margin-top:.6rem}
+.inbox small,.receipt {display:block;color:#40615c}
+.receipt {font-size:.88rem;margin:.6rem 0}
 .backup-tools,.attachment-actions {display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
 .backup-tools > * {flex:1;font-size:.9rem}
 #restore-form {margin-top:1rem}

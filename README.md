@@ -2,7 +2,7 @@
 
 面向生命科学研究者的中文实验与分析手册。可按实验方法查材料，计算配液用量，分析自己的数据，与发表研究进行比较，或将结果整理成科研图。
 
-**v0.8.1** 在官网内提供[加密随手记](https://heshuaihan.github.io/ExperiTome/assets/notebook/index.html)，随时记录文字、照片和语音。记录保存在本浏览器中，换设备前请导出加密备份。另可使用[引物与序列库](https://heshuaihan.github.io/ExperiTome/tools/sequences.html)和[质粒库](https://heshuaihan.github.io/ExperiTome/tools/plasmids.html)，两库的访客数据只在当前标签页暂存。
+**v0.8.2** 在官网内提供[加密随手记](https://heshuaihan.github.io/ExperiTome/assets/notebook/index.html)，随时记录文字、照片和语音。默认仅在当前浏览器保存，维护者可连接私人收件箱，换设备前请导出加密备份。另可使用[引物与序列库](https://heshuaihan.github.io/ExperiTome/tools/sequences.html)和[质粒库](https://heshuaihan.github.io/ExperiTome/tools/plasmids.html)，两库的访客数据只在当前标签页暂存。
 
 **[打开 ExperiTome](https://heshuaihan.github.io/ExperiTome/)** · [提交实验方法](https://heshuaihan.github.io/ExperiTome/protocols/submit.html) · [更新记录](https://heshuaihan.github.io/ExperiTome/maintenance/index.html)
 

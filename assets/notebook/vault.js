@@ -1,4 +1,4 @@
-/* All content stays on this device. A fresh IV and authenticated record name
+/* Browser vault. A fresh IV and authenticated record name
    bind each encrypted note and its attachments to the correct storage key. */
 const Notebook = (() => {
   'use strict';
@@ -69,7 +69,7 @@ const Notebook = (() => {
     catch(e){if(e.name==='ConstraintError')throw Error('其他标签页已创建随手记，请刷新后解锁。');throw e}
     header=meta;active=key;
   }
-  async function save(row,photo,voice) {
+  async function save(row,photo,voice,queue=false) {
     const key=requireKey(), entries=[];
     const note={...row,created:new Date().toISOString(),done:false};
     for(const [kind,file] of [['photo',photo],['voice',voice]]) {
@@ -82,6 +82,7 @@ const Notebook = (() => {
     }
     const name='note/'+row.id;
     entries.push([name,await seal(key,name,note)]);
+    if(queue)entries.push(['delivery/'+row.id,'pending']);
     if(active!==key)throw Error('随手记已锁定。');
     await tx('readwrite',s=>{for(const [k,v] of entries)s.add(v,k)});
   }
@@ -109,7 +110,7 @@ const Notebook = (() => {
   const pack=e=>({iv:e.iv,data:b64(e.ciphertext)});
   const unpack=e=>({iv:e.iv,ciphertext:bytes(e.data).buffer});
   async function backup() {
-    const key=requireKey(),keys=(await names()).filter(k=>k!=='header');
+    const key=requireKey(),keys=(await names()).filter(k=>/^(note|voice|photo)\//.test(k));
     const index=pack(await seal(key,'index',keys));
     const parts=[JSON.stringify({format,salt:header.salt,check:pack(header.check),index}).slice(0,-1),',"records":['];
     for(const [i,k] of keys.entries()){
@@ -156,5 +157,28 @@ const Notebook = (() => {
     if(!target){header=meta;active=key}
     return {added,skipped:total-added};
   }
-  return {init,unlock,save,list,archive,media,backup,restore,lock:()=>{active=null}};
+  async function pairing(value) {
+    const key=requireKey(),name='device/inbox';
+    if(value===null)return tx('readwrite',s=>s.delete(name));
+    if(value===undefined){
+      const box=await get(name);
+      return box?unseal(key,name,box):null;
+    }
+    const box=await seal(key,name,value);
+    if(active!==key)throw Error('已锁定');
+    await tx('readwrite',s=>s.put(box,name));
+  }
+  async function delivery(id,value){
+    requireKey();
+    const name='delivery/'+id;
+    if(value===undefined)return get(name);
+    return tx('readwrite',s=>s.put(value,name));
+  }
+  async function message(id){
+    const key=requireKey(),name='note/'+id;
+    return unseal(key,name,await get(name));
+  }
+  return {init,unlock,save,list,archive,media,backup,restore,pairing,delivery,message,
+    pending:async()=>(await names()).filter(k=>String(k).startsWith('delivery/')).map(k=>k.slice(9)),
+    lock:()=>{active=null}};
 })();
