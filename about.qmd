@@ -43,7 +43,7 @@ Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。
 
 ## 使用与引用
 
-本版为 **ExperiTome v0.8.0**。引用本站原创整理时，请注明 Shuaihan He、条目名、版本与访问日期。复用实验方法、数据表、通路图或绘图素材时，请一并注明条目所列原始来源，并保留素材所需的署名与许可。[版本记录](maintenance/index.qmd) · [引用文件](CITATION.cff) · [项目仓库](https://github.com/heshuaihan/ExperiTome)
+本版为 **ExperiTome v0.8.1**。引用本站原创整理时，请注明 Shuaihan He、条目名、版本与访问日期。复用实验方法、数据表、通路图或绘图素材时，请一并注明条目所列原始来源，并保留素材所需的署名与许可。[版本记录](maintenance/index.qmd) · [引用文件](CITATION.cff) · [项目仓库](https://github.com/heshuaihan/ExperiTome)
 
 [许可范围](licensing/index.qmd)
 

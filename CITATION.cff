@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the relevant source publications for scientific methods and datasets. Cite this repository for its original documentation and curation."
 type: software
 title: "ExperiTome"
-version: "0.8.0"
+version: "0.8.1"
 date-released: 2026-12-06
 authors:
   - family-names: "He"

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123e39">
+  <meta name="robots" content="noindex, nofollow">
+  <title>加密随手记 · ExperiTome</title>
+  <link rel="stylesheet" href="notebook.css">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+  <script defer src="vault.js"></script>
+  <script defer src="notebook.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>ExperiTome</span>
+      <a href="../../index.html">返回首页</a>
+      <button type="button" id="logout" hidden>锁定</button>
+    </div>
+  </header>
+  <section class="shell gate" id="session">
+    <div class="panel">
+      <div class="badge">ExperiTome · 设备私有</div>
+      <h1>随手记</h1>
+      <p id="intro">正在打开本机存储…</p>
+      <form id="access" hidden autocomplete="off">
+        <label for="password" id="password-label">随手记密码</label>
+        <input id="password" type="password" maxlength="256" required autocomplete="current-password">
+        <div id="confirmation" hidden>
+          <label for="confirm-password">再输一次密码</label>
+          <input id="confirm-password" type="password" maxlength="256" autocomplete="new-password">
+        </div>
+        <button id="unlock" type="submit" class="primary">解锁</button>
+      </form>
+      <p class="feedback" id="unlock-status" role="status"></p>
+      <p class="privacy">无需注册。记录只在此浏览器加密保存，密码不会上传。请牢记密码，忘记后无法找回。</p>
+    </div>
+  </section>
+  <noscript><p class="shell">请开启浏览器的 JavaScript 后访问加密随手记。</p></noscript>
+  <main class="shell" id="private-content" hidden>
+    <div class="title-row">
+      <div>
+        <h1>加密随手记</h1>
+        <p>仅保存在此浏览器。换设备前请导出备份。</p>
+      </div>
+      <a href="#history">历史记录</a>
+    </div>
+    <form id="note-form" class="panel" autocomplete="off">
+      <h2>新建记录</h2>
+      <fieldset>
+        <legend class="sr">记录类型</legend>
+        <div class="types">
+          <label><input name="kind" type="radio" value="随手记" checked>随手记</label>
+          <label><input name="kind" type="radio" value="试剂、仪器与瓶签">试剂、仪器与瓶签</label>
+        </div>
+      </fieldset>
+      <details id="source" hidden>
+        <summary>查看关联页面或步骤</summary>
+        <p id="context"></p>
+      </details>
+      <div class="media-actions">
+        <label class="pick"><input id="camera" type="file" accept="image/*" capture="environment">拍照</label>
+        <label class="pick"><input id="photo" type="file" accept="image/*,.heic,.heif">从相册选</label>
+        <label class="pick"><input id="audio-file" type="file" accept="audio/*,.m4a,.aac,.webm,.ogg,.wav,.mp3">选录音</label>
+      </div>
+      <div class="voice-line">
+        <button type="button" id="record" class="record">录一条语音</button>
+        <button type="button" id="cancel" hidden>取消录音</button>
+      </div>
+      <p id="voice-status" class="feedback" role="status"></p>
+      <div class="attachment" id="photo-row" hidden>
+        <img id="photo-preview" alt="所选照片预览" hidden>
+        <span id="photo-name"></span>
+        <button type="button" id="clear-photo" aria-label="移除照片">移除</button>
+      </div>
+      <div class="attachment" id="voice-row" hidden>
+        <span id="voice-name"></span>
+        <button type="button" id="clear-voice" aria-label="移除语音">移除</button>
+        <audio id="voice-preview" controls preload="none" aria-label="回听待保存语音" hidden></audio>
+      </div>
+      <label class="note-label" for="note">文字备注 <small>选填</small></label>
+      <textarea id="note" rows="3" maxlength="12000" placeholder="写一句话，或贴一个链接"></textarea>
+      <details id="reagent" hidden>
+        <summary>补充产品信息</summary>
+        <label for="product">名称、品牌或仪器型号</label>
+        <input id="product" maxlength="300">
+        <div class="pair">
+          <div><label for="catalog">货号</label><input id="catalog" maxlength="160"></div>
+          <div><label for="lot">批号</label><input id="lot" maxlength="160"></div>
+        </div>
+      </details>
+      <p class="upload-limit">单个附件上限 12 MiB</p>
+      <button id="save" class="primary" type="submit">保存记录</button>
+      <p id="status" class="feedback" role="status"></p>
+    </form>
+    <section id="history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">历史记录</h2>
+        <div class="history-tools">
+          <label for="filter" class="sr">查看状态</label>
+          <select id="filter">
+            <option value="open">待整理</option>
+            <option value="voice">有语音</option>
+            <option value="done">已归档</option>
+          </select>
+          <button type="button" id="refresh">刷新</button>
+        </div>
+      </div>
+      <p id="history-status" class="feedback" role="status"></p>
+      <div id="list"></div>
+    </section>
+  </main>
+  <section id="backups" class="shell" hidden>
+    <div class="panel">
+      <h2>备份与恢复</h2>
+      <p class="privacy">清除浏览器数据、卸载浏览器或关闭无痕窗口可能丢失记录。请定期把加密备份存到「文件」，也可在另一台设备上导入。</p>
+      <div class="backup-tools">
+        <button type="button" id="export" hidden>导出加密备份</button>
+        <label class="pick">导入备份<input id="backup-file" type="file" accept=".json,application/json"></label>
+      </div>
+      <form id="restore-form" hidden autocomplete="off">
+        <label for="backup-password">导出时使用的密码</label>
+        <input id="backup-password" type="password" autocomplete="off" required maxlength="256">
+        <p class="privacy">合并记录，已有的同编号记录会保留。新浏览器将沿用备份密码。</p>
+        <button type="submit" id="restore" class="primary">恢复备份</button>
+      </form>
+      <p id="backup-status" class="feedback" role="status"></p>
+    </div>
+  </section>
+</body>
+</html>
