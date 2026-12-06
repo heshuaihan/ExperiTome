@@ -1,0 +1,15 @@
+---
+title: "质粒库"
+description: "记录已有质粒的编号、来源和保存位置，按名称或原始序列查重。"
+toc: false
+format:
+  html:
+    css: ../assets/record-library.css
+---
+
+[实验小工具](index.qmd)　/　[引物与序列库](sequences.qmd)
+
+~~~{=html}
+<div id="record-library" data-library="plasmids"><noscript>请启用 JavaScript，以便查找和保存记录。</noscript></div>
+<script defer src="../assets/record-library.js"></script>
+~~~

@@ -90,8 +90,8 @@ body-classes: "protocol-detail"
 
 记录品系/阶段、MG1655 批次、生物素浓度、菌液比例、实际体积、标记温度与时间、洗涤和冻存信息。
 
-## 依据与维护
+## 依据与版本
 
-[公开方法与本地菌株差异](../../review/MOD-TURBOID-002_标记与验证审核.qmd)。生物素 200 mM、菌液 20% 和洗涤 5 × 5 min 为实验室采用条件。
+生物素 200 mM、菌液 20% 和洗涤 5 × 5 min 为实验室采用条件。
 
-[参数解释与历史方案](../../review/details/MOD-TURBOID-002.qmd) · [版本记录](../../review/versions/MOD-TURBOID-002.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-TURBOID-002.qmd) · [版本记录](../../review/versions/MOD-TURBOID-002.qmd)

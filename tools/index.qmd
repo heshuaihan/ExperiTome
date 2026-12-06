@@ -6,6 +6,21 @@ body-classes: "library-home tool-home"
 toc: false
 ---
 
+## 实验资料库
+
+::: {.route-grid}
+::: {.route-card}
+### [引物与序列库](sequences.qmd)
+
+粘贴基因名和已有序列，查找以往的引物记录。也可以按编号、来源或类型检索。
+:::
+::: {.route-card}
+### [质粒库](plasmids.qmd)
+
+按名称、编号和保存位置找质粒，可为每条记录保存来源、备注和原始序列。
+:::
+:::
+
 ## 配液、稀释与分装
 
 ::: {.route-grid}

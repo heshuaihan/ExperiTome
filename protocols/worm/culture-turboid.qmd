@@ -95,10 +95,6 @@ body-classes: "protocol-detail"
 
 富营养配方来自文献，并非所有样品均做过本地批次验证；不适用于菌株身份、食物条件未明确的跨批定量比较。
 
-## 依据与维护
+## 依据与版本
 
 [Stiernagle，WormBook](https://doi.org/10.1895/wormbook.1.101.1)；本地 SRC-015；[Sanchez & Feldman，STAR Protocols 2021：Peptone-rich NGM 与大规模培养](https://pmc.ncbi.nlm.nih.gov/articles/PMC8649953/)。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

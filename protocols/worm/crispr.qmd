@@ -116,12 +116,8 @@ body-classes: "protocol-detail"
 
 本页是线虫候选家系鉴定操作，不把编辑标记或正确条带代替实际等位序列；也不把基因型证据等同于功能验证。
 
-## 依据与维护
+## 依据与版本
 
 - 本地《CRISPR with Cas9 protein v2》记载了 Cas9 蛋白法、候选单虫留种、PCR 分型与后代纯合筛选。本页的记录字段适用于本轮方法资料整理。具体品系的结论以实际批次记录为依据。
 - Paix 等在秀丽隐杆线虫中报告了 Cas9 RNP 定点编辑、共编辑筛查和荧光标签插入。[Genetics, 2015](https://doi.org/10.1534/genetics.115.179382)
 - Paix 等整理了线性修复模板用于替换、插入与缺失的编辑流程。[Methods, 2017](https://doi.org/10.1016/j.ymeth.2017.03.023)
-
-[2026-11-29 页面修订记录](../../maintenance/entries/2026-11-29-01-worm-crispr.qmd)
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)

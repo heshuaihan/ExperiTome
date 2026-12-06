@@ -110,8 +110,8 @@ CaCl₂ 目标约 **1 mM**；100 mM 储液按最终体积的 1/100 加入。甲�
 
 记录消化蛋白质量、剩余体积、储备液浓度、各步加入量、选定尿素条件、酶:蛋白比例、37°C 孵育时长及酸化后 pH。
 
-## 依据与维护
+## 依据与版本
 
 [Pierce 90057 指南 MAN0011821](https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0011821_Pierce_Trypsin_Protease_MS_Grade_UG.pdf)。[消化条件依据与甲胺核对](../../review/details/MOD-PROT-003.qmd)。
 
-[参数解释与历史方案](../../review/details/MOD-PROT-003.qmd) · [版本记录](../../review/versions/MOD-PROT-003.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-PROT-003.qmd) · [版本记录](../../review/versions/MOD-PROT-003.qmd)

@@ -15,7 +15,6 @@ layout_status: "中文详细版；正文与维护资料分离"
 order: 20
 reagent_ids: [MAT-002]
 buffer_ids: [BUF-BCA-001]
-review_page: "../../review/MOD-PROT-001_BCA审核.qmd"
 keywords: [BCA, A55865, protein quantitation, 蛋白浓度]
 body-classes: "protocol-detail"
 ---
@@ -201,12 +200,12 @@ Thermo 的蛋白定量概览将 BCA 线性响应曲线 **R² >0.95** 列为产�
 | 空白高或整条曲线异常 | WR 比例、污染、孵育及波长 | 排除设置/配液问题，必要时重配工作液和曲线 |
 | 同一样品不同稀释倍数回算不一致 | 曲线范围、混合基质干扰 | 检查稀释计算并对照兼容性资料；必要时做基质检查 |
 
-## 依据与维护
+## 依据与版本
 
 - [A55865 官方产品页](https://www.thermofisher.cn/order/catalog/product/A55865)。
-- [官方指南 MAN0029423 B.0（2023-11-17）](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029423-BCAProteinWithDIlutionFreeBSA-UG.pdf) · [官方来源](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029423-BCAProteinWithDIlutionFreeBSA-UG.pdf)。
+- [官方指南 MAN0029423 B.0（2023-11-17）](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029423-BCAProteinWithDIlutionFreeBSA-UG.pdf)。
 - [Thermo Fisher 蛋白定量概览](https://www.thermofisher.com/tw/zt/home/life-science/protein-biology/protein-assays-analysis/protein-assays.html)：BCA 线性响应的 R² >0.95 为产品概览参考，不是 A55865 每批样品的强制放行阈值。
-- [兼容性表 TR0068](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0068-Protein-assay-compatibility.pdf) · [官方来源](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0068-Protein-assay-compatibility.pdf)。
-- [标准曲线计算 TR0057.4](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0057-Read-std-curves.pdf) · [官方来源](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0057-Read-std-curves.pdf)。
+- [兼容性表 TR0068](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0068-Protein-assay-compatibility.pdf)。
+- [标准曲线计算 TR0057.4](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0057-Read-std-curves.pdf)。
 
-[参数解释与历史方案](../../review/details/MOD-PROT-001.qmd) · [版本记录](../../review/versions/MOD-PROT-001.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-PROT-001.qmd) · [版本记录](../../review/versions/MOD-PROT-001.qmd)

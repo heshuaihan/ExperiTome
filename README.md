@@ -2,7 +2,7 @@
 
 面向生命科学研究者的中文实验与分析手册。可按实验方法查材料，计算配液用量，分析自己的数据，与发表研究进行比较，或将结果整理成科研图。
 
-**v0.7.0** 的科研绘图库提供 28 类、2,856 个 SVG 和 12 张可编辑模板。可从 20 张步骤卡搭建自己的实验流程，也可以直接粘贴 BCA 读板结果，按标准曲线回算样品浓度。[本版记录](https://heshuaihan.github.io/ExperiTome/maintenance/entries/2026-12-03-03-v070-release.html)
+**v0.8.0** 新增[引物与序列库](https://heshuaihan.github.io/ExperiTome/tools/sequences.html)和[质粒库](https://heshuaihan.github.io/ExperiTome/tools/plasmids.html)。支持检索、归档、备份和恢复已有记录。访客数据暂存在当前浏览器标签页，关闭前请导出备份。[本版记录](https://heshuaihan.github.io/ExperiTome/maintenance/)
 
 **[打开 ExperiTome](https://heshuaihan.github.io/ExperiTome/)** · [提交实验方法](https://heshuaihan.github.io/ExperiTome/protocols/submit.html) · [更新记录](https://heshuaihan.github.io/ExperiTome/maintenance/index.html)
 

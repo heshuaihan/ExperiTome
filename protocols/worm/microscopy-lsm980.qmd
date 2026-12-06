@@ -97,12 +97,8 @@ body-classes: "protocol-detail"
 
 不同物镜、扫描模式或处理的软件设置可能改变空间响应及强度；16 bit 也不会改善本来不足的信噪。实际机位配置待从真实 CZI 或设备登记中核对。
 
-## 依据与维护
+## 依据与版本
 
 - 本地《荧光定量 check list.pdf》，第 1–2 页，保留为历史采集清单；其固定数字升级为需要机位验证的参考。
 - [ZEISS LSM 980 产品技术资料](https://asset-downloads.zeiss.com/catalogs/download/mic/05fd8acd-c539-4a72-979d-c454c578e3d8/EN_product-info_LSM-980.pdf)：共聚焦与 Airyscan 2 检测原理及配置范围。
 - [ZEISS Airyscan 2 Multiplex 技术说明](https://asset-downloads.zeiss.com/catalogs/download/mic/e4fca2d0-928f-4a8a-afcf-91526ece70cd/EN_wp_Multiplex-mode_LSM-9-family_Airyscan-2.pdf)：模式差异，非本地机位设定。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[DA9 采集与逐虫统计交接修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

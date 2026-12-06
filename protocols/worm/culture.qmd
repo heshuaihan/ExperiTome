@@ -107,8 +107,6 @@ body-classes: "protocol-detail"
 
 普通培养不替代富营养扩增；两种本地琼脂量没有并行比较。
 
-## 依据与维护
+## 依据与版本
 
 本地 SRC-015；[WormBook 维护方法](https://www.wormbook.org/chapters/www_strainmaintain/strainmaintain.pdf)，培养基和转板分别查原文第 2、3 节。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)

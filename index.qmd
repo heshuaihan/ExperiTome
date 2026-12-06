@@ -139,9 +139,9 @@ format:
 
 ## 常用资料
 
-[试剂与货号](materials/index.qmd) · [配液](materials/buffers/index.qmd) · [仪器](instruments/index.qmd) · [来源目录](sources/index.qmd) · [方法版本](review/versions/index.qmd)
+[试剂与货号](materials/index.qmd) · [配液](materials/buffers/index.qmd) · [仪器](instruments/index.qmd) · [方法版本](review/versions/index.qmd)
 
-何帅涵（Shuaihan He）维护。[作者简介](profile/index.qmd) · [关于与引用](about.qmd) · [标识与下载](assets/brand-guide.html) · [发展路线](roadmap.qmd)
+何帅涵（Shuaihan He）维护。[作者简介](profile/index.qmd) · [关于与引用](about.qmd) · [标识与下载](assets/brand-guide.html)
 
 ~~~{=html}
 <section class="home-engagement" data-home-engagement data-counter-api="https://experitome-engagement.heshuaihan.chatgpt.site/api/engagement" aria-label="浏览与点赞" aria-describedby="engagement-scope" title="新增浏览与点赞由所有访客共享累计；显示值含初始基数，详见About。">
@@ -162,6 +162,3 @@ format:
 <noscript><p>启用JavaScript后可使用点赞。</p></noscript>
 <script src="assets/engagement-shared.js" defer></script>
 ~~~
-
-
-

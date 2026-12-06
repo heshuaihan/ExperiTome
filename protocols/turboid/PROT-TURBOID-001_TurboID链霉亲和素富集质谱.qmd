@@ -49,4 +49,4 @@ format:
 
 肽段复溶体积按样品量和进样需求调整，10 µL 仅为参考。取独立小份预稀释后定量：常规 20 µL/孔；省样方案 10 µL/孔，配匹配标准曲线，并预留质谱用量。
 
-[全链路待完善事项](../../review/readiness.qmd) · [版本记录](../../review/versions/PROT-TURBOID-001.qmd) · [执行记录模板](../../templates/run-record.md.txt)
+[版本记录](../../review/versions/PROT-TURBOID-001.qmd) · [执行记录模板](../../templates/run-record.md.txt)

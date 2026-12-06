@@ -31,15 +31,13 @@ last_reviewed: "2026-09-30"
 
 - [BCA 定量操作](../../protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd)：裂解液或沉淀后复溶蛋白。
 - [工作液配制](../buffers/BUF-BCA-001_工作液.qmd)：体积计算、混匀与保存。
-- [参数审核](../../review/MOD-PROT-001_BCA审核.qmd)：现行方法、官方依据和修订历史。
+
 
 ## 官方资料
 
-| 资料 | 官方链接 | 本地归档 / 版本 |
+| 资料 | 官方链接 | 资料版本 |
 |---|---|---|
 | A55865 产品页 | [产品身份与规格](https://www.thermofisher.cn/order/catalog/product/A55865) | SRC-026；核对 2026-09-30 |
 | A55864/A55865 用户指南 | [MAN0029423](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029423-BCAProteinWithDIlutionFreeBSA-UG.pdf) | [SRC-025](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029423-BCAProteinWithDIlutionFreeBSA-UG.pdf)；B.0，2023-11-17 |
 | 兼容性表 | [TR0068](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0068-Protein-assay-compatibility.pdf) | [SRC-021](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0068-Protein-assay-compatibility.pdf)；COL35319 1222 |
 | 标准曲线计算 | [TR0057](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0057-Read-std-curves.pdf) | [SRC-023](https://assets.thermofisher.com/TFS-Assets/LSG/Application-Notes/TR0057-Read-std-curves.pdf)；TR0057.4 |
-
-当前批号、开封日期、效期、剩余量和库存位置在每次实验记录或库存台账中填写。

@@ -95,10 +95,6 @@ YYH 记载用 S-basal 或不含 NH₄Cl 的洗涤 M9 **洗 3 次**，收虫后�
 
 本地两份历史文件有不同样本目标，暂无本轮实测。最小培养基路线与商业培养基路线不合并。
 
-## 依据与维护
+## 依据与版本
 
 本地《grow 15N labeled worms》原始版与 YYH 修订版、Evaluation_of_15N_labeling_efficiency.py；[Krijgsveld 等原始研究](https://doi.org/10.1038/nbt848) · [线虫 OP50 轻重配对实例](https://pmc.ncbi.nlm.nih.gov/articles/PMC6548519/)。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

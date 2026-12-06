@@ -86,10 +86,6 @@ body-classes: "protocol-detail"
 
 保存时限和软琼脂配方尚未从本地原件复核。不得把质谱用速冻虫体作为活株冻存方式。
 
-## 依据与维护
+## 依据与版本
 
 [Stiernagle / CGC 的 WormBook 维护章节](https://www.ncbi.nlm.nih.gov/books/NBK19649/) · [CGC 常见问题](https://cgc.umn.edu/faq)。本地《冻存线虫》有 DOCX 和 Markdown，尚未确认具体批次采用参数或复苏阈值。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

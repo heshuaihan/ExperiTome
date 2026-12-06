@@ -95,10 +95,6 @@ body-classes: "protocol-detail"
 
 旧操作参数不跨日龄或品系照搬；不能据本页推断 FUdR 对寿命或组学无影响。
 
-## 依据与维护
+## 依据与版本
 
 本地《寿命实验心得.txt》为历史经验；[线虫寿命与健康寿命测量方法](https://pmc.ncbi.nlm.nih.gov/articles/PMC9881476/)；[Zullo 等，实际寿命分析与排除项](https://pmc.ncbi.nlm.nih.gov/articles/PMC6893853/)；[同步化方法例](https://pmc.ncbi.nlm.nih.gov/articles/PMC11574799/)。本页不主张 FUdR 对寿命或组学无影响。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

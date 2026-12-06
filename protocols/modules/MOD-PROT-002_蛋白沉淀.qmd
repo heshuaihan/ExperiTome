@@ -17,7 +17,6 @@ reagent_ids: [MAT-066, MAT-067, MAT-068, MAT-100]
 buffer_ids: []
 instrument_ids: []
 order: 40
-review_page: "../../review/MOD-PROT-002_沉淀审核.qmd"
 keywords: [protein precipitation, acetone, urea, Tris]
 presentation_updated: "2026-10-19"
 body-classes: "protocol-detail"
@@ -150,8 +149,8 @@ body-classes: "protocol-detail"
 
 总蛋白lysate和TurboID洗脱物的基质与蛋白量不同；当前没有证明相同回收率。低量样品、反复洗涤和过干造成的影响需本地验证。−20°C“过夜”是沉淀阶段安排，不作为复溶蛋白可长期保存的依据。
 
-## 依据与维护
+## 依据与版本
 
-[丙酮主流程的参数审核](../../review/MOD-PROT-002_沉淀审核.qmd)。[TCA、TCA-丙酮及甲醇/氯仿备选](../../review/details/MOD-PROT-002.qmd)。
+[TCA、TCA-丙酮及甲醇/氯仿备选](../../review/details/MOD-PROT-002.qmd)。
 
-[参数解释与历史方案](../../review/details/MOD-PROT-002.qmd) · [版本记录](../../review/versions/MOD-PROT-002.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-PROT-002.qmd) · [版本记录](../../review/versions/MOD-PROT-002.qmd)

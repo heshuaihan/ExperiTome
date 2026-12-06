@@ -98,10 +98,6 @@ body-classes: "protocol-detail"
 
 本地实际毛细管、压力和恢复批次待补；设备操作遵循机位 SOP。阵列整合及单拷贝插入旧资料另核。
 
-## 依据与维护
+## 依据与版本
 
 本地《CRISPR-敲入》、V2/NM；[Ghanta 等显微注射 protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC8417391/)；[Mello 等阵列转化原始研究](https://pubmed.ncbi.nlm.nih.gov/1935914/)。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

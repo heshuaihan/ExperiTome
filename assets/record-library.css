@@ -1,0 +1,58 @@
+#record-library {
+  --rl-ink: #14384d;
+  --rl-border: #cddfe2;
+  --rl-accent: #006e70;
+  color: var(--rl-ink);
+  font-size: .94rem;
+  margin: 1rem auto 3rem;
+  max-width: 56rem;
+  overflow-wrap: anywhere;
+}
+#record-library [hidden] {display:none!important}
+#record-library :is(fieldset,details) {border:0; padding:0; margin:0; min-width:0}
+#record-library :is(.rl-heading,.rl-row,.rl-status,.rl-seq,.rl-status>div) {
+  display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between;
+}
+#record-library .rl-row {justify-content:flex-start; margin-top:.65rem}
+#record-library .rl-status {margin-bottom:.7rem; font-size:.84rem; color:#486673}
+#record-library form, #record-library .rl-card {
+  border:1px solid var(--rl-border); border-radius:15px; padding:clamp(.9rem,2vw,1.4rem);
+  background:white; margin-bottom:.8rem;
+}
+#record-library form {background:linear-gradient(135deg,#f0faf8,#f9fcfd); border-color:#b8d9d6}
+#record-library .rl-heading strong {font-size:1.1rem}
+#record-library .rl-grid {display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); gap:.85rem}
+#record-library #rl-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+#record-library label {display:block; margin:.7rem 0 .15rem; font-size:.9rem; font-weight:600}
+#record-library :is(input:not([type=checkbox]),select,textarea) {
+  box-sizing:border-box; display:block; width:100%; margin:.32rem 0 0; min-width:0; color:var(--rl-ink);
+  background:white; font-size:1rem; font-weight:400; padding:.55rem .72rem; line-height:1.5; border:1px solid #b9d0d5; border-radius:8px;
+}
+#record-library textarea:not(#rl-note) {font-family:ui-monospace,Consolas,monospace; resize:vertical; overflow-wrap:anywhere}
+#record-library button {
+  padding:.48rem .82rem; font-weight:600; font-size:.88rem; color:var(--rl-accent); border-radius:9px;
+  border:1px solid #bad8d7; background:white; min-height:40px; cursor:pointer;
+}
+#record-library button:hover {border-color:var(--rl-accent); background:#edf8f6}
+#record-library button.rl-primary {background:var(--rl-accent); border-color:var(--rl-accent); color:white}
+#record-library button.rl-primary:hover {background:#005757}
+#record-library :focus-visible {outline:3px solid #4fada6; outline-offset:2px}
+#record-library #rl-extra {margin-top:.8rem; padding-top:.3rem; border-top:1px solid var(--rl-border)}
+#record-library #rl-match, #record-library #rl-notice:not(:empty) {color:#06645d; margin:.65rem 0; font-size:.88rem}
+#record-library .rl-help {margin:.7rem 0 1.5rem; color:#526d79; font-size:.86rem}
+#record-library .rl-archive {margin:0; display:flex; align-items:center; gap:.4rem; cursor:pointer}
+#record-library .rl-archive input {width:1.1rem; height:1.1rem; accent-color:var(--rl-accent)}
+#record-library #rl-filter {margin:.7rem 0}
+#record-library .rl-empty {border:1px dashed var(--rl-border); border-radius:12px; padding:1.4rem; color:#4e6874; text-align:center}
+#record-library .rl-tag {display:inline-block; border-radius:12px; padding:.2rem .65rem; font-size:.83rem; background:#e1f4ef; color:#065e5c}
+#record-library .rl-card p {margin:.45rem 0; white-space:pre-wrap}
+#record-library .rl-seq {padding:.4rem 0; border-bottom:1px solid #e4eef0}
+#record-library .rl-seq details {flex:1}
+#record-library summary {cursor:pointer}
+#record-library pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:14rem; overflow:auto; margin-top:.45rem}
+@media (max-width:640px) {
+  #record-library .rl-grid, #record-library #rl-pair {grid-template-columns:minmax(0,1fr); gap:0}
+  #record-library .rl-row button {flex:1; min-height:44px; padding:.45rem .35rem}
+  #record-library .rl-status>div {width:100%; justify-content:flex-start}
+  #record-library .rl-heading strong {font-size:1rem}
+}

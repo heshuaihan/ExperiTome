@@ -1,85 +1,28 @@
 ---
-title: "总维护日志与概述"
-description: "实验路线、数据与分析工具的维护记录、当前范围与方法版本。"
+title: "网站更新"
+sidebar: project
+aliases:
+  - /maintenance/entries/2026-12-03-03-v070-release.html
+  - /maintenance/entries/2026-12-02-05-v060-release.html
+  - /maintenance/entries/2026-12-02-01-v050-release.html
 ---
 
-维护者于 2026-12-03 授权发布 v0.7.0。[查看发布工作流](https://github.com/heshuaihan/ExperiTome/actions/workflows/publish.yml)
+## 2026 年 12 月 6 日 · v0.8.0
 
-## 当前概述
+从「资源与项目」或 [ExperiTool](../tools/index.qmd) 打开[引物与序列库](../tools/sequences.qmd)和[质粒库](../tools/plasmids.qmd)。可按名称、序列、编号或保存位置查找已有记录。访客的记录暂存在当前浏览器标签页，关闭前请导出 JSON 备份。
 
-[实验路线目录](../protocols/index.qmd)按实验目的组织方法，下表列出其中 **8 个带稳定编号的操作模块**。[材料目录](../materials/index.qmd)收录 **104 条材料身份**。方法状态和验证记录见各条目。
+方法页、试剂目录和站内搜索现在聚焦于公开资料。手机和电脑使用同一套入口。
 
-[编写标准与模板](../standards/index.qmd) · [参考规范与文件状态](../standards/reference-frameworks.qmd) · [全链路缺项](../review/readiness.qmd) · 工作区目录与归档（本地档案，不随公开版提供）
+## 2026 年 12 月 3 日 · v0.7.0
 
-另有6项[分析方法草案](../analysis/index.qmd)：先DIA-NN数据分析，再报告filter，衔接常规流程、常用包、实例习惯与绘图风格；版本按各条目记录。
+[科研示意图画布](../visualization/compose.qmd)可用 2,856 个素材和 12 个模板制作可编辑图形。[自定义流程](../protocols/routes/builder.qmd)支持拖动步骤卡片；[BCA 计算器](../tools/bca.qmd)可按标准曲线回算样品浓度。
 
-[ExperiAnalysis 独立分析工作台](../analysis/browser-workbench.qmd)支持基因组变异、转录组和蛋白组分析，并提供单项作图。公开版与本机助手的下载入口见工作台说明。
+## 2026 年 12 月 2 日 · v0.6.0
 
-[科研绘图](../visualization/index.qmd)提供统计图、开放素材和示意图画布。[实验小工具](../tools/index.qmd)提供配液、上样量计算、显微标尺与 Marker 货号查询。
+新增独立的[科研绘图](../visualization/index.qmd)和[实验小工具](../tools/index.qmd)工作区，可查询生工 Marker 条带、换算配液和上样量、校准显微图标尺。
 
-## 每轮维护
+## 2026 年 12 月 2 日 · v0.5.0
 
-| 日期 / 编号 | 主题及整体变化 | 检查与发布状态 |
-|---|---|---|
-| 2026-12-03<br>MAINT-20261203-03 | [ExperiTome v0.7.0 发布记录](entries/2026-12-03-03-v070-release.qmd)<br>发布综合科研图库、可编辑模板、自定义流程和 BCA 工具。网页按需读取素材，独立包支持离线使用。 | 检查公开文件清单、SVG 作者与许可、浏览器操作、整站构建与外网入口。原实验方法版本沿用既有登记。<br>v0.7.0 发布授权已确认 |
-| 2026-12-03<br>MAINT-20261203-02 | [开放科研图库、可组合流程卡和 BCA 计算器](entries/2026-12-03-02-library-protocol-bca-motion.qmd)<br>图库增至 2,856 个素材和 12 张可编辑模板。支持拖排实验流程、按复孔计算 BCA 浓度，首页和七个工作区采用共用动效。 | 按固定提交核验 2,830 条上游 SVG 路径，检查原创图形和离线素材导出。浏览器验证流程拖排、保存、桌面和窄屏交互，并逐样比对 BCA 历史 Excel。<br>本地审阅版 |
-| 2026-12-03<br>MAINT-20261203-01 | [综合生命科学绘图库与独立开源画布](entries/2026-12-03-01-open-figure-studio.qmd)<br>科研画布支持按领域查图、拖放和使用六张可编辑模板。图库覆盖十五类，新增项目原创和明确许可的 Bioicons 素材，可独立打包。 | 核对 313 个 SVG 的哈希。桌面和窄屏浏览器验证图库筛选、六张模板、署名、导出重开及旧版构图载入。<br>本地审阅版 |
-| 2026-12-02<br>MAINT-20261202-05 | [ExperiTome v0.6.0 发布记录](entries/2026-12-02-05-v060-release.qmd)<br>七个工作区纳入科研绘图、开放 SVG 素材、实验计算、Marker 货号查询和显微标定，统一整站版本与引用信息。 | 正式构建检查 191 个 HTML、6,565 个文件，0 项错误。10 个匿名访问地址均返回 HTTP 200。发布前候选未检出 119 份本地厂家原件与裁切图。<br>v0.6.0 已部署，线上抽查通过 |
-| 2026-12-02<br>MAINT-20261202-04 | [生工原图、成像工具与科研绘图扩充](entries/2026-12-02-04-marker-imaging-figures.qmd)<br>按厂家基础型号收录生工 Marker，扩展显微标尺、上样计算、七种统计图和可拼图的开放科研矢量素材。 | 核对厂家目录及原件来源、科研 SVG 的逐项许可和校验值、统计图合成数据及成像像素标定。<br>本地审阅版 |
-| 2026-12-02<br>MAINT-20261202-03 | [科研绘图与实验小工具工作区](entries/2026-12-02-03-visualization-and-tools.qmd)<br>ExperiVisualization 和 ExperiTool 各设独立版面，接入成图库、可编辑实验设计图、配液计算及两款 Marker 图卡。 | 核对七种合成示例成图、SVG 编辑与重开、四类实验计算，以及两款 Marker 的厂家规格和本机照片存取。<br>本地审阅版 |
-| 2026-12-02<br>MAINT-20261202-02 | [v0.5.0 部署与线上验收](entries/2026-12-02-02-v050-deployment.qmd)<br>将 v0.5.0 发布到现有 GitHub Pages 网站，核对五个工作区、投稿入口、通路文件、模板下载及两页嵌入的论文数据。 | CI 检查 177 个 HTML 页面、6,215 个文件，未报告错误。匿名访问的 18 个线上地址均返回 HTTP 200。<br>v0.5.0 已部署，线上抽查通过 |
-| 2026-12-02<br>MAINT-20261202-01 | [ExperiTome v0.5.0 发布记录](entries/2026-12-02-01-v050-release.qmd)<br>整理五个工作区的版本与引用信息，纳入三物种通路原图、组学整表比对、逐虫表型统计和实验方法投稿。 | 核对 1,405 个独立通路图文件及其分子索引、海马蛋白组比较与方法投稿草稿。发布范围、验收记录和部署入口见详情。<br>已授权发布 |
-| 2026-12-01<br>MAINT-20261201-08 | [三物种通路图库与实验方法投稿](entries/2026-12-01-08-pathway-library-protocol-submissions.qmd)<br>收录同一月度版本的线虫、小鼠和人 WikiPathways 原图。访客可从实验路线目录准备投稿，通过公开 Issue 提交给维护者。 | 逐包核对 1,405 张 SVG 的归档、物种和 WP 标识。投稿测试覆盖中文短稿、长稿、草稿导出和手机排版。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-07 | [组学整表比对、通路双图与显微表型统计](entries/2026-12-01-07-study-pathway-phenotype.qmd)<br>首页恢复实验记录本概念图，新增通路工作区。论文参考表、同源关系、通路节点与逐图判读支持从原始记录追溯到比较结果。 | Tsumagari 海马参考表逐行复核，6,910 个蛋白和原文报告的 150 个上调、93 个下调一致。应用验收与范围见详情。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-06 | [四个产品的本地试用与结果核对](entries/2026-12-01-06-product-review.qmd)<br>接续四产品工作区的构建，复核模板和论文原表，修正筛选后连续阅图的记录归属。 | 核对三份模板的 67 个非空段落及字段、论文提取表和参考快照分片；显微图像以合成值核对。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-05 | [四个产品工作区、可下载模板与论文数据检索](entries/2026-12-01-05-product-workspaces.qmd)<br>重组产品导航及协议路线，上线本地论文补充表检索、可调绘图和批量显微阅图。 | 协议结构、模板格式、绘图输出及显微图像像素计算分别核验。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-04 | [从实验记录到结果图：路线、同源实例与可复画模板](entries/2026-12-01-04-research-workflows.qmd)<br>重整主站阅读入口与标识，加入 DA9 逐虫判读、跨物种一对多实例和绘图模板。修复本机模板入口、图幅、Atlas 分批和网站打包。 | 164 页本地链接检查通过。五个页面在桌面及 390 px 宽度下无横向溢出。核对 cdka-1 一对多、14 份审阅稿的 80 张步骤卡和六份模板重绘输出。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-03 | [实验路线父子层级与操作步骤重写](entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)<br>首页保留六个总路线入口，步骤下沉、旁支明确；逐页重写培养、建系、衰老、同位素、验证及显微成像。 | 文档、维护登记检查通过；本地 158 页、267 项资源，链接检查零错误；核验渲染后六条父路线、总蛋白质组侧栏六个子模块及 13 页 75 个步骤卡。未做实验验证。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-02 | [实验路线大卡片、四个操作模块及整虫 IF 待核项](entries/2026-12-01-02-protocol-route-cards.qmd)<br>按六条路线归类操作模块，补冻存和复苏、寿命与定龄、爬行和体弯、转基因建系，记载整虫 IF 直接加 PFA 的初步回忆。 | 维护登记及既有模块结构检查通过；本地 153 页链接检查无错误；核对六张卡片、四个新增 HTML 及 IF 待核说明。无湿实验验证。<br>Local review |
-| 2026-12-01<br>MAINT-20261201-01 | [ExperiProtocol 七个专题扩展](entries/2026-12-01-01-protocol-expansion.qmd)<br>补充培养、PCR/克隆、显微注射、WB/IF、¹⁵N、on-beads 和 LSM 980，保留本地与文献边界。 | 维护登记与既有模块结构检查通过；本地渲染 148 个 HTML 页面，站内链接检查无错误；逐一确认七个专题页面输出。本轮未做湿实验验证。<br>Local review |
-| 2026-11-29<br>MAINT-20261129-01 | [线虫 CRISPR 与品系鉴定维护](entries/2026-11-29-01-worm-crispr.qmd)<br>更新线虫 CRISPR 页面，补齐三类编辑的鉴定证据、单虫家系记录与品系建档条件。 | 原始记录、公开文献与原件指纹已核对。27 条维护记录及文档结构检查通过。本地渲染后检查 140 个 HTML 页面，站内链接无错误。<br>Local review |
-| 2026-11-21<br>MAINT-20261121-02 | [发布总站与三个工作区修订](entries/2026-11-21-02-website-release.qmd)<br>发布本轮首页、实验路线、数据查询界面及组学分析与单项作图更新。 | 公开版 137 页本地检查通过，169 个浏览器资源与 Git 暂存版本哈希一致。GitHub Pages 构建与部署成功，公网入口和关键资源已复核。<br>Published 2026-11-21 |
-| 2026-11-21<br>MAINT-20261121-01 | [总站入口与实验路线导航](entries/2026-11-21-01-protocol-routes.qmd)<br>恢复总站主图，统一工作区名称；方法库以实验路线为入口，新增培养与 CRISPR 资料。 | 来源核对、目录与链接检查及本地网页预览。<br>Local review |
-| 2026-11-20<br>MAINT-20261120-01 | [全站阅读界面与单项作图](entries/2026-11-20-01-reader-and-figures.qmd)<br>整理常规制样入口与实验页面，统一总站、Atlas、Analysis 和离线报告的界面，并增加独立作图入口。 | 常规制样文档结构、科研图形与浏览器导出。<br>Local review |
-| 2026-11-18<br>MAINT-20261118-03 | [三组学原始质控与离线报告](entries/2026-11-18-03-source-qc-workspaces.qmd)<br>独立基因组、转录组和蛋白组入口，补齐原始与上游质控，统一报告下载与科学图形。 | 核查合成示例、原始与上游质控读入、真实数据报告、离线附件和本地站点。<br>Local review |
-| 2026-11-18<br>MAINT-20261118-02 | [分析图形与组别比较](entries/2026-11-18-02-analysis-figures.qmd)<br>精简并放大英文图形样式，提供通用合成示例。新增全组整体检验与按方向的通路富集。 | 44 项 JavaScript 与 10 项本机助手回归，运行库清单校验，原生 R 与纯浏览器模型，报告与图形导出核对。<br>Local review |
-| 2026-11-18<br>MAINT-20261118-01 | [多组学工作台与站点界面统一](entries/2026-11-18-01-multiomics-workspace.qmd)<br>统一总站、协议库、Atlas 和 Analysis 的配色与交互。Analysis 新增基因组结果入口、多组比较与单文件 HTML 报告。 | Analysis 44 项 JavaScript、10 项本机助手测试和 130 个运行库文件校验通过。Atlas 63 项测试、类型检查与两种构建通过。本地 131 页通过链接检查，浏览器复核三种组学报告、PCA 椭圆和 Atlas 同源方法矩阵。<br>Local review |
-| 2026-11-11<br>MAINT-20261111-01 | [ExperiProtocol 品牌与工作台修订](entries/2026-11-11-01-experiprotocol-and-workbench.qmd)<br>总站恢复 E 标志，实验方法入口以书页标志和 ExperiProtocol 名称呈现。更新 ExperiAtlas 与 ExperiAnalysis 浏览器工作台。 | Analysis 39 项 JavaScript 测试、10 项本机助手测试和 130 个运行库文件校验通过，浏览器合成示例可下载 SVG。Atlas 63 项测试、类型检查和静态构建通过。126 个公开页面通过检查，256 个同源方法分片完整。390 像素浏览器检查和 16 项公开地址核验通过。<br>Published via GitHub Pages. Commit c842e6cfe8eec38e395c17edb26478962268d831, Actions 42961615817 succeeded. |
-| 2026-10-29<br>MAINT-20261029-01 | [母工作区文档与本地 Analysis 图形维护](entries/2026-10-29-01-workspace-review-and-local-analysis-charts.qmd)<br>整理在用目录与版本说明，升级Analysis与Atlas工作区视觉，新增制图工作室、观测点和缺失率图，并设计三套独立SVG标志。 | Analysis 39项JavaScript测试、10项本机助手测试及130个运行库文件检查通过；合成LFQ生成8类图，实际PNG/SVG/ZIP与HTML导出通过；390px布局无全页横向溢出。Atlas类型检查与静态构建通过。网站维护及协议文档检查通过。<br>Local review complete; public site unchanged; no publication or commit. |
-| 2026-10-25<br>MAINT-20261025-01 | [ExperiAnalysis、Atlas整合与作者页正式上线](entries/2026-10-25-01-public-analysis-profile.qmd)<br>按维护者明确授权发布ExperiTome v0.4.0，接入ExperiAnalysis v0.2.0浏览器工作台、独立本机助手下载、中英文作者页与Atlas目标ID入口；保留私有源码、原始数据和既有参考快照边界。 | 32项Analysis测试、10项本机API、51项Atlas测试与类型检查、6项主站前端和5项API测试通过；124页公开链接无错，19份受保护文件不变。4096参考分片及151项在线分析资源指纹一致。线上LFQ limma、RNA edgeR、Atlas Snapin查询和双语作者页通过；助手匿名下载58213908字节、CRC/SHA一致。整站940336522字节。<br>ExperiTome v0.4.0 deployed; Analysis v0.2.0 and companion published; commit 98839df; Actions 40181617670 success; source repositories remain private |
-| 2026-10-24<br>MAINT-20261024-02 | [ExperiTome母工作区、分析节点与作者页整合](entries/2026-10-24-02-experitome-workspace-nodes.qmd)<br>四项目迁入ExperiTome，保留独立仓库；清理已核验Atlas中间文件约7.36GiB；ExperiAnalysis升级为节点可选的本机/浏览器流程，加入DIA-NN报告、XIC与作者页。 | 四目录搬移，5仓库HEAD/状态及82原始资料指纹一致；Atlas4096分片及9项查询通过，清理256中间文件7898835280分配字节。32项JS、10项本机API、R节点/RNA回归、16项源报告重放、3份真实报告、4764万行XIC及24Run的first-pass覆盖检查通过。浏览器真实420MiB报告/样本表/模型、Welch/BY、MinProb显示范围、设置恢复和29文件ZIP校验通过。19份受保护文件不变；17条日志/协议/分析/作者资料检查通过；124页223文件链接检查无错。 Atlas新增入口后51项测试、类型/静态构建通过；浏览器预填ID及实际查询通过，RNA counts和表达探索入口通过。<br>local v0.2.0 review; private Analysis 3d90f7e and Atlas a2d0c03 synchronized; GitHub CI 40103834004 success; main v0.3.1 unchanged; no public deployment |
-| 2026-10-24<br>MAINT-20261024-01 | [ExperiAnalysis独立浏览器工作台与本地核验](entries/2026-10-24-01-experianalysis.qmd)<br>实现独立ExperiAnalysis v0.1.0，支持LFQ、基础RNA counts和表达探索；完成浏览器与原生R核验、500万行导入及工作区分离，私有GitHub仓库同步。 | 独立项目30项测试、130文件96023817字节运行库指纹、LFQ/RNA数值核对、三模式ZIP/Parquet/PNG/GMT浏览器流程通过；500万行仅导入压力检查通过。16条维护记录、6项分析入口和协议文档结构检查通过；19份受保护文件不变。2271归档文件SHA一致；GitHub Actions39990405727成功。<br>ExperiAnalysis v0.1.0 private GitHub main 40fb515 synchronized and CI passed; independent local preview; bootstrap archived; no public deployment |
-| 2026-10-23<br>MAINT-20261023-02 | [ExperiAtlas访问修复与GitHub浏览器查询版](entries/2026-10-23-02.qmd)<br>修复部分网络遭chatgpt.site前置层拦截的问题；将ExperiAtlas查询与公共参考分片迁至主站GitHub Pages同域，保留独立源码、完整映射与每周上游检查。 | 48项应用测试、3项归档校验测试、类型/静态构建、9项真实查询等价性通过；4096分片826MB指纹核验通过。完整公开站点839MB/4277文件/114 HTML、本地120 HTML链接检查无错；17份保护文件不变。公开浏览器批量查询及8项匿名HTTP版本/指纹核验通过；Actions39940374970构建/部署成功。<br>ExperiAtlas GitHub browser v0.2.2 live; main v0.3.1 deployed 38f80af; original Sites retained |
-| 2026-10-23<br>MAINT-20261023-01 | [ExperiAtlas公共部署、参考索引与主站入口](entries/2026-10-23-01.qmd)<br>完成ExperiAtlas三物种公共部署、固定版本参考数据与逐源许可说明；公开主站v0.3.0接通首页和Data入口。CeNGEN矩阵保持本地，仅提供官方链接。 | 公共1,143分片、3,575,967对象校验通过；39项应用测试、类型/生产构建及匿名13项远端验收通过，9项核心结果与本地有效快照精确一致。主站112个公开HTML页和119个本地HTML页链接检查通过；17份受保护文件指纹不变。7文件发布边界、正常Git推送及Actions39889888835构建/部署成功。实际E-MTAB25条件的阶段/性别提取与TSV一致性通过；最终界面修正版构建通过。<br>Atlas v0.2.1 public; main-site v0.3.0 deployed ef35166; source UI correction tested/pushed but hosted save blocked by upload transport errors |
-| 2026-10-22<br>MAINT-20261022-04 | [ExperiAtlas公开部署准备与暂停检查点](entries/2026-10-22-04.qmd)<br>按上线授权完成许可与托管架构预检、登记唯一私有Sites项目；维护者要求暂停，保存可恢复检查点，未执行公开部署或数据上传。 | 暂停前原生读取确认Sites版本0、无线上网址；Atlas跟踪文件仅hosting配置变化、现行路由未改、候选适配器尚未写入。仅运行总日志/文档结构检查，无本轮应用测试或站点重新渲染。<br>paused by user; private Site registered, no version/deployment/data upload; resume only on user request |
-| 2026-10-22<br>MAINT-20261022-03 | [ExperiAtlas视觉整理与主站改名修复](entries/2026-10-22-03.qmd)<br>改善工作台字号、配色和页面层次；独立核实仓库改名导致旧Pages地址404，限定11文件修复主站现行入口并重新部署。 | 23项核心测试、类型/生产构建、桌面与390/760px浏览器检查通过；公开111页、本地117页链接检查通过；11文件发布边界及17份受保护文件指纹不变；Actions构建/部署与7项线上检查通过。<br>main-site rename repair v0.2.2 deployed cf4f9cd; Atlas visual update local review and private code synchronization |
-| 2026-10-22<br>MAINT-20261022-02 | [ExperiAtlas独立工程、三物种身份与精选表达资源](entries/2026-10-22-02.qmd)<br>统一ExperiTome品牌与Data入口；分离ExperiAtlas工程，扩展三物种直接同源、名称登记、GO/Reactome及精选组织表达资源，建立候选更新与私有维护流程。 | 23项核心测试、类型和生产构建、12项最终HTTP检查通过；浏览器核对三物种查询、名称／组织／GO证据、5份表达与分页、精确异构体。61份资产指纹、17份受保护文件不变、192份旧原型源文件归档核验通过；私有仓库212份允许文件同步并核对。主站本地116页链接检查通过。 私有每周检查首次Actions成功，报告ZIP指纹核验及本地同步完成。<br>local v0.2.0 review; private repository synchronized at 7adf512; no public deployment |
-| 2026-10-22<br>MAINT-20261022-01 | [跨物种组学工作台首版：基因、蛋白与定量](entries/2026-10-22-01.qmd)<br>建立线虫↔小鼠身份、同源mapping、蛋白/异构体注释及表达/本地定量原型，增加Tools入口；固定公共快照并保留完整证据。 | 类型与构建、14项核心测试、8项本地HTTP检查通过；浏览器核实身份/异构体/多成员/重复行、25条件RNA表达及本地定量解析；mapping TSV与精确异构体FASTA下载核对通过。定量下载授权未通过，未重试或绕过。24份上游原件指纹一致，17份既有方法/分析/品牌文件未变；本地115页、候选公开112页链接检查通过，176源文件允许清单不含私人研究数据或services。<br>local review prototype; no remote publication |
-| 2026-10-20<br>MAINT-20261020-01 | [共享计数公开接入与v0.2.1发布](entries/2026-10-20-01.qmd)<br>按明确授权公开独立计数服务并接入主站：新增浏览/点赞全站共享，刷新每日去重，点赞可取消。 | 5项SQLite核心、6项前端/SQLite组合测试通过；匿名GET/POST及跨域预检通过；公开包174源文件、110个HTML页面及本地113页链接检查通过；17份方法/分析/品牌文件哈希不变。 GitHub Actions构建/检查/部署成功；6项线上页面/代码检查通过；线上浏览器与独立匿名读取验证共享值、点赞/取消及刷新去重。<br>v0.2.1 deployed; public shared counter connected; commit 2911095 |
-| 2026-10-19<br>MAINT-20261019-08 | [首页共享计数与匿名互动服务](entries/2026-10-19-08.qmd)<br>准备持久化共享浏览/点赞、每日去重、状态式点赞和断网重试；独立计数服务已私有部署，公开接入待授权。 | 5项SQLite核心、6项前端/SQLite组合测试通过；本机D1接口7次调用及实际浏览器点赞/取消/刷新通过；候选公开版109页、本地112页链接检查通过；17份受检方法/分析/品牌文件未变。私有服务部署成功。<br>counter service v1 deployed owner-private; anonymous public access pending |
-| 2026-10-19<br>MAINT-20261019-07 | [v0.2.0公开更新与发布检查](entries/2026-10-19-07.qmd)<br>按维护者新指令发布积累内容：补齐分析/绘图下载的公开清单，更新设备材料与规范模板、总日志、首页和标志；原始研究资料继续本地保存。 | 公开包171源文件、108个HTML页链接/锚点/大小写/公开文件检查通过；14项DIA-NN合成测试和总日志/编写标准/分析检查通过；12份方法/算法/品牌文件哈希不变；首页互动口径文案更新，6项行为检查通过。部署后10项页面/下载核验通过，5份下载与源文件一致；线上浏览器首页/分析入口、点赞/取消/刷新通过。<br>v0.2.0 deployed; commit 77980c4; GitHub Actions 39254628424 succeeded |
-| 2026-10-19<br>MAINT-20261019-06 | [Experitome标志设计与页眉应用](entries/2026-10-19-06.qmd)<br>使用生图模型设计深青色E/书页标志，透明PNG接入项目名称旁；保留原标志和首页横幅，附生成来源与维护记录。 | 1254px透明PNG及原图/副本哈希一致；110页链接、3项HTTP检查与实际浏览器展示通过；总日志/编写标准/分析检查通过；8方法、原占位图、横幅和互动组件共11文件未变。<br>local logo preview; publication deferred |
-| 2026-10-19<br>MAINT-20261019-05 | [甲胺瓶签、绘图风格与首页互动预览](entries/2026-10-19-05.qmd)<br>补齐M102702瓶签并复核SDS参考密度；新增大字/简轴/无背景绘图规范与主题；首页增加明确标注的演示浏览量和可保留状态的点赞。 | 材料/照片/10页SDS关联通过；6项互动行为及实际浏览器点赞/取消/刷新检查通过；样例透明底/左下轴/无网格通过；109页链接、12项HTTP下载检查通过。消化参数不变，7个其他方法正文未变。<br>local preview with disclosed demo statistics; not deployed |
-| 2026-10-19<br>MAINT-20261019-04 | [DIA-NN实用选择与论文分析经验整理](entries/2026-10-19-04.qmd)<br>改为先DIA-NN分析、后filter；按情形推荐设置，增加论文/活动实例提炼的常规流程、包选择、习惯与分析计划模板。 | 14项合成测试、5条目版本/顺序、工具包哈希及算法不变检查通过；142份受检源文件与8方法正文哈希不变；107页本地HTML链接检查通过。<br>local accumulation; no publication |
-| 2026-10-19<br>MAINT-20261019-03 | [DIA-NN通用筛选与基础设置记录](entries/2026-10-19-03.qmd)<br>增加通用主报告筛选、参数配置、设置记录、日志提取与合成示例；按用户澄清保留上游RT-dependent后默认不额外归一化的策略。 | 14项合成测试、两配置端到端检查、工具包哈希及真实报告1000行投影兼容检查通过（非全量重跑）；原项目3文件与8方法正文哈希不变；103页本地HTML链接检查通过。<br>local draft; publication deferred |
-| 2026-10-19<br>MAINT-20261019-02 | [总维护日志、规范来源扩充与工作区整理](entries/2026-10-19-02.qmd)<br>明确先积累内容再上线；建立总日志和概述；归档STAR官方模板及MDAR/MIAPE参考；按依赖整理旧构建与临时文件。 | 本轮结构/总日志检查通过；9份官方原件校验通过；47组共1,609个归档文件哈希一致；25份原始文档及8个方法正文未变；100页本地HTML链接检查通过。<br>local accumulation; publication deferred |
-| 2026-10-19<br>MAINT-20261019-01 | [补充实验条件、设备身份与首版规范](entries/2026-10-19-01.qmd)<br>写入洗脱合并、biotin/DMSO、未测定pH和丙酮洗涤条件；建立首版标准与五类模板。 | 上轮保存报告：结构检查通过；93个HTML页面链接检查通过；7个页面/下载返回HTTP 200；25个原始文件哈希不变。不是本轮重新运行。<br>local-only; no remote update |
+可按实验路线查方法，在线阅图、分析数据、比对通路和检索公共数据。方法本身的版本与适用范围见[方法版本目录](../review/versions/index.qmd)。
 
-## 当前方法版本
-
-| 模块 | 方法版本 | 方法状态 |
-|---|---|---|
-| [MOD-PROT-001](../protocols/modules/MOD-PROT-001_蛋白定量与留样.qmd) | 0.4 | 草案 |
-| [MOD-PROT-002](../protocols/modules/MOD-PROT-002_蛋白沉淀.qmd) | 0.6 | 草案 |
-| [MOD-PROT-003](../protocols/modules/MOD-PROT-003_胰酶消化.qmd) | 0.6 | 草案 |
-| [MOD-PROT-004](../protocols/modules/MOD-PROT-004_C18-StageTip脱盐.qmd) | 0.5 | 草案 |
-| [MOD-PROT-005](../protocols/modules/MOD-PROT-005_肽段定量与上样.qmd) | 0.3 | 草案 |
-| [MOD-TURBOID-001](../protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd) | 0.9 | 草案 |
-| [MOD-TURBOID-002](../protocols/modules/MOD-TURBOID-002_TurboID标记与验证.qmd) | 0.7 | 草案 |
-| [MOD-WORM-001](../protocols/modules/MOD-WORM-001_线虫收集与裂解.qmd) | 0.7 | 草案 |
-
-## 后续维护约定
-
-每轮新增唯一维护编号与整体概述，记录来源取得、检查、文件整理、未决项及发布状态。模块版本历史继续独立维护；文档整理不自动升级方法验证状态。
-
-[总维护记录模板](../templates/maintenance-entry.qmd.txt)。早期没有总日志的维护不凭印象补成精确时间线；如补建，注明依据与补记性质。
+[下载各版本](https://github.com/heshuaihan/ExperiTome/releases)

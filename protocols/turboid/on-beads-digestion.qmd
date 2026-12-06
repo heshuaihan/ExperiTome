@@ -98,10 +98,6 @@ Artan 等线虫文献例：用 **50 µL 1 M 尿素 / 50 mM 碳酸氢铵**重悬�
 
 不得把固定文献酶量泛化到所有磁珠或总裂解量，也不默认本地使用文献改性珠。要做位点检测须另建流程。
 
-## 依据与维护
+## 依据与版本
 
 [SRC-040 Artan 等线虫 TurboID](https://doi.org/10.1016/j.jbc.2022.102343) · [Branon 等早期 TurboID 方法](https://doi.org/10.1038/nbt.4201) · [线虫 DIA 位点与蛋白级区别](https://doi.org/10.1038/s44318-025-00660-5)。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

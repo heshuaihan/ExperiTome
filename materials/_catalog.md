@@ -2,7 +2,7 @@
 
 ## 核心制样与标记材料
 
-点击材料名称查看配制、保存、来源位置与操作入口。未注明的等级、盐型与批次信息不推定。
+点击带链接的材料名称查看配制、保存和操作入口。未注明的等级和盐型以厂家说明为准。
 
 | 材料 / 厂家与货号 | 规格、等级或形式 | 身份状态 |
 |---|---|---|
@@ -40,98 +40,98 @@
 
 ## 质谱制样与 TurboID 核心材料
 
-| 材料 / 厂家与货号 | 规格及来源 | 产品资料 / 状态 |
+| 材料 / 厂家与货号 | 规格 | 产品资料 / 状态 |
 |---|---|---|
-| [Protease and phosphatase inhibitor cocktail MS-safe 50X](../materials/reagents/MAT-001_P1048.qmd)<br>Beyotime · **P1048** | 1 mL or 5 mL according to catalog<br>研究资料附录 A.1，PDF 第 64 页（SRC-016）；手稿 Methods（SRC-001） | [产品资料](https://www.beyotime.com/product/P1048.htm)<br>历史手稿产品；当前线虫路线使用A32965 |
-| Pierce High Capacity Streptavidin Agarose Resin<br>Thermo Scientific · **20359** | 5 mL per manufacturer page; lab pack unconfirmed<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | [产品资料](https://www.thermofisher.cn/order/catalog/product/20359)<br>历史货号；当前路线使用20357 |
+| [Protease and phosphatase inhibitor cocktail MS-safe 50X](../materials/reagents/MAT-001_P1048.qmd)<br>Beyotime · **P1048** | 1 mL or 5 mL according to catalog | [产品资料](https://www.beyotime.com/product/P1048.htm)<br>历史手稿产品；当前线虫路线使用A32965 |
+| Pierce High Capacity Streptavidin Agarose Resin<br>Thermo Scientific · **20359** | 5 mL per manufacturer page; lab pack unconfirmed | [产品资料](https://www.thermofisher.cn/order/catalog/product/20359)<br>历史货号；当前路线使用20357 |
 
 ## 培养、标记及其他材料
 
-| 材料 / 厂家与货号 | 规格及来源 | 产品资料 / 状态 |
+| 材料 / 厂家与货号 | 规格 | 产品资料 / 状态 |
 |---|---|---|
-| Ammonium chloride-15N<br>Cambridge Isotope Laboratories · **NLM-467-5** | 原始表未注明规格/等级<br>手稿 Methods（SRC-001） | [产品资料](https://labchem-wako.fujifilm.com/jp/product/detail/W01OCLNLM-467.html)<br>来源记录；不等同于当前库存确认 |
-| DMEM low glucose<br>Gibco · **C11885500BT** | 500 mL according to official brochure<br>研究资料附录 A.1，PDF 第 65 页（SRC-016）；手稿 Methods（SRC-001） | [产品资料](https://documents.thermofisher.com/TFS-Assets/BID/brochures/gibco-basic-br-4-ja.pdf)<br>来源记录；不等同于当前库存确认 |
-| Fetal bovine serum<br>Procell · **164210-50** | 原始表未注明规格/等级<br>手稿 Methods（SRC-001） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Penicillin-Streptomycin 100X<br>Gibco · **15140148** | 20 mL<br>研究资料附录 A.1，PDF 第 65 页（SRC-016）；手稿 Methods（SRC-001） | [产品资料](https://www.thermofisher.cn/order/catalog/product/15140148)<br>来源记录；不等同于当前库存确认 |
-| Trypsin-EDTA 0.05 percent with phenol red<br>Gibco · **25300054** | 100 mL<br>研究资料附录 A.1，PDF 第 65 页（SRC-016）；手稿 Methods（SRC-001） | [产品资料](https://www.thermofisher.cn/order/catalog/product/25300054)<br>来源记录；不等同于当前库存确认 |
-| PBS formulation as reported in manuscript<br>Gibco · **C10010S00BT** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016）；手稿 Methods（SRC-001） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| YPD medium<br>Sangon · **A507022-0250** | 原始表未注明规格/等级<br>手稿 Methods（SRC-001） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| RIPA Lysis Buffer Strong<br>Beyotime · **P0013B** | 100 mL<br>研究资料附录 A.1，PDF 第 65 页（SRC-016）；手稿 Methods（SRC-001） | [产品资料](https://www.beyotime.com/Manual/P0013B-RIPA%E8%A3%82%E8%A7%A3%E6%B6%B2_%E5%BC%BA_.pdf)<br>来源记录；不等同于当前库存确认 |
-| Peptone, Bacto<br>BD Bacto · **211677** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Agar, Bacto<br>BD Bacto · **214010** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Cholesterol<br>Sigma-Aldrich · **C8503** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Potassium dihydrogen phosphate (KH2PO4)<br>Sigma-Aldrich · **P5655** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Dipotassium hydrogen phosphate (K2HPO4)<br>Sigma-Aldrich · **P3786** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Magnesium sulfate heptahydrate<br>Sigma-Aldrich · **M1880** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Disodium hydrogen phosphate<br>Sigma-Aldrich · **V900061** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Trioxsalen<br>Sigma-Aldrich · **T6137** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Ammonium chloride-15N (15N, 99%)<br>Cambridge Isotope Laboratories · **NLM-467** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| DMEM basic (1x)<br>Gibco · **C11885500BT** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Fetal bovine serum<br>Procell · **164210** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| YBD medium<br>Sangon Biotech · **A507022** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| LB broth<br>Sangon Biotech · **A507002** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| LB agar<br>Sangon Biotech · **A507003** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Sucrose<br>Sangon Biotech · **A502792** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Floxuridine (FUdR)<br>Solarbio · **F8830** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Zeba dye and biotin removal spin columns<br>Thermo Scientific · **A44298** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 40 micrometer cell strainer<br>Biosharp · **BS-40-XBS** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF第66页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Ammonium chloride-15N<br>Cambridge Isotope Laboratories · **NLM-467-5** | 原始表未注明规格/等级 | [产品资料](https://labchem-wako.fujifilm.com/jp/product/detail/W01OCLNLM-467.html)<br>来源记录；不等同于当前库存确认 |
+| DMEM low glucose<br>Gibco · **C11885500BT** | 500 mL according to official brochure | [产品资料](https://documents.thermofisher.com/TFS-Assets/BID/brochures/gibco-basic-br-4-ja.pdf)<br>来源记录；不等同于当前库存确认 |
+| Fetal bovine serum<br>Procell · **164210-50** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Penicillin-Streptomycin 100X<br>Gibco · **15140148** | 20 mL | [产品资料](https://www.thermofisher.cn/order/catalog/product/15140148)<br>来源记录；不等同于当前库存确认 |
+| Trypsin-EDTA 0.05 percent with phenol red<br>Gibco · **25300054** | 100 mL | [产品资料](https://www.thermofisher.cn/order/catalog/product/25300054)<br>来源记录；不等同于当前库存确认 |
+| PBS formulation as reported in manuscript<br>Gibco · **C10010S00BT** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| YPD medium<br>Sangon · **A507022-0250** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| RIPA Lysis Buffer Strong<br>Beyotime · **P0013B** | 100 mL | [产品资料](https://www.beyotime.com/Manual/P0013B-RIPA%E8%A3%82%E8%A7%A3%E6%B6%B2_%E5%BC%BA_.pdf)<br>来源记录；不等同于当前库存确认 |
+| Peptone, Bacto<br>BD Bacto · **211677** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Agar, Bacto<br>BD Bacto · **214010** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Cholesterol<br>Sigma-Aldrich · **C8503** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Potassium dihydrogen phosphate (KH2PO4)<br>Sigma-Aldrich · **P5655** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Dipotassium hydrogen phosphate (K2HPO4)<br>Sigma-Aldrich · **P3786** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Magnesium sulfate heptahydrate<br>Sigma-Aldrich · **M1880** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Disodium hydrogen phosphate<br>Sigma-Aldrich · **V900061** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Trioxsalen<br>Sigma-Aldrich · **T6137** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Ammonium chloride-15N (15N, 99%)<br>Cambridge Isotope Laboratories · **NLM-467** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| DMEM basic (1x)<br>Gibco · **C11885500BT** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Fetal bovine serum<br>Procell · **164210** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| YBD medium<br>Sangon Biotech · **A507022** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| LB broth<br>Sangon Biotech · **A507002** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| LB agar<br>Sangon Biotech · **A507003** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Sucrose<br>Sangon Biotech · **A502792** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Floxuridine (FUdR)<br>Solarbio · **F8830** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Zeba dye and biotin removal spin columns<br>Thermo Scientific · **A44298** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 40 micrometer cell strainer<br>Biosharp · **BS-40-XBS** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
 
 ## 克隆与分子生物学
 
-| 材料 / 厂家与货号 | 规格及来源 | 产品资料 / 状态 |
+| 材料 / 厂家与货号 | 规格 | 产品资料 / 状态 |
 |---|---|---|
-| DH5alpha competent cells<br>Vazyme · **C502** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Plasmid pAS31<br>Addgene · **118220** | plasmid; format not stated<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Plasmid pGH8<br>Addgene · **19359** | plasmid; format not stated<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Plasmid pCFJ90<br>Addgene · **19327** | plasmid; format not stated<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Plasmid pCFJ104<br>Addgene · **19328** | plasmid; format not stated<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Plasmid pCFJ601<br>Addgene · **34874** | plasmid; format not stated<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 2x Phanta Flash Master Mix DyePlus<br>Vazyme · **P520** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| ClonExpress Ultra One Step Cloning Kit V2<br>Vazyme · **C116** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 20x PBS buffer<br>Sangon Biotech · **B548117** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 50x Tris-Acetate-EDTA buffer<br>Biosharp · **BL533A** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| DNA Marker 250-12000 bp<br>Sangon Biotech · **B500352** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| DNA Purification Kit<br>Tiangen · **DP214** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| E.Z.N.A. Plasmid Mini Kit I<br>Omega Bio-tek · **D6943** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| FesI restriction enzyme<br>New England Biolabs · **R0588S** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| SmaI restriction enzyme<br>New England Biolabs · **R0180S** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| XmaI restriction enzyme<br>New England Biolabs · **R0141S** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| AscI restriction enzyme<br>New England Biolabs · **R0558S** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| DH5alpha competent cells<br>Vazyme · **C502** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Plasmid pAS31<br>Addgene · **118220** | plasmid; format not stated | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Plasmid pGH8<br>Addgene · **19359** | plasmid; format not stated | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Plasmid pCFJ90<br>Addgene · **19327** | plasmid; format not stated | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Plasmid pCFJ104<br>Addgene · **19328** | plasmid; format not stated | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Plasmid pCFJ601<br>Addgene · **34874** | plasmid; format not stated | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 2x Phanta Flash Master Mix DyePlus<br>Vazyme · **P520** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| ClonExpress Ultra One Step Cloning Kit V2<br>Vazyme · **C116** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 20x PBS buffer<br>Sangon Biotech · **B548117** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 50x Tris-Acetate-EDTA buffer<br>Biosharp · **BL533A** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| DNA Marker 250-12000 bp<br>Sangon Biotech · **B500352** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| DNA Purification Kit<br>Tiangen · **DP214** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| E.Z.N.A. Plasmid Mini Kit I<br>Omega Bio-tek · **D6943** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| FesI restriction enzyme<br>New England Biolabs · **R0588S** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| SmaI restriction enzyme<br>New England Biolabs · **R0180S** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| XmaI restriction enzyme<br>New England Biolabs · **R0141S** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| AscI restriction enzyme<br>New England Biolabs · **R0558S** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
 
 ## WB / IF 与蛋白检测
 
-| 材料 / 厂家与货号 | 规格及来源 | 产品资料 / 状态 |
+| 材料 / 厂家与货号 | 规格 | 产品资料 / 状态 |
 |---|---|---|
-| HRP-conjugated streptavidin antibody<br>Beyotime Biotechnology · **A0303** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Streptavidin Alexa Fluor 647<br>Invitrogen · **S32357** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| DAPI<br>Sangon Biotech · **E607303** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Nucleic acid dyes<br>Tanon · **170-3006** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 63 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Coomassie Blue Fast Staining Solution<br>Beyotime Biotechnology · **P0017F** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Protein Stains O<br>Sangon Biotech · **C510027** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| BSA Fraction V<br>Beyotime Biotechnology · **ST023** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| PageRuler prestained protein ladder<br>Thermo Scientific · **26616** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 4% paraformaldehyde fixative<br>Sangon Biotech · **E672002** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 64 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Tris-buffered saline (TBS)<br>Sangon Biotech · **A510025** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Methanol, molecular biology grade<br>Sangon Biotech · **A506806** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Ethanol, absolute<br>Sangon Biotech · **A500737** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 65 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| ECL chemiluminescent substrate<br>Beyotime Biotechnology · **P0018AM** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| QuickBlock Western blocking buffer<br>Beyotime Biotechnology · **P0252** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 20x MOPS/SDS running buffer<br>Sangon Biotech · **C506051** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 10x wet-method transfer buffer<br>Sangon Biotech · **C520003** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| 5x protein loading buffer<br>Sangon Biotech · **C508320** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| SimplePAGE 4-12% Bis-Tris SDS-PAGE gels<br>Sangon Biotech · **E613001** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| PVDF membrane<br>Millipore · **IPVH00010** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Anti-fade mounting medium<br>Sangon Biotech · **E675011** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Poly-L-lysine-coated slides<br>Sangon Biotech · **E678002** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Vaseline<br>Sangon Biotech · **A510146** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| HRP-conjugated streptavidin antibody<br>Beyotime Biotechnology · **A0303** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Streptavidin Alexa Fluor 647<br>Invitrogen · **S32357** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| DAPI<br>Sangon Biotech · **E607303** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Nucleic acid dyes<br>Tanon · **170-3006** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Coomassie Blue Fast Staining Solution<br>Beyotime Biotechnology · **P0017F** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Protein Stains O<br>Sangon Biotech · **C510027** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| BSA Fraction V<br>Beyotime Biotechnology · **ST023** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| PageRuler prestained protein ladder<br>Thermo Scientific · **26616** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 4% paraformaldehyde fixative<br>Sangon Biotech · **E672002** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Tris-buffered saline (TBS)<br>Sangon Biotech · **A510025** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Methanol, molecular biology grade<br>Sangon Biotech · **A506806** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Ethanol, absolute<br>Sangon Biotech · **A500737** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| ECL chemiluminescent substrate<br>Beyotime Biotechnology · **P0018AM** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| QuickBlock Western blocking buffer<br>Beyotime Biotechnology · **P0252** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 20x MOPS/SDS running buffer<br>Sangon Biotech · **C506051** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 10x wet-method transfer buffer<br>Sangon Biotech · **C520003** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| 5x protein loading buffer<br>Sangon Biotech · **C508320** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| SimplePAGE 4-12% Bis-Tris SDS-PAGE gels<br>Sangon Biotech · **E613001** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| PVDF membrane<br>Millipore · **IPVH00010** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Anti-fade mounting medium<br>Sangon Biotech · **E675011** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Poly-L-lysine-coated slides<br>Sangon Biotech · **E678002** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Vaseline<br>Sangon Biotech · **A510146** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
 
 ## 液相色谱柱与进样
 
-| 材料 / 厂家与货号 | 规格及来源 | 产品资料 / 状态 |
+| 材料 / 厂家与货号 | 规格 | 产品资料 / 状态 |
 |---|---|---|
-| PepMap NeoTrap cartridge<br>Thermo Scientific · **174500** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| EASY-Spray HPLC column<br>Thermo Scientific · **ES906** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Acclaim PepMap 100 C18 column<br>Thermo Scientific · **160454** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Aurora Ultimate CSI C18 UHPLC column<br>Aurora · **AUR3-25075C18-CSI** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Acclaim PepMap 100 C18 column<br>Thermo Scientific · **164535** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
-| Acclaim PepMap 100 C18 HPLC columns<br>Thermo Scientific · **164942** | 原始表未注明规格/等级<br>研究资料附录 A.1，PDF 第 66 页（SRC-016） | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| PepMap NeoTrap cartridge<br>Thermo Scientific · **174500** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| EASY-Spray HPLC column<br>Thermo Scientific · **ES906** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Acclaim PepMap 100 C18 column<br>Thermo Scientific · **160454** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Aurora Ultimate CSI C18 UHPLC column<br>Aurora · **AUR3-25075C18-CSI** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Acclaim PepMap 100 C18 column<br>Thermo Scientific · **164535** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |
+| Acclaim PepMap 100 C18 HPLC columns<br>Thermo Scientific · **164942** | 原始表未注明规格/等级 | 产品资料待关联<br>来源记录；不等同于当前库存确认 |

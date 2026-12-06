@@ -91,10 +91,6 @@ body-classes: "protocol-detail"
 
 介质、时长、单位不同时不直接量化效应大小；没有完整轨迹时不能还原重走路段。
 
-## 依据与维护
+## 依据与版本
 
 本地 Day 21 locomotion 与 swimming bending 的方法口径；不收入未公开的组均值或原始结果。[Li 等 Fig. 2](https://doi.org/10.1016/j.cub.2015.12.068) · [Bansal 等 Fig. 4](https://doi.org/10.1073/pnas.1412192112)。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[两窗计数及汇总示例修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

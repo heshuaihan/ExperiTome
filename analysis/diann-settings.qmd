@@ -48,8 +48,8 @@ Scan window尚无经验时也可先自动，再按代表性run核定。[官网�
 
 填写[设置记录空表](diann/settings-record.template.json)：实际软件版本、输入清单、FASTA/谱库版本与哈希、关键选择及完成状态。通用页写“最新稳定版”，运行记录写具体版本。
 
-工具包中的`diann_settings.py`提取日志显式参数，使用方式见[工具说明](diann/README.md.txt)。历史日志核对留在[上轮维护记录](../maintenance/entries/2026-10-19-03.qmd)，不作为本页默认推荐。`--rt-profiling`是谱库RT/IM处理；归一化看Cross-run normalisation及实际日志。
+工具包中的`diann_settings.py`提取日志显式参数，使用方式见[工具说明](diann/README.md.txt)。历史日志核对留在，不作为本页默认推荐。`--rt-profiling`是谱库RT/IM处理；归一化看Cross-run normalisation及实际日志。
 
 ## 版本
 
-v0.2.0 · 2026-10-19：先运行DIA-NN，再filter；从解释旧日志改成按情形选设置，补仪器推荐与IP例外。v0.1.0工具包保留。[本轮维护](../maintenance/entries/2026-10-19-04.qmd)
+v0.2.0 · 2026-10-19：先运行DIA-NN，再filter；从解释旧日志改成按情形选设置，补仪器推荐与IP例外。v0.1.0工具包保留。

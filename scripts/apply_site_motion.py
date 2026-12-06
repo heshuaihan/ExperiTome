@@ -51,7 +51,7 @@ def decorate(data, assets):
     return data[:offset] + START + assets + END + data[offset:]
 
 
-def apply_site_motion(site):
+def apply_site_motion(site, additional_assets=None):
     site = Path(site)
     if not site.is_dir():
         raise ValueError(f"Rendered site folder does not exist: {site}")
@@ -83,8 +83,12 @@ def apply_site_motion(site):
             base = posixpath.relpath("assets", page.relative_to(site).parent.as_posix()).encode()
             assets = (b'<link rel="stylesheet" href="' + base + b'/site-motion.css">'
                       b'<script defer src="' + base + b'/site-motion.js"></script>')
+        elif additional_assets and re.search(br'</(?:head|title)\s*>', data, re.I):
+            assets = b''
         else:
             continue
+        if additional_assets:
+            assets += additional_assets(page.relative_to(site))
         result = decorate(original_html(data), assets)
         if result != data:
             page.write_bytes(result)

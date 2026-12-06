@@ -38,6 +38,6 @@ description: "HEPES/NaCl 稀释、树脂预洗、洗涤和洗脱配方。"
 
 ## 依据
 
-原始富集配方SRC-004；储液规格见对应试剂条目。[来源差异](../../review/MOD-TURBOID-001_富集审核.qmd)。
+原始富集配方SRC-004；储液规格见对应试剂条目。
 
 [返回富集操作](../../protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd)

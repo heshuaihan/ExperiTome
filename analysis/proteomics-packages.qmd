@@ -45,4 +45,4 @@ Python保存`python --version`和`python -m pip freeze`；R保存`sessionInfo()`
 
 [limma](https://bioconductor.org/packages/release/bioc/html/limma.html) · [clusterProfiler](https://bioconductor.org/packages/release/bioc/html/clusterProfiler.html) · [GSEApy](https://gseapy.readthedocs.io/en/latest/gseapy_example.html) · [scikit-learn PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) · [fgsea](https://bioconductor.org/packages/release/bioc/html/fgsea.html)
 
-v0.1.0 · 2026-10-19。包用途与选择依据活动代码和官方说明整理，未运行安装、升级或全套研究分析。[实例来源](practice-cases.qmd) · [本轮维护](../maintenance/entries/2026-10-19-04.qmd)
+v0.1.0 · 2026-10-19。包用途与选择依据活动代码和官方说明整理，未运行安装、升级或全套研究分析。[实例来源](practice-cases.qmd)

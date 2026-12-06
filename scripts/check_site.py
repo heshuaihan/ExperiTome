@@ -77,8 +77,20 @@ def main():
                     current=current/part
     if args.public:
         forbidden_ext={'.pdf','.docx','.doc','.pptx','.xlsx'}
+        owner_files={'review/readiness.html','review/materials_identity.html','review/index.html','review/publishing.html',
+                     'review/launch-checklist.html','sources/archive.html','sources/index.html','maintenance/workspace.html','roadmap.html'}
+        owner_terms=('data-owner-tools','data-owner-material','ExperiTome-inbox','MAINT-20261204-01','⟦内部链接⟧')
+        release_aliases={'2026-12-03-03-v070-release.html','2026-12-02-05-v060-release.html','2026-12-02-01-v050-release.html'}
         for p in root.rglob('*'):
             rel=p.relative_to(root)
+            if p.is_file() and (rel.as_posix() in owner_files or
+                                (rel.as_posix().startswith('maintenance/entries/') and p.name not in release_aliases) or
+                                p.name in {'owner-tools.js','owner-tools.css','notes.sqlite3','lot_register.csv'}):
+                errors.append({'file':rel.as_posix(),'error':'maintainer resource in visitor edition'})
+            if p.is_file() and (p.suffix=='.html' or rel.as_posix() in {'search.json','materials/reagent_catalog.csv'}):
+                contents=p.read_text(encoding='utf-8')
+                if any(term in contents for term in owner_terms):
+                    errors.append({'file':rel.as_posix(),'error':'maintainer content in visitor edition'})
             if p.is_file() and ((p.suffix.lower() in forbidden_ext and rel.as_posix() not in PUBLIC_PROTOCOL_DOWNLOADS)
                                 or any(x.lower() in ('history','tmp','views','output') for x in rel.parts)):
                 errors.append({'file':str(p.relative_to(root)),'error':'unapproved public file'})

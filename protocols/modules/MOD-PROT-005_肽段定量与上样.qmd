@@ -155,8 +155,8 @@ body-classes: "protocol-detail"
 - 记录样品实测/回算浓度、稀释倍数、复溶体积、每针目标质量、上样体积及平台。
 - 未使用的试剂盒组分按说明书 **4°C** 保存；显色孔中的样品不用于后续实验。
 
-## 依据与维护
+## 依据与版本
 
 [Pierce 23275 官方说明书](https://documents.thermofisher.com/TFS-Assets/LSG/manuals/23275_quantpeptide_color_UG.pdf) · [产品与 FAQ](https://www.thermofisher.cn/order/catalog/product/23275/faqs)。
 
-[参数解释与历史方案](../../review/details/MOD-PROT-005.qmd) · [版本记录](../../review/versions/MOD-PROT-005.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-PROT-005.qmd) · [版本记录](../../review/versions/MOD-PROT-005.qmd)

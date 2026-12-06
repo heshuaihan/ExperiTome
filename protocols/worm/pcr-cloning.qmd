@@ -105,10 +105,6 @@ body-classes: "protocol-detail"
 
 限本库线虫研究。产品参数为参考；本地实际共编辑用量和成功率需批次证据。
 
-## 依据与维护
+## 依据与版本
 
 本地 V2（SRC-082）、中文《CRISPR-敲入》与 NM PDF、《分子克隆实验指南》第 4 版。[NEB Q5](https://www.neb.com/en-us/protocols/pcr-using-q5-high-fidelity-dna-polymerase-m0491) · [NEBuilder HiFi](https://www.neb.com/en/protocols/nebuilder-hifi-dna-assembly-reaction-protocol) · [Paix 等](https://doi.org/10.1534/genetics.115.179382) · [FLP-on](https://pmc.ncbi.nlm.nih.gov/articles/PMC4905529/)。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[检索摘要修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

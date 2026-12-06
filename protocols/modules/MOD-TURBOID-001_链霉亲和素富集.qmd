@@ -16,7 +16,6 @@ reagent_ids: [MAT-014, MAT-043, MAT-051, MAT-058, MAT-059, MAT-067, MAT-097]
 buffer_ids: [BUF-TURBOID-001]
 instrument_ids: []
 order: 30
-review_page: "../../review/MOD-TURBOID-001_富集审核.qmd"
 keywords: [TurboID, streptavidin, biotin, enrichment, flow-through]
 presentation_updated: "2026-10-19"
 body-classes: "protocol-detail"
@@ -129,8 +128,8 @@ Wash I、Wash II **各洗 2 轮**，每轮约 **10 倍沉降树脂体积**。充
 
 本页是实验室当前采用的草案。预洗总轮数、转子/×g及富集缓冲液实测pH未齐；输入/FT/洗脱的定量性能验证仍需批次证据。未建立洗脱后统一暂停保存期限，按计划接入沉淀；若暂停，记录温度与时长并标为批次偏差。
 
-## 依据与维护
+## 依据与版本
 
-[Pierce 树脂官方指南](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0011198_Pierce_Streptavidin_Agarose_Resins_UG.pdf)用于产品身份核对；本地加热洗脱采用实验室记录。[完整参数审核](../../review/MOD-TURBOID-001_富集审核.qmd)。
+[Pierce 树脂官方指南](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0011198_Pierce_Streptavidin_Agarose_Resins_UG.pdf)用于产品身份核对；本地加热洗脱采用实验室记录。
 
-[参数解释与历史方案](../../review/details/MOD-TURBOID-001.qmd) · [版本记录](../../review/versions/MOD-TURBOID-001.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-TURBOID-001.qmd) · [版本记录](../../review/versions/MOD-TURBOID-001.qmd)

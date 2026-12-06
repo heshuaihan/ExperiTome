@@ -49,11 +49,11 @@ last_reviewed: "2026-10-17"
 
 配制较小工作体积时按比例缩放全部组分；A32965 名义 50× 储备液为终体积的 1/50，且其体积计入最终总体积。
 
-## 依据与维护
+## 依据与版本
 
 - 实验室原始配液表：SRC-002、SRC-004；最终组成及 pH 7.4 的手稿记录：SRC-001。
 - 货号出处：SRC-016（PQE Appendix A.1）。
 - [HEPES H433401 官方产品页](https://www.aladdinsci.com/us_en/hepes-solution-aladdin-scientific-h433401.html)：核对 1 M 产品身份；最终裂解液 pH 仍以实际测定为准。
 - [HEPES 缓冲液 pH 7.4 配制示例](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560696/)：方法以 1 M NaOH 滴定至 pH 7.4；此处作为滴定液浓度的操作参考，不代表所有缓冲液均有相同 NaOH 用量。
 - [A32965 官方说明书](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016069_216214_PierceProteaseInhibitorTablets_PI.pdf) · [试剂与储备液依据](../reagents/MAT-096_A32965.qmd)。
-- [本模块审核与历史](../../review/MOD-WORM-001_裂解审核.qmd)。本配方为实验室方法，不将某个单一试剂的厂家资料当作完整线虫裂解流程的验证。
+- 本配方为实验室方法，不将某个单一试剂的厂家资料当作完整线虫裂解流程的验证。

@@ -59,7 +59,7 @@ SRC-004 的洗脱记录为 **95°C、5 min、800 rpm**。800 rpm 是加热过程
 ## 来源
 
 - [TurboID 链霉亲和素富集与洗脱](../protocols/modules/MOD-TURBOID-001_链霉亲和素富集.qmd)
-- [TurboID 富集参数审核](../review/MOD-TURBOID-001_富集审核.qmd)
 
 
-[本次来源核对](../review/updates_20261019.qmd) · [设备登记模板](../templates/instrument-template.qmd.txt)
+
+[设备登记模板](../templates/instrument-template.qmd.txt)

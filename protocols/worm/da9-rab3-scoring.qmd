@@ -96,8 +96,7 @@ body-classes: "protocol-detail"
 
 这里评估荧光标记的树突定位。单凭该读数无法确认形成了功能性突触或判断囊泡运输方向。本页的评分规则是供复核的本地草案，判读一致性和适用的成像范围仍需用真实原图验证。
 
-## 依据与维护
+## 依据与版本
 
 - DA9 的解剖定位及树突 GFP::RAB-3 阳性个体比例可参见原始研究图 1。本文的弥散分类、练习数据和判读表为本地整理。[Poon 等，Nature，图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3912858/)
 - Fiji 导入和 ImageJ 选区管理可复核两份操作说明。[Bio-Formats 图像导入](https://imagej.net/imagej-wiki-static/Importing_Image_Files) · [ImageJ User Guide，ROI Manager](https://imagej.net/ij/docs/guide/146-30.html)
-- [2026-12-01 新增判读模块及路线修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

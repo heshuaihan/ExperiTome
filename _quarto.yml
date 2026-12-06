@@ -26,50 +26,6 @@
       "index.qmd",
       "instruments/index.qmd",
       "licensing/index.qmd",
-      "maintenance/entries/2026-10-19-01.qmd",
-      "maintenance/entries/2026-10-19-02.qmd",
-      "maintenance/entries/2026-10-19-03.qmd",
-      "maintenance/entries/2026-10-19-04.qmd",
-      "maintenance/entries/2026-10-19-05.qmd",
-      "maintenance/entries/2026-10-19-06.qmd",
-      "maintenance/entries/2026-10-19-07.qmd",
-      "maintenance/entries/2026-10-19-08.qmd",
-      "maintenance/entries/2026-10-20-01.qmd",
-      "maintenance/entries/2026-10-22-01.qmd",
-      "maintenance/entries/2026-10-22-02.qmd",
-      "maintenance/entries/2026-10-22-03.qmd",
-      "maintenance/entries/2026-10-22-04.qmd",
-      "maintenance/entries/2026-10-23-01.qmd",
-      "maintenance/entries/2026-10-23-02.qmd",
-      "maintenance/entries/2026-10-24-01-experianalysis.qmd",
-      "maintenance/entries/2026-10-24-02-experitome-workspace-nodes.qmd",
-      "maintenance/entries/2026-10-25-01-public-analysis-profile.qmd",
-      "maintenance/entries/2026-10-27-01-atlas-mapping.qmd",
-      "maintenance/entries/2026-10-29-01-workspace-review-and-local-analysis-charts.qmd",
-      "maintenance/entries/2026-11-11-01-experiprotocol-and-workbench.qmd",
-      "maintenance/entries/2026-11-18-01-multiomics-workspace.qmd",
-      "maintenance/entries/2026-11-18-02-analysis-figures.qmd",
-      "maintenance/entries/2026-11-18-03-source-qc-workspaces.qmd",
-      "maintenance/entries/2026-11-20-01-reader-and-figures.qmd",
-      "maintenance/entries/2026-11-21-01-protocol-routes.qmd",
-      "maintenance/entries/2026-11-21-02-website-release.qmd",
-      "maintenance/entries/2026-11-29-01-worm-crispr.qmd",
-      "maintenance/entries/2026-12-01-01-protocol-expansion.qmd",
-      "maintenance/entries/2026-12-01-02-protocol-route-cards.qmd",
-      "maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd",
-      "maintenance/entries/2026-12-01-04-research-workflows.qmd",
-      "maintenance/entries/2026-12-01-05-product-workspaces.qmd",
-      "maintenance/entries/2026-12-01-06-product-review.qmd",
-      "maintenance/entries/2026-12-01-07-study-pathway-phenotype.qmd",
-      "maintenance/entries/2026-12-01-08-pathway-library-protocol-submissions.qmd",
-      "maintenance/entries/2026-12-02-01-v050-release.qmd",
-      "maintenance/entries/2026-12-02-02-v050-deployment.qmd",
-      "maintenance/entries/2026-12-02-03-visualization-and-tools.qmd",
-      "maintenance/entries/2026-12-02-04-marker-imaging-figures.qmd",
-      "maintenance/entries/2026-12-02-05-v060-release.qmd",
-      "maintenance/entries/2026-12-03-01-open-figure-studio.qmd",
-      "maintenance/entries/2026-12-03-02-library-protocol-bca-motion.qmd",
-      "maintenance/entries/2026-12-03-03-v070-release.qmd",
       "maintenance/index.qmd",
       "materials/buffers/BUF-BCA-001_工作液.qmd",
       "materials/buffers/BUF-TURBOID-001_富集缓冲液.qmd",
@@ -143,11 +99,6 @@
       "protocols/worm/pcr-cloning.qmd",
       "protocols/worm/transgenic-lines.qmd",
       "protocols/worm/turboid-wb-if.qmd",
-      "review/MOD-PROT-001_BCA审核.qmd",
-      "review/MOD-PROT-002_沉淀审核.qmd",
-      "review/MOD-TURBOID-001_富集审核.qmd",
-      "review/MOD-TURBOID-002_标记与验证审核.qmd",
-      "review/MOD-WORM-001_裂解审核.qmd",
       "review/details/MAT-096.qmd",
       "review/details/MOD-PROT-001.qmd",
       "review/details/MOD-PROT-002.qmd",
@@ -158,14 +109,6 @@
       "review/details/MOD-TURBOID-002.qmd",
       "review/details/MOD-WORM-001.qmd",
       "review/details/index.qmd",
-      "review/index.qmd",
-      "review/launch-checklist.qmd",
-      "review/materials_identity.qmd",
-      "review/project-identity.qmd",
-      "review/publishing.qmd",
-      "review/readiness.qmd",
-      "review/reagents_20261018.qmd",
-      "review/updates_20261019.qmd",
       "review/versions/MOD-PROT-001.qmd",
       "review/versions/MOD-PROT-002.qmd",
       "review/versions/MOD-PROT-003.qmd",
@@ -177,10 +120,6 @@
       "review/versions/PROT-TURBOID-001.qmd",
       "review/versions/PROT-WORM-001.qmd",
       "review/versions/index.qmd",
-      "roadmap.qmd",
-      "sources/index.qmd",
-      "standards/index.qmd",
-      "standards/quality-checklist.qmd",
       "standards/reference-frameworks.qmd",
       "tools/bca.qmd",
       "tools/calculators.qmd",
@@ -188,6 +127,8 @@
       "tools/index.qmd",
       "tools/loading.qmd",
       "tools/markers.qmd",
+      "tools/plasmids.qmd",
+      "tools/sequences.qmd",
       "visualization/comparisons.qmd",
       "visualization/compose.qmd",
       "visualization/elements.qmd",
@@ -267,6 +208,14 @@
               "href": "materials/index.qmd"
             },
             {
+              "text": "引物与序列库",
+              "href": "tools/sequences.qmd"
+            },
+            {
+              "text": "质粒库",
+              "href": "tools/plasmids.qmd"
+            },
+            {
               "text": "仪器",
               "href": "instruments/index.qmd"
             },
@@ -292,6 +241,10 @@
             {
               "text": "更新记录",
               "href": "maintenance/index.qmd"
+            },
+            {
+              "text": "维护者登录",
+              "href": "https://experitome-notes.heshuaihan.chatgpt.site/"
             }
           ]
         }
@@ -402,6 +355,8 @@
         "style": "docked",
         "contents": [
           "tools/index.qmd",
+          "tools/sequences.qmd",
+          "tools/plasmids.qmd",
           "tools/calculators.qmd",
           "tools/bca.qmd",
           "tools/loading.qmd",
@@ -531,25 +486,19 @@
           "materials/index.qmd",
           "materials/buffers/index.qmd",
           "instruments/index.qmd",
-          "standards/index.qmd",
-          "standards/quality-checklist.qmd",
-          "standards/reference-frameworks.qmd",
-          "sources/index.qmd"
+          "standards/reference-frameworks.qmd"
         ]
       },
       {
         "id": "project",
-        "title": "项目与维护",
+        "title": "关于与引用",
         "style": "docked",
         "contents": [
           "about.qmd",
           "profile/index.qmd",
-          "roadmap.qmd",
           "licensing/index.qmd",
           "maintenance/index.qmd",
-          "review/index.qmd",
-          "review/versions/index.qmd",
-          "review/readiness.qmd"
+          "review/versions/index.qmd"
         ]
       }
     ],

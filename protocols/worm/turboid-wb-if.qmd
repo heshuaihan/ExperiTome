@@ -123,10 +123,6 @@ body-classes: "protocol-detail"
 
 整虫固定关键节点待确认；胚胎法不外推为成虫验证。WB/IF 可支持标记发生或分布，不单独证明某候选蛋白是直接互作靶。
 
-## 依据与维护
+## 依据与版本
 
 SRC-005《生物素孵育＋链霉亲和素 HRP-WB＋IF》；[Sanchez & Feldman，STAR Protocols 的 IF/WB 步骤](https://pmc.ncbi.nlm.nih.gov/articles/PMC8649953/)；原始本地记录保留，不修改现行质谱流程。
-
-[本轮版式及导航修订记录](../../maintenance/entries/2026-12-01-03-protocol-hierarchy-and-steps.qmd)
-
-[WB、整虫 IF 与胚胎 IF 分支导航修订记录](../../maintenance/entries/2026-12-01-04-research-workflows.qmd)

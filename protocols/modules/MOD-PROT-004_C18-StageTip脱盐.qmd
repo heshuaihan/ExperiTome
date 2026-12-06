@@ -129,8 +129,8 @@ C18 膜保留酸化肽段，让盐等亲水性组分随流出液移除；再用�
 - 记录洗涤次数、洗脱次数与收集方式、浓缩温度/时间、保存位置及复溶体积。
 - 交接至肽段定量与上样模块；timsTOF HT 线虫 LFQ 的 200–400 ng/针作为实验室经验记录。
 
-## 依据与维护
+## 依据与版本
 
 [StageTip 原始方法（2007）](https://www.nature.com/articles/nprot.2007.261) · [Macklin A801297 规格书](https://api.macklin.cn/api/specification/download?item_code=A801297&lang=cn)。三层装填、载量和流速为本实验室采用条件；载量及流速均保留经验参考边界。
 
-[参数解释与历史方案](../../review/details/MOD-PROT-004.qmd) · [版本记录](../../review/versions/MOD-PROT-004.qmd) · [全链路待完善事项](../../review/readiness.qmd)
+[参数解释与历史方案](../../review/details/MOD-PROT-004.qmd) · [版本记录](../../review/versions/MOD-PROT-004.qmd)
