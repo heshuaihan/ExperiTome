@@ -8,6 +8,8 @@ toc: false
 
 ## 实验资料库
 
+[ExperiSequence](../sequence/index.qmd) 可跨库检索引物、质粒、crRNA 和测序结果。
+
 [打开随手记](../assets/notebook/index.html)　拍瓶签、记货号、保存语音。默认在本机加密保存，可导出加密备份。维护者可连接私人收件箱。
 
 ::: {.route-grid}

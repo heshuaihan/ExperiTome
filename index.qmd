@@ -77,6 +77,18 @@ format:
 [配液计算](tools/calculators.qmd){.work-link} [Marker 图卡](tools/markers.qmd){.work-link}
 :::
 
+::: {.work-card .sequence-card}
+<img class="work-mark" src="assets/sequence/mark.svg" width="46" height="46" alt="">
+
+### 序列与质粒
+
+[ExperiSequence](sequence/index.qmd){.product-name}
+
+查找引物、crRNA 和质粒，把文献来源与样品测序记录放在一起。
+
+[查找序列](sequence/index.qmd){.work-link} [打开图谱](sequence/map.qmd){.work-link}
+:::
+
 ::: {.work-card .atlas-card}
 <img class="work-mark" src="assets/experiatlas-mark.svg" width="46" height="46" alt="">
 
@@ -92,13 +104,13 @@ format:
 ::: {.work-card .image-card}
 <img class="work-mark" src="assets/experiimage-mark.svg" width="46" height="46" alt="">
 
-### 显微图像判读
+### 实验图像判读
 
 [ExperiImage](image/index.qmd){.product-name}
 
 批量阅图、圈选区域测强度，按个体复核表型。
 
-[开始阅图](assets/experiimage/index.html){.work-link} [加显微标尺](tools/imaging.qmd){.work-link}
+[开始阅图](assets/experiimage/index.html){.work-link} [胶图标注](image/gel.qmd){.work-link}
 :::
 
 ::: {.work-card .analysis-card}

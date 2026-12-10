@@ -7,9 +7,10 @@ format:
     css: ../assets/record-library.css
 ---
 
-[实验小工具](index.qmd)　/　[质粒库](plasmids.qmd)
+[ExperiSequence](../sequence/index.qmd)　/　[质粒库](plasmids.qmd)
 
 ~~~{=html}
 <div id="record-library" data-library="sequences"><noscript>请启用 JavaScript，以便查找和保存记录。</noscript></div>
+<script defer src="../assets/sequence/formats.js"></script>
 <script defer src="../assets/record-library.js"></script>
 ~~~

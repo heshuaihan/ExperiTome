@@ -15,6 +15,8 @@ format:
 [从结果表作图](#gallery){.viz-primary} [浏览科研矢量素材](elements.qmd) [打开拼图画布](compose.qmd) [编辑实验设计图](schematic.qmd)
 :::
 
+从可编辑模板开始：[抗体结构](compose.html?templates=免疫学) · [根到叶的水分运输](compose.html?templates=植物学)。
+
 ## 统计图成图库 {#gallery}
 
 缩略图由绘图室用合成数据生成。打开图型可直接编辑示例，也可以导入自己的 CSV 或 TSV。
@@ -124,4 +126,3 @@ format:
 [打开设计图编辑器](schematic.qmd){.viz-primary}
 :::
 :::
-

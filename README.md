@@ -2,6 +2,8 @@
 
 面向生命科学研究者的中文实验与分析手册。可按实验方法查材料，计算配液用量，分析自己的数据，与发表研究进行比较，或将结果整理成科研图。
 
+**v0.9.0** 新增 [ExperiSequence 序列工作台](https://heshuaihan.github.io/ExperiTome/sequence/map.html)、[胶图泳道标注](https://heshuaihan.github.io/ExperiTome/image/gel.html)和[科研画布](https://heshuaihan.github.io/ExperiTome/visualization/compose.html)更新。[ExperiNote](https://heshuaihan.github.io/ExperiTome/note/) 展示本地个人实验工作站的设计愿景。
+
 **v0.8.2** 在官网内提供[加密随手记](https://heshuaihan.github.io/ExperiTome/assets/notebook/index.html)，随时记录文字、照片和语音。默认仅在当前浏览器保存，维护者可连接私人收件箱，换设备前请导出加密备份。另可使用[引物与序列库](https://heshuaihan.github.io/ExperiTome/tools/sequences.html)和[质粒库](https://heshuaihan.github.io/ExperiTome/tools/plasmids.html)，两库的访客数据只在当前标签页暂存。
 
 **[打开 ExperiTome](https://heshuaihan.github.io/ExperiTome/)** · [提交实验方法](https://heshuaihan.github.io/ExperiTome/protocols/submit.html) · [更新记录](https://heshuaihan.github.io/ExperiTome/maintenance/index.html)
@@ -14,6 +16,7 @@
 |---|---|---|
 | **ExperiProtocol** | 按线虫实验、蛋白质组学、蛋白检测和显微成像浏览七条实验路线，查样品、编号步骤、操作条件和判断标准。 | [浏览实验路线](https://heshuaihan.github.io/ExperiTome/protocols/index.html) · [下载方法模板](https://heshuaihan.github.io/ExperiTome/protocols/index.html#protocol-template) |
 | **ExperiTool** | 计算配液、稀释和分装用量，按货号查询实验里的 DNA 或蛋白 Marker，保留自己拍摄的照片。 | [配液计算器](https://heshuaihan.github.io/ExperiTome/tools/calculators.html) · [Marker 图卡](https://heshuaihan.github.io/ExperiTome/tools/markers.html) |
+| **ExperiSequence** | 在图谱和双链序列之间切换，把质粒、引物、测序结果和来源记录放进同一份构建档案。 | [资料库](https://heshuaihan.github.io/ExperiTome/sequence/) · [序列工作台](https://heshuaihan.github.io/ExperiTome/sequence/map.html) |
 | **ExperiAtlas** | 导入带有基因或蛋白标识及 log₂FC 的结果表，与发表研究逐行比较覆盖、变化方向和效应量。也可查询线虫、小鼠和人的同源关系。 | [整表比对](https://heshuaihan.github.io/ExperiTome/data/study-compare.html) · [研究目录](https://heshuaihan.github.io/ExperiTome/data/paper-datasets.html) · [跨物种查询](https://heshuaihan.github.io/ExperiTome/atlas/) |
 | **ExperiImage** | 批量判读显微图像、测量矩形 ROI、记录离散亮点和弥散信号。同一个体的多个视野可一起复核，分组统计保留分子、分母和原图依据。 | [开始阅图](https://heshuaihan.github.io/ExperiTome/assets/experiimage/index.html) · [判读与统计说明](https://heshuaihan.github.io/ExperiTome/image/index.html) |
 | **ExperiAnalysis** | 从 VCF、bulk RNA-seq 计数或 DIA-NN 定量结果做质控、组间比较和功能富集。 | [组学工作台](https://heshuaihan.github.io/ExperiTome/analysis/app/) · [输入与方法](https://heshuaihan.github.io/ExperiTome/analysis/browser-workbench.html) |

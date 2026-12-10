@@ -75,6 +75,7 @@
   }
   function refresh() {
     drawStage();
+    if (byId('used').checked) filterIcons();
     const current = objects[active];
     const layer = byId('layer');
     layer.replaceChildren(...objects.map((o,i)=>new Option((i+1)+' · '+itemName(o),i)));
@@ -137,7 +138,8 @@
   const dragType = 'application/x-experivisualization-icon';
   function filterIcons() {
     const words = normalize(byId('search').value).trim().split(/\s+/).filter(Boolean);
-    const found = catalog.items.filter(item =>
+    const used = byId('used').checked ? new Set(usedIcons().map(i=>i.id)) : null;
+    const found = catalog.items.filter(item => (!used || used.has(item.id)) &&
       (!byId('category').value || byId('category').value === item.category) &&
       (!byId('source').value || byId('source').value === (item.collection || 'Bioicons')) &&
       words.every(word => searchIndex.get(item.id).includes(word)));
@@ -169,6 +171,8 @@
   for (const id of ['search','category','source']) {
     byId(id).addEventListener(id === 'search' ? 'input' : 'change', () => { page = 0; filterIcons(); });
   }
+  byId('used').onchange=()=>{page=0;filterIcons();};
+  byId('clear-filters').onclick=()=>{for(const key of ['search','category','source']) byId(key).value='';byId('used').checked=false;page=0;filterIcons();};
   byId('prev').onclick = () => { page--; filterIcons(); };
   byId('next').onclick = () => { page++; filterIcons(); };
   stage.ondragover = event => {
@@ -372,18 +376,25 @@
       const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
     });
   }
+  const title=()=>byId('title').value.trim() || 'ExperiVisualization-figure';
+  const filename=()=>title().replace(/[<>:"/\\|?*\u0000-\u001F]/g,'-');
+  byId('download-credits').onclick=()=>{
+    const url=URL.createObjectURL(new Blob([title()+'\n\n'+credits()],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download=filename()+'-credits.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  };
+  byId('title').oninput=()=>{try{sessionStorage.setItem(workspaceKey+'.title',byId('title').value);}catch{}};
   byId('save').onclick=async()=>{
     const state=structuredClone(objects), sources=usedIcons(), attribution=credits();
     byId('save').disabled=true;
     try {
       const images=new Map(await Promise.all(sources.map(async i=>[i.id,await embed(i)])));
       const svg=element('svg',{viewBox:'0 0 900 520',width:900,height:520});
-      svg.append(element('title',{},'ExperiVisualization 科研示意图'),
-        element('metadata',{id:'experivisualization-composition'},JSON.stringify({version:1,revision:catalog.revision,objects:state})),
+      svg.append(element('title',{},title()),
+        element('metadata',{id:'experivisualization-composition'},JSON.stringify({version:1,title:title(),revision:catalog.revision,objects:state})),
         element('desc',{},attribution));
       for(const o of state) svg.append(drawObject(o,images.get(o.id)));
       const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
-      const a=document.createElement('a');a.href=url;a.download='ExperiVisualization-figure.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+      const a=document.createElement('a');a.href=url;a.download=filename()+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
       notice('已导出 SVG，素材和署名已嵌入。');
     } catch(error) {notice('导出失败。'+(error.message||'请重新加载后再试。'));}
     finally {byId('save').disabled=!objects.length;}
@@ -404,6 +415,7 @@
       if(!meta||xml.querySelector('parsererror'))throw Error('请选择本画布导出的 SVG。');
       const saved=JSON.parse(meta.textContent);
       if(saved.version!==1||!validState(saved.objects))throw Error('无法恢复这些对象或当前素材目录缺少相应条目。');
+      byId('title').value=String(saved.title || file.name.replace(/\.svg$/i,'')).slice(0,80);byId('title').oninput();
       remember();objects=saved.objects;active=objects.length-1;refresh();notice('已恢复 '+objects.length+' 个对象。');
     }catch(error){notice('打开失败。'+error.message);}finally{input.value='';}
   };
@@ -411,11 +423,13 @@
     try{await navigator.clipboard.writeText(credits());notice('已复制素材署名。');}catch{notice('请选中署名文字后复制。');}
   };
   try {
+    byId('title').value=sessionStorage.getItem(workspaceKey+'.title') || '';
     const saved=JSON.parse(sessionStorage.getItem(workspaceKey));
     if(validState(saved)){objects=saved;active=objects.length-1;}
   }catch {}
   filterIcons();refresh();
   const url=new URL(location.href), initial=url.searchParams.get('add');
+  if (url.searchParams.has('templates')) {byId('template-domain').value=url.searchParams.get('templates');byId('tab-templates').click();}
   if(initial && icons.has(initial)){
     add('icon',initial);url.searchParams.delete('add');
     try{history.replaceState(null,'',url);}catch{}

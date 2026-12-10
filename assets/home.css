@@ -47,7 +47,6 @@
 .research-home main > section.level2 > h2::after { content: ""; flex: 1; border-top: 1px solid #aabac5; transform: translateY(-.25em); }
 .workspaces { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(.65rem,1.2vw,1rem); }
 .workspaces > .work-card { grid-column: span 3; }
-.workspaces > .work-card:nth-child(n+5) { grid-column: span 4; }
 .work-card {
   min-width: 0;
   position: relative;

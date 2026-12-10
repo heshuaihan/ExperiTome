@@ -7,8 +7,10 @@
   const owner = document.documentElement.dataset.audience === 'owner';
   const key = 'experitome.records.v1.' + library;
   const api = '/api/library/' + library;
-  const types = plasmids ? ['质粒'] : ['引物对', '单条引物', 'crRNA', '其他序列'];
+  const types = plasmids ? ['质粒'] : window.ExperiSequenceFiles.recordTypes;
   const limits = {gene:160, name:200, code:100, source:500, location:160, note:3000, sequence:300000, forward:5000, reverse:5000};
+  const metadata = {alias:200, project:200, species:120, citation:400, sample:160, resultFile:260, evidence:700};
+  const allLimits = {...limits,...metadata};
   const $ = s => root.querySelector(s);
   const make = (tag, text, cls) => {
     const el = document.createElement(tag);
@@ -23,7 +25,7 @@
       <button type="button" id="rl-export">导出 JSON</button></div></div>
     <form id="rl-form" autocomplete="off">
       <fieldset disabled>
-        <div class="rl-heading"><strong id="rl-title">${plasmids ? '查找已有质粒' : '查找已有引物'}</strong>
+        <div class="rl-heading"><strong id="rl-title">${plasmids ? '查找已有质粒' : '查找已有序列'}</strong>
         <button type="button" id="rl-reset">清空输入</button></div>
         <div class="rl-grid">
           <label>${plasmids ? '质粒名称' : '基因名'}<input id="rl-gene" maxlength="160" placeholder="${plasmids ? '名称或简称' : '输入或粘贴基因名'}" spellcheck="false"></label>
@@ -46,13 +48,20 @@
             <label>来源<input id="rl-source" maxlength="500" placeholder="原始文件、文献或提供人"></label>
             <label>保存位置<input id="rl-location" maxlength="160" placeholder="盒号、孔位或文件位置"></label>
           </div>
+          <details id="rl-context"><summary>文献、样品与测序文件</summary><div class="rl-grid">
+            <label>项目<input id="rl-project" maxlength="200"></label><label>其他名称<input id="rl-alias" maxlength="200"></label>
+            <label>物种<input id="rl-species" maxlength="120"></label><label>文献定位<input id="rl-citation" maxlength="400" placeholder="DOI、表号及行号"></label>
+            <label>样品编号<input id="rl-sample" maxlength="160"></label><label>关联的原文件<input id="rl-resultFile" maxlength="260" placeholder="文件名或项目内相对位置"></label>
+            <label>本实验室使用记录<input id="rl-evidence" maxlength="700" placeholder="实验日期、记录编号及观察结果"></label>
+          </div></details>
+          <div id="rl-read-file" hidden><label>从单条 FASTA 读入序列<input type="file" id="rl-fasta" accept=".fa,.fasta,.fna,.fas,text/plain"></label></div>
           <label>备注<textarea id="rl-note" rows="2" maxlength="3000"></textarea></label>
           <div class="rl-row"><button type="submit" class="rl-primary" id="rl-save">保存记录</button>
           <button type="button" id="rl-cancel">取消</button></div>
         </div>
       </fieldset>
     </form>
-    <p class="rl-help">按名称检索，序列按全文匹配，忽略空白和大小写。${plasmids ? '' : '只检索已有记录，不生成或推荐新引物。'}</p>
+    <p class="rl-help">按名称检索，序列按全文匹配，忽略空白和大小写。测序原文件由使用者保管，JSON 备份包含登记的序列和文件位置。</p>
     <div class="rl-heading" id="rl-list" tabindex="-1"><strong id="rl-count">正在读取…</strong>
     <label class="rl-archive"><input type="checkbox" id="rl-archived"> 查看归档</label></div>
     <input type="search" id="rl-filter" placeholder="在结果中搜索编号、位置、来源或备注" aria-label="在结果中搜索" autocomplete="off">
@@ -60,6 +69,7 @@
     <div id="rl-results"></div><button type="button" id="rl-more" hidden>显示更多</button>`;
 
   let items = [], revision = 0, edit = null, count = 20, busy = false, ready = false;
+  let pendingMap = null;
   const field = name => $('#rl-' + name);
   const value = name => field(name).value.trim();
   const notice = msg => { field('notice').textContent = msg; };
@@ -83,17 +93,30 @@
       row[name] = input[name].trim();
       if (seqFields.includes(name)) sequence(row[name]);
     }
+    for (const [name,max] of Object.entries(metadata)) {
+      const value = input[name] ?? '';
+      if (typeof value !== 'string' || value.length > max) throw Error('扩展字段格式不正确。');
+      row[name] = value.trim();
+    }
+    row.id = input.id ?? '';
+    row.version = input.version ?? 1;
+    if (typeof row.id !== 'string' || (row.id && !/^[0-9a-f-]{36}$/i.test(row.id)) || !Number.isSafeInteger(row.version) || row.version < 1) throw Error('记录编号或版本无效。');
+    if (input.map) {
+      row.map = window.ExperiSequenceFiles.validate(input.map);
+      if (row.map.sequence !== sequence(row.sequence)) throw Error('图谱与文本序列不一致。');
+    }
     if (!row.gene && !row.name) throw Error('请填写名称或基因名。');
     if (row.type === '引物对' && (!row.forward || !row.reverse)) throw Error('请录入已有的 F 和 R。只有一条时，请选择“单条引物”。');
     if (row.type !== '引物对' && (row.forward || row.reverse)) throw Error('非引物对记录中存在额外的 F/R 字段。');
-    if (!plasmids && row.type !== '引物对' && !row.sequence) throw Error('请粘贴已有序列。');
+    if (!plasmids && row.type !== '引物对' && !row.sequence && !(row.type === '测序结果' && row.resultFile)) throw Error('请粘贴已有序列，或为测序结果填写原文件位置。');
     row.name ||= row.gene;
     return row;
   }
   function fingerprint(r) {
-    return JSON.stringify([r.type,folded(r.gene),folded(r.name),folded(r.code),folded(r.location),...seqFields.map(k => sequence(r[k]))]);
+    return JSON.stringify([r.type,folded(r.gene),folded(r.name),folded(r.code),folded(r.location),...(r.type === '测序结果' ? [folded(r.sample),folded(r.resultFile)] : []),...seqFields.map(k => sequence(r[k]))]);
   }
   function togglePair() {
+    field('read-file').hidden = value('type') !== '测序结果';
     field('pair').hidden = value('type') !== '引物对';
   }
   function editor(open) {
@@ -102,12 +125,12 @@
     field('add').setAttribute('aria-expanded',String(open));
     field('type').options[0].disabled = open;
     if (open && !value('type')) field('type').value = types[0];
-    field('title').textContent = open ? (edit === null ? '录入已有记录' : '编辑记录') : (plasmids ? '查找已有质粒' : '查找已有引物');
+    field('title').textContent = open ? (edit === null ? '录入已有记录' : '编辑记录') : (plasmids ? '查找已有质粒' : '查找已有序列');
     togglePair();
     render();
   }
   function reset() {
-    edit = null;
+    edit = null; pendingMap = null;
     field('type').options[0].disabled = false;
     field('form').reset();
     field('type').value = '';
@@ -142,18 +165,31 @@
       el.append(line);
     }
     if (row.source) el.append(make('p','来源　' + row.source));
+    for (const [name,label] of Object.entries({alias:'别名', project:'项目', species:'物种', citation:'文献定位', sample:'样品', resultFile:'原文件', evidence:'本实验室记录'})) {
+      if (row[name]) el.append(make('p', label + '　' + row[name]));
+    }
+    if (row.id) {el.id = 'record-' + row.id; el.append(make('small','记录 ' + row.id + ' · v' + row.version));}
     if (row.note) el.append(make('p',row.note,'rl-note'));
     const bar = make('div','','rl-row');
     bar.append(action('编辑',() => {
       if (!field('extra').hidden) return notice('请先保存或取消正在编辑的记录。');
       edit = index;
-      for (const k of [...Object.keys(limits),'type']) field(k).value = row[k];
+      for (const k of [...Object.keys(allLimits),'type']) field(k).value = row[k];
       editor(true);
       field('gene').focus();
     }),action(row.archived ? '恢复' : '归档',() => {
       if (!field('extra').hidden) return notice('请先保存或取消正在编辑的记录。');
       save(items.map((r,i) => i === index ? {...r,archived:!r.archived} : r),row.archived ? '已恢复到资料库。' : '已归档，可随时恢复。');
     }));
+    if(row.map || (row.sequence && /^[ACGTURYSWKMBDHVN]+$/i.test(sequence(row.sequence)))) {
+      bar.append(action('打开图谱',()=>{
+        try {
+          const doc=row.map || {name:row.name,source:row.source,sequence:sequence(row.sequence),topology:'linear',features:[],warnings:['原记录未登记拓扑，初始按线性显示。']};
+          sessionStorage.setItem('experisequence.view',JSON.stringify({doc,id:row.id,legacy:row.id?'':fingerprint(row),version:row.version,library}));
+          location.href='../sequence/map.html';
+        } catch {notice('无法暂存此图谱。请先导出记录。');}
+      }));
+    }
     el.append(bar);
     return el;
   }
@@ -172,9 +208,9 @@
     const found = [], other = [];
     items.forEach((row,i) => {
       if (type && row.type !== type) return;
-      if (gene && ![row.gene,row.name].some(t => folded(t).includes(gene))) return;
+      if (gene && ![row.gene,row.name,row.alias].some(t => folded(t).includes(gene))) return;
       if (seq && !seqFields.some(k => sequence(row[k]) === seq)) return;
-      if (query && !['name','gene','source','code','location','note'].some(k => folded(row[k]).includes(query))) return;
+      if (query && !['name','gene','source','code','location','note',...Object.keys(metadata),'id'].some(k => folded(row[k]).includes(query))) return;
       (row.archived === field('archived').checked ? found : other).push(i);
     });
     field('count').textContent = (field('archived').checked ? '归档' : '记录') + ' · ' + found.length;
@@ -218,7 +254,14 @@
     if (field('extra').hidden) return field('find').click();
     try {
       const raw = {type:value('type'),archived:edit !== null && items[edit].archived};
-      for (const k of Object.keys(limits)) raw[k] = value(k);
+      raw.id = (edit !== null && items[edit].id) || crypto.randomUUID();
+      raw.version = edit === null ? 1 : items[edit].version + 1;
+      for (const k of Object.keys(allLimits)) raw[k] = value(k);
+      const map = pendingMap || (edit !== null && items[edit].map);
+      if (map) {
+        if (sequence(raw.sequence)===map.sequence) raw.map=map;
+        else if (!confirm('序列已改变，现有图谱坐标无法沿用。另存备份后继续移除图谱？')) return;
+      }
       if (raw.type !== '引物对') raw.forward = raw.reverse = '';
       const row = clean(raw);
       if (items.some((r,i) => i !== edit && fingerprint(r) === fingerprint(row))) throw Error('已有相同记录，请检查资料库或归档记录。');
@@ -226,6 +269,20 @@
       if (edit === null) next.unshift(row); else next[edit] = row;
       save(next,'已保存「' + row.name + '」。',true);
     } catch (err) { field('match').textContent = err.message; }
+  };
+  field('fasta').onchange = async e => {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 310000) throw Error('文件过大，请使用单条 FASTA。');
+      const raw = (await file.text()).trim();
+      if (!raw.startsWith('>') || !sequence(raw) || raw.length > limits.sequence) throw Error('请选择包含一条序列的 FASTA 文件。');
+      if (value('sequence') && !confirm('用文件中的序列替换当前输入？')) return;
+      field('sequence').value = raw;
+      field('resultFile').value = file.name;
+      field('context').open = true;
+      field('match').textContent = '已读入 ' + file.name + '，保存记录后生效。';
+    } catch (error) {field('match').textContent = error.message;}
   };
   field('find').onclick = () => { render(); field('list').focus(); };
   field('add').onclick = () => { editor(true); field('name').focus(); };
@@ -253,9 +310,12 @@
       const data = JSON.parse(await file.text());
       if (data.format !== key || !Array.isArray(data.items)) throw Error('请选择本资料库导出的 JSON 文件。');
       const known = new Map(items.map(r => [fingerprint(r),r]));
+      const knownIds = new Map(items.filter(r=>r.id).map(r=>[r.id,fingerprint(r)]));
       const additions = [];
       for (const row of data.items.map(clean)) {
         const id = fingerprint(row);
+        if (row.id && knownIds.has(row.id) && knownIds.get(row.id) !== id) throw Error('同一记录编号存在不同内容，请核对版本。');
+        if (row.id) knownIds.set(row.id,id);
         if (known.has(id)) {
           if (JSON.stringify(known.get(id)) !== JSON.stringify(row)) throw Error('备份与现有记录有冲突，请核对「' + row.name + '」。未写入任何记录。');
           continue;
@@ -277,6 +337,35 @@
       revision = state.revision;
       ready = true;
       reset();
+      const transferred = sessionStorage.getItem('experisequence.transfer');
+      const transfer = transferred ? JSON.parse(transferred) : null;
+      if (transfer?.library === library) {
+        const doc = window.ExperiSequenceFiles.validate(transfer.doc);
+        sessionStorage.removeItem('experisequence.transfer');
+        const target = transfer.id ? items.findIndex(r=>r.id===transfer.id) : transfer.legacy ? items.findIndex(r=>fingerprint(r)===transfer.legacy) : -1;
+        if ((transfer.id || transfer.legacy) && (target<0 || items[target].version!==transfer.version)) {
+          notice('记录已在其他页面改变。请返回图谱导出 JSON，再打开当前版本核对。');
+        } else {
+          if (target>=0) {
+            edit=target;
+            for(const k of [...Object.keys(allLimits),'type']) field(k).value=items[target][k];
+          } else {
+            field('type').value=plasmids?'质粒':'其他序列';field('name').value=doc.name;field('source').value=doc.source;
+          }
+          pendingMap=doc;field('sequence').value=doc.sequence;editor(true);
+          field('match').textContent='图谱含 '+doc.features.length+' 个标注，点击保存记录即可入库。';
+        }
+      } else if (!plasmids && new URL(location.href).searchParams.get('type') === 'read') {
+        field('type').value = '测序结果'; editor(true); field('context').open = true;
+      } else {
+        const jump = sessionStorage.getItem('experisequence.open.' + library);
+        if (jump) {
+          sessionStorage.removeItem('experisequence.open.' + library);
+          const target = JSON.parse(jump);
+          field('filter').value = target.id || target.name || '';
+          field('archived').checked = !!target.archived; render();
+        }
+      }
       lock(false);
     } catch (err) {
       field('count').textContent = '读取失败';

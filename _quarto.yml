@@ -22,6 +22,7 @@
       "data/index.qmd",
       "data/orthology-example.qmd",
       "data/paper-datasets.qmd",
+      "image/gel.qmd",
       "image/index.qmd",
       "index.qmd",
       "instruments/index.qmd",
@@ -120,6 +121,8 @@
       "review/versions/PROT-TURBOID-001.qmd",
       "review/versions/PROT-WORM-001.qmd",
       "review/versions/index.qmd",
+      "sequence/index.qmd",
+      "sequence/map.qmd",
       "standards/reference-frameworks.qmd",
       "tools/bca.qmd",
       "tools/calculators.qmd",
@@ -178,6 +181,10 @@
         {
           "text": "ExperiTool",
           "href": "tools/index.qmd"
+        },
+        {
+          "text": "ExperiSequence",
+          "href": "sequence/index.qmd"
         },
         {
           "text": "ExperiAtlas",
@@ -360,13 +367,22 @@
         "style": "docked",
         "contents": [
           "tools/index.qmd",
-          "tools/sequences.qmd",
-          "tools/plasmids.qmd",
           "tools/calculators.qmd",
           "tools/bca.qmd",
           "tools/loading.qmd",
           "tools/markers.qmd",
           "tools/imaging.qmd"
+        ]
+      },
+      {
+        "id": "sequence",
+        "title": "ExperiSequence",
+        "style": "docked",
+        "contents": [
+          "sequence/index.qmd",
+          "sequence/map.qmd",
+          "tools/sequences.qmd",
+          "tools/plasmids.qmd"
         ]
       },
       {
@@ -462,6 +478,7 @@
             "text": "图像阅片指南",
             "href": "image/index.qmd"
           },
+          "image/gel.qmd",
           {
             "text": "批量阅图工作台",
             "href": "assets/experiimage/index.html"

@@ -1,13 +1,13 @@
 ---
 title: "ExperiImage"
-subtitle: "显微图像判读与 ROI 测量"
+subtitle: "显微图像判读、ROI 测量与胶图标注"
 description: "批量打开本地图片，逐图标注观察结果，测量指定区域的灰度或颜色通道。"
 body-classes: "image-home"
 ---
 
 把一个批次的图像加入队列，可逐张判读、框选 ROI，并导出含文件名、原图坐标和测量值的表格。数据在当前浏览器处理。已有原图、图像编号和实验分组仍由你管理。
 
-[打开图像判读工作台](../assets/experiimage/index.html){.btn .btn-primary}
+[打开图像判读工作台](../assets/experiimage/index.html){.btn .btn-primary}　[标注胶图泳道](gel.qmd){.btn .btn-outline-primary}
 
 给显微图加标尺，或从像素换算视野和矩形面积，可直接使用[显微标尺与测量](../tools/imaging.qmd)。工具另存标注副本，可同时下载标定依据。
 

@@ -1,0 +1,36 @@
+C. elegans Sequencing Consortium, WBcel235 / UCSC ce11
+NCBI RefSeq, via UCSC ncbiRefSeq
+https://hgdownload.soe.ucsc.edu/goldenPath/ce11/database/
+
+The C. elegans sequence is made freely available to the community by the
+Genome Sequencing Center, Washington University School of Medicine, with
+the following understanding:
+
+1. The data may be freely downloaded, used in analyses, and repackaged in
+   databases.
+
+2. Users are free to use the data in scientific papers analyzing these data
+   if the providers of these data are properly acknowledged.  See
+   http://genome.ucsc.edu/goldenPath/credits.html for credit information.
+
+3. The centers producing the data reserve the right to publish the initial
+   large-scale analyses of the data set, including large-scale identification
+   of regions of evolutionary conservation and large-scale genomic assembly.
+   Large-scale refers to regions with size on the order of a chromosome (that
+   is, 30 Mb or more).
+
+4. Any redistribution of the data should carry this notice.
+
+-----------------------------------------------------------------------------
+GenBank Data Usage
+
+The GenBank database is designed to provide and encourage access within
+the scientific community to the most up to date and comprehensive DNA
+sequence information. Therefore, NCBI places no restrictions on the use
+or distribution of the GenBank data. However, some submitters may claim
+patent, copyright, or other intellectual property rights in all or a
+portion of the data they have submitted. NCBI is not in a position to
+assess the validity of such claims, and therefore cannot provide comment
+or unrestricted permission concerning the use, copying, or distribution
+of the information contained in GenBank.
+-----------------------------------------------------------------------------

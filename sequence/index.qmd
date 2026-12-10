@@ -1,0 +1,42 @@
+---
+title: "ExperiSequence"
+subtitle: "序列与实验资料库"
+description: "检索引物、crRNA、质粒与测序记录，追溯文献出处、样品和本地文件。"
+body-classes: "library-home sequence-home"
+toc: false
+format:
+  html:
+    css: ../assets/sequence/desk.css
+---
+
+[打开序列工作台](map.qmd){.btn .btn-primary}　[线虫参考序列](map.html?panel=reference)　[构建关联](map.html?panel=construct)
+
+~~~{=html}
+<section class="seq-desk" aria-label="查找序列记录">
+ <div class="seq-head"><div><h2>查找我的记录</h2><p id="sq-mode"></p></div><img src="../assets/sequence/mark.svg" width="68" height="68" alt=""></div>
+ <div class="seq-search"><label>搜索资料库<input id="sq-query" type="search" placeholder="基因、别名、项目、样品或文献出处"></label><label>记录类型<select id="sq-kind"><option value="">全部类型</option></select></label></div>
+ <label class="seq-archive"><input type="checkbox" id="sq-archive"> 包含已归档记录</label>
+ <p id="sq-count" role="status">正在读取资料库…</p>
+ <div id="sq-results"></div><button type="button" id="sq-more" hidden>显示更多记录</button>
+</section>
+<script defer src="../assets/sequence/formats.js"></script>
+<script defer src="../assets/sequence/desk.js"></script>
+~~~
+
+::: {.route-grid}
+::: {.route-card}
+### [序列资料库](../tools/sequences.qmd)
+
+收录引物对、探针、指南 RNA、基因组区段、转录本、CDS、扩增产物与插入片段。
+:::
+::: {.route-card}
+### [质粒](../tools/plasmids.qmd)
+
+按名称、别名和盒位查找，保留来源与序列版本。
+:::
+::: {.route-card}
+### [测序结果](../tools/sequences.html?type=read)
+
+关联样品和原文件，可从单条 FASTA 读入序列。
+:::
+:::

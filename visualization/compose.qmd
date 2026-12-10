@@ -20,6 +20,7 @@ format:
     <section id="fc-icon-pane" aria-label="搜索和筛选">
       <label>查找图形<input type="search" id="fc-search" placeholder="中文或英文，如「抗体」"></label>
       <div class="fc-filters"><label>领域<select id="fc-category"><option value="">全部领域</option></select></label><label>来源<select id="fc-source"><option value="">全部来源</option><option value="ExperiVisualization">项目原创</option><option value="Bioicons">Bioicons</option></select></label></div>
+      <div class="fc-tools"><label><input id="fc-used" type="checkbox"> 仅看画布已用素材</label><button id="fc-clear-filters" type="button">清除筛选</button></div>
       <div id="fc-results" role="status"></div>
       <div class="fc-thumbs" id="fc-icons"></div>
       <div id="fc-pager"><button id="fc-prev" type="button" aria-label="上一页素材">上一页</button><span id="fc-page"></span><button id="fc-next" type="button" aria-label="下一页素材">下一页</button></div>
@@ -36,7 +37,7 @@ format:
     <button id="fc-text" type="button">添加文字</button><button id="fc-arrow" type="button">添加箭头</button>
     <button id="fc-undo" type="button" disabled>撤销</button><button id="fc-redo" type="button" disabled>重做</button>
     <button id="fc-open" type="button">打开 SVG</button><input id="fc-file" type="file" accept=".svg,image/svg+xml" hidden>
-    <button id="fc-save" type="button" class="viz-primary" disabled>导出 SVG</button>
+    <label>图稿名称<input id="fc-title" maxlength="80" placeholder="科研示意图"></label><button id="fc-save" type="button" class="viz-primary" disabled>导出 SVG</button>
   </div>
   <div class="fc-sheet">
     <svg id="fc-stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" aria-label="示意图画布"></svg>
@@ -54,7 +55,7 @@ format:
     </div>
     <div class="fc-tools"><button id="fc-duplicate" type="button">复制对象</button><button id="fc-up" type="button">移到最前</button><button id="fc-remove" type="button">移除选中对象</button></div>
   </fieldset>
-  <details id="fc-credit-box" hidden><summary>素材署名与来源</summary><pre id="fc-credits"></pre><button id="fc-copy" type="button">复制署名</button></details>
+  <details id="fc-credit-box" hidden><summary>素材署名与来源</summary><pre id="fc-credits"></pre><button id="fc-copy" type="button">复制署名</button> <button id="fc-download-credits" type="button">下载署名 TXT</button></details>
   <p id="fc-status" role="status" aria-live="polite"></p>
   </section>
 </div>

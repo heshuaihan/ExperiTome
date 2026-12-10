@@ -7,6 +7,12 @@ aliases:
   - /maintenance/entries/2026-12-02-01-v050-release.html
 ---
 
+## 2026 年 12 月 10 日 · v0.9.0
+
+[ExperiSequence](../sequence/index.qmd) 成为独立工作区，可导入 FASTA、GenBank、ApE 和 SnapGene DNA 文件，在图谱与双链视图中核对标注，把原始质粒、引物和测序结果关联到同一份构建记录。工作台内可查询线虫 WBcel235 参考序列。
+
+[ExperiImage 胶图标注](../image/gel.qmd)支持标记泳道、导出 PNG 和恢复标注。[ExperiVisualization 科研画布](../visualization/compose.qmd)支持筛选已用素材、命名图稿和导出署名。[ExperiNote](../note/index.qmd) 展示面向本地桌面软件的个人研究档案愿景。
+
 ## 2026 年 12 月 6 日 · v0.8.2
 
 [随手记](../assets/notebook/index.html)新增可选的维护者私人收件箱。访客仍只在当前浏览器中加密保存。维护者连接后可查看新记录的送达状态，按需发送旧记录。
