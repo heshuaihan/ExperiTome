@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 96" role="img" aria-labelledby="title">
-  <title id="title">ExperiPathway</title>
-  <g transform="translate(0 4) scale(.9)">
-  <g fill="none" stroke="#536530" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 48h15c8 0 10-5 10-12v-8c0-5 3-8 8-8h11m-29 28c8 0 10 5 10 12v8c0 5 3 8 8 8h11"/>
-    <path d="M61 14l7 6-7 6m0 44 7 6-7 6"/>
-  </g>
-  <rect x="5" y="37" width="23" height="22" rx="5" fill="#364925"/>
-  <circle cx="82" cy="20" r="8" fill="#9dab68" stroke="#536530" stroke-width="3"/>
-  <circle cx="82" cy="76" r="8" fill="#536530"/>
-  </g>
-  <text x="108" y="60" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#364925">ExperiPathway</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 96" role="img" aria-label="ExperiPathway"><svg x="0" y="0" width="96" height="96" xmlns="http://www.w3.org/2000/svg" role="img" color="#536530" viewBox="-65 -65 130 130" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><title>ExperiPathway</title><path d="M-35 0h21C6 0 -6 -30 16 -30h13m-43 30C6 0 -6 30 16 30h13"></path><rect x="-52" y="-11" width="22" height="22" rx="5" fill="currentColor" stroke="none"></rect><g><circle cx="41" cy="-30" r="10"></circle><circle class="wm-ring" cx="41" cy="-30" r="18.918" stroke-width="2" opacity="0.31400000000000006"></circle></g><g><circle cx="41" cy="30" r="10"></circle><circle class="wm-ring" cx="41" cy="30" r="18.918" stroke-width="2" opacity="0.31400000000000006"></circle></g><circle r="5" cx="9.043999999999997" cy="-26.566284497635564" fill="currentColor" stroke="none"></circle></svg><text x="108" y="60" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#364925">ExperiPathway</text></svg>

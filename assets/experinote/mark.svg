@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
-  <title id="title">ExperiNote</title>
-  <defs>
-    <radialGradient id="glass" cx=".39" cy=".32" r=".72"><stop stop-color="#35616b"/><stop offset=".59" stop-color="#17353e"/><stop offset=".83" stop-color="#22575d"/><stop offset="1" stop-color="#68bdb4"/></radialGradient>
-    <linearGradient id="rim" x2=".4" y2="1"><stop stop-color="#e9fff8"/><stop offset=".42" stop-color="#6baba8"/><stop offset="1" stop-color="#89ded2"/></linearGradient>
-  </defs>
-  <circle cx="60" cy="60" r="55" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
-  <path d="M19 37a48 48 0 0 1 37-25" fill="none" stroke="#d8fff4" stroke-opacity=".64" stroke-width="2.5" stroke-linecap="round"/>
-  <g fill="none" stroke="#f3fffb" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 23 68 68" role="img" color="#235f58">
+  <title>ExperiNote</title>
+  <g fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M41 34h33a5 5 0 0 1 5 5v45H42a7 7 0 0 1-7-7V41a7 7 0 0 1 6-7Z"/>
-    <path d="M44 35v48m8-35h17m-17 9h12m-28 18h43"/>
+    <path d="M44 35v48M36 75h43"/>
+    <path class="wm-ink" pathLength="1" d="M52 48h17m-17 9h12"/>
   </g>
-  <path d="M66 34v13l5-3 5 3V34" fill="#aadfd2"/>
+  <path d="M66 34v13l5-3 5 3V34" fill="#42867b"/>
 </svg>

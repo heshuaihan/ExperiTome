@@ -111,3 +111,46 @@
   .work-card { background: #fff; break-inside: avoid; }
   .case-row { break-inside: avoid; }
 }
+
+
+
+/* Homepage product artwork and the research-workspace marks. */
+.note-home {
+  display:grid; grid-template-columns:minmax(15rem,.75fr) minmax(0,1.25fr);
+  align-items:center; overflow:hidden; isolation:isolate;
+  background:#faf8f2; border:1px solid #dddcd0; border-radius:14px;
+  margin:0 0 clamp(1.8rem,4vw,3.2rem); scroll-margin-top:5.5rem;
+}
+.note-home-copy { padding:clamp(1.35rem,3.5vw,2.65rem); }
+.note-home-brand { display:flex; align-items:center; gap:.68rem; font-weight:700; color:#23514c; }
+.note-home-copy h2 { font:700 clamp(1.6rem,3vw,2.35rem)/1.22 var(--lab-serif); letter-spacing:-.04em; color:#163d3c; margin:.95rem 0 .65rem; border:0; padding:0; }
+.note-home-copy p { max-width:26em; color:#415752; font-size:1rem; margin:0 0 1.08rem; line-height:1.72; }
+.note-home-link { display:inline-flex; align-items:center; gap:.65rem; color:#185b53; font-weight:670; text-underline-offset:.25em; }
+.note-home picture,.note-home picture img { display:block; width:100%; height:auto; }
+.note-home picture { min-width:0; }
+.work-card .work-mark { display:block; width:2.9rem; height:2.9rem; flex:none; }
+.note-home-brand .work-mark { width:2.25rem; height:2.25rem; flex:none; }
+@media(max-width:32rem) {
+  .work-card .work-mark { width:2.25rem; height:2.25rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.work-card,.note-home):focus-within { --wm-ink:write-mark; --wm-drop:drop-mark; --wm-scan:scan-mark; --wm-bar:grow-mark; --wm-ring:pulse-mark; }
+  @media (hover:hover) {
+    :is(.work-card,.note-home):hover { --wm-ink:write-mark; --wm-drop:drop-mark; --wm-scan:scan-mark; --wm-bar:grow-mark; --wm-ring:pulse-mark; }
+  }
+  .work-mark .wm-ink { stroke-dasharray:1; animation:var(--wm-ink,none) .7s ease-out; }
+  .work-mark .wm-drop { animation:var(--wm-drop,none) .7s ease-in; }
+  .work-mark .wm-scan { animation:var(--wm-scan,none) .8s ease-in-out; }
+  .work-mark .wm-bar { transform-box:fill-box; transform-origin:center bottom; animation:var(--wm-bar,none) .65s ease-out; }
+  .work-mark .wm-ring { transform-box:fill-box; transform-origin:center; animation:var(--wm-ring,none) .72s ease-out; }
+  @keyframes write-mark { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes drop-mark { from { transform:translateY(-24px); opacity:0; } 45% { opacity:1; } }
+  @keyframes scan-mark { 50% { transform:translateY(42px); } }
+  @keyframes grow-mark { from { transform:scaleY(.35); } }
+  @keyframes pulse-mark { from { transform:scale(.55); opacity:.9; } }
+}
+@media(max-width:700px) {
+  .note-home { grid-template-columns:minmax(0,1fr); }
+  .note-home-copy { padding:1.3rem 1.25rem .8rem; }
+  .note-home picture { max-width:36rem; justify-self:center; }
+}

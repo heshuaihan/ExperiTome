@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
-  <title id="title">ExperiImage</title>
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M30 12H13v17m53-17h17v17M13 67v17h17m53-17v17H66" stroke="#4b3466" stroke-width="7"/>
-    <path d="M20 60c11 3 12-3 17-11 4-6 9-8 16-9 9-1 15-5 22-13" stroke="#b396cf" stroke-width="8"/>
-    <path d="M22 68c12 0 16-9 21-17 5-7 11-8 18-9 6-1 10-4 15-8" stroke="#6d4a90" stroke-width="5"/>
-  </g>
-  <g fill="#6d4a90" stroke="#fff" stroke-width="2.5">
-    <circle cx="34" cy="57" r="6"/>
-    <circle cx="55" cy="40" r="6.5"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" color="#6d4a90" viewBox="-65 -65 130 130" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><title>ExperiImage</title><path d="M-47 -25v-20h20m54 0h20v20m0 50v20H27m-54 0h-20V25"></path><g fill="currentColor" stroke="none"><circle cx="-30" cy="-17" r="8.4" opacity="0.12804006579714872"></circle><circle cx="-30" cy="-17" r="4" opacity="0.6435017307916655"></circle></g><g fill="currentColor" stroke="none"><circle cx="-19" cy="13" r="12.600000000000001" opacity="0.1610719040754956"></circle><circle cx="-19" cy="13" r="6" opacity="0.7400563349899103"></circle></g><g fill="currentColor" stroke="none"><circle cx="8" cy="-8" r="10.5" opacity="0.20508610463437166"></circle><circle cx="8" cy="-8" r="5" opacity="0.8687132289312403"></circle></g><g fill="currentColor" stroke="none"><circle cx="18" cy="28" r="6.300000000000001" opacity="0.239881315157631"></circle><circle cx="18" cy="28" r="3" opacity="0.9704223058453829"></circle></g><g fill="currentColor" stroke="none"><circle cx="30" cy="-30" r="8.4" opacity="0.2494874555854411"></circle><circle cx="30" cy="-30" r="4" opacity="0.998501793249751"></circle></g><g fill="currentColor" stroke="none"><circle cx="35" cy="6" r="12.600000000000001" opacity="0.22949556188536474"></circle><circle cx="35" cy="6" r="6" opacity="0.9400639501264507"></circle></g><g fill="currentColor" stroke="none"><circle cx="-6" cy="-33" r="6.300000000000001" opacity="0.18908138376940536"></circle><circle cx="-6" cy="-33" r="3" opacity="0.8219301987105696"></circle></g><g fill="currentColor" stroke="none"><circle cx="-32" cy="30" r="5.460000000000001" opacity="0.14679395860098965"></circle><circle cx="-32" cy="30" r="2.6" opacity="0.6983208020644313"></circle></g><path class="wm-scan" d="M-41 -21.9477627300461h82" stroke-width="2" opacity=".7"></path></svg>

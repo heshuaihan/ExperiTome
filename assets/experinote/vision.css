@@ -2,6 +2,7 @@
 .en-vision{--ink:#203a3d;--accent:#14655f;color:var(--ink);margin:0 auto 3rem;line-height:1.65}
 .en-cover{color:#edf9f6;border-radius:18px;padding:clamp(1.5rem,4.5vw,3.55rem);background:radial-gradient(ellipse at 8% 12%,#224e53 0,transparent 55%),linear-gradient(115deg,#103036,#0e2631 72%,#132e39)}
 .en-brand,.en-intro,.en-window{display:flex;align-items:center}
+.en-brand img{filter:brightness(0) invert(1)}
 .en-brand{gap:.7rem;color:#d9f4ec;font-size:1.2rem;font-weight:650;letter-spacing:-.035em}
 .en-intro{align-items:end;justify-content:space-between;gap:2rem;margin-top:2.1rem}
 .en-status,.en-cover-note span{color:#a1d4c7;font-size:.83rem;font-weight:650;margin:0 0 .4rem}

@@ -29,6 +29,19 @@ format:
 ```
 :::
 
+~~~{=html}
+<script defer src="assets/home-marks.js"></script>
+<section id="experinote" class="note-home" aria-labelledby="note-home-title">
+  <div class="note-home-copy">
+    <div class="note-home-brand"><img class="work-mark" src="assets/experinote/mark.svg" width="44" height="44" alt=""><span>ExperiNote</span></div>
+    <h2 id="note-home-title">个人实验工作站</h2>
+    <p>从当天的实验日志出发，找到对应的样品、原图和序列，再把选中的结果整理成周报。</p>
+    <a class="note-home-link" href="note/index.html">探索桌面软件愿景 <span aria-hidden="true">→</span></a>
+  </div>
+  <picture><source media="(max-width: 600px)" srcset="assets/experinote/workstation-small.webp"><img src="assets/experinote/workstation.webp" width="1200" height="800" alt="ExperiNote 概念图：实验本、样品与数字记录汇集成一份周报。" decoding="async"></picture>
+</section>
+~~~
+
 ## 研究工作区 {#workspaces}
 
 ::: {.workspaces}
