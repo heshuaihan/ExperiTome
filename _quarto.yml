@@ -133,7 +133,8 @@
       "visualization/compose.qmd",
       "visualization/elements.qmd",
       "visualization/index.qmd",
-      "visualization/schematic.qmd"
+      "visualization/schematic.qmd",
+      "note/index.qmd"
     ],
     "resources": [
       "atlas/**",
@@ -203,6 +204,10 @@
         {
           "text": "资源与项目",
           "menu": [
+            {
+              "text": "ExperiNote 工作站愿景",
+              "href": "note/index.qmd"
+            },
             {
               "text": "试剂与配液",
               "href": "materials/index.qmd"

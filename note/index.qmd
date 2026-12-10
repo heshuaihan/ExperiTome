@@ -1,0 +1,54 @@
+---
+title: "ExperiNote · 本地个人实验工作站"
+description: "ExperiNote 桌面软件的产品愿景：按项目管理实验日志、样品和附件，让专业工具的结果回到记录，并从记录整理日报和周报。"
+body-classes: "note-vision"
+toc: false
+sidebar: false
+format:
+  html:
+    css: ../assets/experinote/vision.css
+    grid:
+      body-width: 1100px
+---
+
+~~~{=html}
+<div class="en-vision">
+<header class="en-cover">
+  <div class="en-brand"><img src="../assets/experinote/mark.svg" width="56" height="56" alt=""><span>ExperiNote</span></div>
+  <div class="en-intro"><div><p class="en-status">桌面软件 · 产品愿景</p><h1>个人实验工作站</h1>
+  <p class="en-lead">把当天做的实验、用过的样品和得到的结果，记在同一份本地项目里。</p></div>
+  <div class="en-cover-note"><span>本地优先</span><p>计划让记录和附件保存在自己的电脑上，离线也能查阅。需要分享时，再选择要导出的内容。</p></div></div>
+</header>
+<section class="en-section">
+  <h2>一条记录怎样连起整个项目</h2>
+  <p>用同一组虚构样品，看看记录、附件和周报之间如何对应。下方是可切换的界面草图。</p>
+  <div class="en-studio">
+    <div class="en-window"><span class="en-window-dots" aria-hidden="true">● ● ●</span><strong>ExperiNote</strong><span>工作站示意</span></div>
+    <fieldset class="en-browser"><legend>查看项目中的不同内容</legend>
+      <input id="en-log" type="radio" name="en-view" checked><label for="en-log">实验日志</label>
+      <input id="en-files" type="radio" name="en-view"><label for="en-files">样品与附件</label>
+      <input id="en-week" type="radio" name="en-view"><label for="en-week">周报草稿</label>
+      <div class="en-sheet">
+        <div class="en-pane en-log"><small>示例项目 / 本周实验 / 周三</small><h3>两份样品的凝胶成像</h3>
+        <p>样品 A 与 B 在同一块胶上成像。记录各自所在的泳道，保留原图，另存一份标注图供复核。</p>
+        <dl><dt>样品</dt><dd>A · 泳道 2　 B · 泳道 3</dd><dt>关联附件</dt><dd>凝胶原图.tif　 泳道标注.svg</dd><dt>下一步</dt><dd>复核样品 B 的泳道标签。</dd></dl></div>
+        <div class="en-pane en-files"><small>示例项目 / 周三的实验附件</small><h3>按样品回到原始证据</h3>
+        <table><thead><tr><th>记录</th><th>内容</th><th>归属</th></tr></thead><tbody>
+        <tr><td>样品 A</td><td>泳道 2</td><td>周三实验</td></tr><tr><td>样品 B</td><td>泳道 3 · 待复核</td><td>周三实验</td></tr>
+        <tr><td>凝胶原图.tif</td><td>采集原件</td><td>样品 A、B</td></tr><tr><td>泳道标注.svg</td><td>标注副本</td><td>凝胶原图</td></tr></tbody></table></div>
+        <div class="en-pane en-week"><small>示例项目 / 从日志摘录 / 草稿</small><h3>本周实验进展</h3>
+        <dl><dt>已完成</dt><dd>完成样品 A、B 的凝胶成像并标记泳道。</dd><dt>待复核</dt><dd>确认样品 B 的泳道标签后再纳入结果图。</dd><dt>记录来源</dt><dd>周三 · 两份样品的凝胶成像</dd></dl>
+        <p>计划支持逐条选择日报或周报的内容，编辑后导出，并保留回到实验记录的引用。</p></div>
+      </div>
+    </fieldset>
+  </div>
+</section>
+<section class="en-section"><h2>桌面版的设计方向</h2><div class="en-directions">
+  <div><h3>本地项目与实验日志</h3><p>在一个项目里按日期记录目的、操作、观察和待办。用样品编号串起多天的实验，项目与附件可以一起备份、迁移。</p></div>
+  <div><h3>专业工具接入笔记</h3><p>在记录里引用序列及其版本，插入带泳道标注的胶图，或关联一张结果图。打开结果时还能找到原始附件与处理记录。</p></div>
+  <div><h3>从实验记录到汇报</h3><p>把当天的观察整理成日报，把一周的结果、待复核项和下一步计划整理成周报。导出前可逐条选择文字和图件。</p></div>
+</div></section>
+<footer class="en-foot"><p><strong>项目进度</strong>　目前开放愿景和界面示意，桌面安装包尚在规划中。</p>
+<p>现在可以使用网站上的 <a href="../assets/notebook/index.html">加密随手记</a>、<a href="../assets/experiimage/index.html">ExperiImage 图像工具</a> 和 <a href="../visualization/index.html">ExperiVisualization 科研绘图</a>。</p></footer>
+</div>
+~~~

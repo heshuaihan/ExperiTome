@@ -18,7 +18,7 @@ format:
 
 查实验方法、算配液用量，分析自己的数据，和公开研究比对，再把结果画成科研图。
 
-[选择工作区](#workspaces){.btn .btn-primary} [随手记](assets/notebook/index.html){.cover-link} [比较组学数据](data/study-compare.html){.cover-link}
+[选择工作区](#workspaces){.btn .btn-primary} [随手记](assets/notebook/index.html){.cover-link} [ExperiNote 工作站愿景](note/index.qmd){.cover-link} [比较组学数据](data/study-compare.html){.cover-link}
 :::
 
 ```{=html}
