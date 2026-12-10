@@ -35,10 +35,18 @@ format:
   <div class="note-home-copy">
     <div class="note-home-brand"><img class="work-mark" src="assets/experinote/mark.svg" width="44" height="44" alt=""><span>ExperiNote</span></div>
     <h2 id="note-home-title">个人实验工作站</h2>
-    <p>从当天的实验日志出发，找到对应的样品、原图和序列，再把选中的结果整理成周报。</p>
+    <p>ExperiNote 是为生命科学研究者构想的本地工作站。我们希望把一个课题从文献里的第一条线索，到实验中的取舍、分析中的发现，连成一份由研究者自己掌握的档案。</p>
+    <p>几年后重看一张结果图，你仍能找到它来自哪份样品、当时为什么这样解释，以及还有什么值得再试。</p>
     <a class="note-home-link" href="note/index.html">探索桌面软件愿景 <span aria-hidden="true">→</span></a>
   </div>
-  <picture><source media="(max-width: 600px)" srcset="assets/experinote/workstation-small.webp"><img src="assets/experinote/workstation.webp" width="1200" height="800" alt="ExperiNote 概念图：实验本、样品与数字记录汇集成一份周报。" decoding="async"></picture>
+  <button class="note-art-link" type="button" popovertarget="note-art-view" aria-label="放大查看 ExperiNote 工作站概念图">
+    <picture><source media="(max-width: 600px)" srcset="assets/experinote/workstation-studio-small.webp"><img src="assets/experinote/workstation-studio.webp" width="1536" height="1024" alt="展开的实验本连接质粒图谱、显微图标注、热图和通路图，页上还有凝胶、孔板和整理好的结果图。" decoding="async"></picture>
+    <span aria-hidden="true">放大概念图 ↗</span>
+  </button>
+  <div class="note-art-view" id="note-art-view" popover="auto" role="dialog" aria-label="ExperiNote 工作站概念图">
+    <header><strong>ExperiNote 工作站概念图</strong><button type="button" popovertarget="note-art-view" popovertargetaction="hide" autofocus>关闭</button></header>
+    <div class="note-art-scroll" tabindex="0" aria-label="概念图大图，可滚动查看细节"><img src="assets/experinote/workstation-studio.webp" width="1536" height="1024" loading="lazy" alt="质粒图谱、显微图中的测量区域、聚类热图和通路节点在上方并排展示。下方实验本收录胶图、孔板、统计图和线粒体示意图。"></div>
+  </div>
 </section>
 ~~~
 

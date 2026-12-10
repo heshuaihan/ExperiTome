@@ -116,18 +116,32 @@
 
 /* Homepage product artwork and the research-workspace marks. */
 .note-home {
-  display:grid; grid-template-columns:minmax(15rem,.75fr) minmax(0,1.25fr);
+  display:grid; grid-template-columns:minmax(15rem,.82fr) minmax(0,1.18fr);
+  grid-template-areas:"copy art";
   align-items:center; overflow:hidden; isolation:isolate;
   background:#faf8f2; border:1px solid #dddcd0; border-radius:14px;
   margin:0 0 clamp(1.8rem,4vw,3.2rem); scroll-margin-top:5.5rem;
 }
-.note-home-copy { padding:clamp(1.35rem,3.5vw,2.65rem); }
+/* Quarto adds an in-flow spacer to a targeted section. Scroll offset is handled above. */
+#experinote:target::before { content:none; display:none; }
+.note-home-copy { grid-area:copy; min-width:0; padding:clamp(1.35rem,3.5vw,2.65rem); }
 .note-home-brand { display:flex; align-items:center; gap:.68rem; font-weight:700; color:#23514c; }
 .note-home-copy h2 { font:700 clamp(1.6rem,3vw,2.35rem)/1.22 var(--lab-serif); letter-spacing:-.04em; color:#163d3c; margin:.95rem 0 .65rem; border:0; padding:0; }
 .note-home-copy p { max-width:26em; color:#415752; font-size:1rem; margin:0 0 1.08rem; line-height:1.72; }
 .note-home-link { display:inline-flex; align-items:center; gap:.65rem; color:#185b53; font-weight:670; text-underline-offset:.25em; }
 .note-home picture,.note-home picture img { display:block; width:100%; height:auto; }
 .note-home picture { min-width:0; }
+.note-art-link { grid-area:art; position:relative; display:block; width:100%; min-width:0; padding:0; border:0; background:transparent; cursor:zoom-in; }
+.note-art-link span { position:absolute; right:.65rem; bottom:.65rem; padding:.18rem .55rem; background:#fffdf5f2; color:#214b46; font-size:.78rem; font-weight:650; border:1px solid #53635950; border-radius:.3rem; }
+.note-art-link:focus-visible { outline:3px solid #16776a; outline-offset:-3px; }
+.note-art-link:hover span,.note-art-link:focus-visible span { text-decoration:underline; }
+.note-art-view { position:fixed; inset:0; margin:auto; width:fit-content; max-width:94vw; max-height:92vh; padding:0; border:1px solid #c9d2ca; border-radius:10px; background:#faf8f2; color:#214b46; }
+.note-art-view::backdrop { background:#112a2be0; }
+.note-art-view header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.55rem .9rem; }
+.note-art-view header button { background:white; color:inherit; border:1px solid #a9b9af; border-radius:.3rem; padding:.24rem .7rem; }
+.note-art-scroll { max-width:94vw; max-height:calc(92vh - 3.5rem); overflow:auto; }
+.note-art-scroll img { display:block; width:min(1380px,116vh,92vw); max-width:none; height:auto; }
+@media(max-width:700px) { .note-art-scroll img { width:760px; } }
 .work-card .work-mark { display:block; width:2.9rem; height:2.9rem; flex:none; }
 .note-home-brand .work-mark { width:2.25rem; height:2.25rem; flex:none; }
 @media(max-width:32rem) {
@@ -150,7 +164,7 @@
   @keyframes pulse-mark { from { transform:scale(.55); opacity:.9; } }
 }
 @media(max-width:700px) {
-  .note-home { grid-template-columns:minmax(0,1fr); }
+  .note-home { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "art"; }
   .note-home-copy { padding:1.3rem 1.25rem .8rem; }
-  .note-home picture { max-width:36rem; justify-self:center; }
+  .note-art-link { width:100%; }
 }

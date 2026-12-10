@@ -1,6 +1,6 @@
 ---
 title: "ExperiNote · 本地个人实验工作站"
-description: "ExperiNote 桌面软件的产品愿景：按项目管理实验日志、样品和附件，让专业工具的结果回到记录，并从记录整理日报和周报。"
+description: "ExperiNote 桌面软件的产品愿景：从文献线索、实验设计到分析判断和成果分享，为生命科学研究者建立可长期查阅、复核和传承的个人研究档案。"
 body-classes: "note-vision"
 toc: false
 sidebar: false
@@ -16,11 +16,19 @@ format:
 <header class="en-cover">
   <div class="en-brand"><img src="../assets/experinote/mark.svg" width="56" height="56" alt=""><span>ExperiNote</span></div>
   <div class="en-intro"><div><p class="en-status">桌面软件 · 产品愿景</p><h1>个人实验工作站</h1>
-  <p class="en-lead">把当天做的实验、用过的样品和得到的结果，记在同一份本地项目里。</p></div>
-  <div class="en-cover-note"><span>本地优先</span><p>计划让记录和附件保存在自己的电脑上，离线也能查阅。需要分享时，再选择要导出的内容。</p></div></div>
+  <p class="en-lead">一张发表的图，往往浓缩了几年的工作。我们希望在图之外，也能读到这项研究是怎样走到这里的。最初想回答什么，哪次观察改变了方向，哪些疑问至今留着。</p></div>
+  <div class="en-cover-note"><span>本地优先</span><p>设计从研究者自己的电脑出发。项目与附件可离线查阅、备份和迁移，由你决定哪些记录适合交给合作者或公开分享。</p></div></div>
 </header>
 <section class="en-section">
-  <h2>一条记录怎样连起整个项目</h2>
+  <h2>一份能接着做下去的研究档案</h2>
+  <div class="en-directions">
+    <div><h3>留下问题的来处</h3><p>读到一篇论文时，把启发你的那张图、作者使用的方法和你想验证的疑问放在一起。等到设计实验，还能看见当初为何选这组对照，又有哪些条件和文献不同。</p></div>
+    <div><h3>给判断留下证据</h3><p>显微图换了测量区域，统计图里的一个点也可能跟着变。工作站希望让图上的点能追到原图、样品和分析版本，同时保留当时的解释、复核意见和仍有分歧的地方。</p></div>
+    <div><h3>让下一位研究者能接手</h3><p>一个条件试过三次才稳定，最后的操作步骤却往往只有一行。交接课题时，可以把这段摸索连同适用条件交给同伴。经验成熟后，也可以选择整理成一份有出处的公开方法。</p></div>
+  </div>
+</section>
+<section class="en-section">
+  <h2>从一个样品读回当天的实验</h2>
   <p>用同一组虚构样品，看看记录、附件和周报之间如何对应。下方是可切换的界面草图。</p>
   <div class="en-studio">
     <div class="en-window"><span class="en-window-dots" aria-hidden="true">● ● ●</span><strong>ExperiNote</strong><span>工作站示意</span></div>
@@ -43,10 +51,10 @@ format:
     </fieldset>
   </div>
 </section>
-<section class="en-section"><h2>桌面版的设计方向</h2><div class="en-directions">
-  <div><h3>本地项目与实验日志</h3><p>在一个项目里按日期记录目的、操作、观察和待办。用样品编号串起多天的实验，项目与附件可以一起备份、迁移。</p></div>
-  <div><h3>专业工具接入笔记</h3><p>在记录里引用序列及其版本，插入带泳道标注的胶图，或关联一张结果图。打开结果时还能找到原始附件与处理记录。</p></div>
-  <div><h3>从实验记录到汇报</h3><p>把当天的观察整理成日报，把一周的结果、待复核项和下一步计划整理成周报。导出前可逐条选择文字和图件。</p></div>
+<section class="en-section"><h2>专业工具怎样接入日常研究</h2><div class="en-directions">
+  <div><h3>在实验台前</h3><p>从项目里调出实验方法，把当天改过的条件、配液计算和孔板布局记在样品旁。下一次重复实验时，可以按样品找回实际用过的那一版。</p></div>
+  <div><h3>在数据面前</h3><p>序列图谱可以连到对应的测序文件，胶图和显微图可以保留标注，组学分析可以关联热图、通路和参考文献。回看结果时，每张图都有自己的来源。</p></div>
+  <div><h3>在交流和写作时</h3><p>组会要讲什么由研究者选择。可以把有把握的结果编入周报，把互相矛盾的观察留下讨论。以后整理成论文图或方法说明，还能沿用同一批有来源的材料。</p></div>
 </div></section>
 <footer class="en-foot"><p><strong>项目进度</strong>　目前开放愿景和界面示意，桌面安装包尚在规划中。</p>
 <p>现在可以使用网站上的 <a href="../assets/notebook/index.html">加密随手记</a>、<a href="../assets/experiimage/index.html">ExperiImage 图像工具</a> 和 <a href="../visualization/index.html">ExperiVisualization 科研绘图</a>。</p></footer>
