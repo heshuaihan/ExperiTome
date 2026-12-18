@@ -1,0 +1,30 @@
+.seq-columns{display:grid;grid-template-columns:minmax(18rem,24%) minmax(0,1fr);align-items:start;gap:1rem}
+#order{width:auto}
+#records{max-height:54vh;overflow:auto;padding:.15rem}
+#records button{flex-direction:column;align-items:flex-start;text-align:left;gap:.15rem;overflow-wrap:anywhere;padding:.75rem .85rem}
+#records button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
+#selected summary{color:var(--accent)}
+#selected details summary+*{margin-top:.75rem}
+#compare-area{display:grid;gap:.75rem;min-width:0}
+.seq-track{background:#f8faf7;border-radius:.6rem;border:1px solid #dce5dd;padding:.71rem .91rem;min-width:0}
+.seq-track b,.seq-link button{overflow-wrap:anywhere}
+.seq-link{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:.7rem;background:#f5f8f6;padding:.72rem;border-radius:.4rem}
+.seq-link span{color:var(--dim);font-size:.87rem;overflow-wrap:anywhere}
+#selected .scroll{max-height:17rem}
+@media(max-width:850px){.seq-columns{grid-template-columns:minmax(0,1fr)}#records{max-height:14rem}#records button{padding:.55rem}.seq-link{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.seq-link .sm{grid-column:1/-1}.seq-track .plot{margin-top:.45rem}}
+#editor:has(#con-graph){max-width:min(94vw,67rem)}
+#con-graph svg{width:100%;height:auto;display:block}
+#con-graph [data-link-id]{cursor:pointer}
+#con-graph [data-link-id]:hover rect{stroke:#b1742c;stroke-width:2.4}
+#con-center{max-width:100%;text-overflow:ellipsis}
+#con-graph+.small{margin:0}
+.con-chips{display:flex;flex-wrap:wrap;gap:.52rem;margin-top:.72rem}
+.con-chips span{padding:.3rem .7rem;border-radius:.48rem;border:1px solid var(--line);font-size:.88rem;color:var(--ink);overflow-wrap:anywhere}
+.con-chips small{color:var(--accent);margin-right:.5rem}
+.mobile-links{display:none}
+@media(max-width:730px){
+ #con-graph svg{display:none}.mobile-links{display:grid;gap:.43rem}
+ .mobile-links button,.mobile-links strong{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.6rem .83rem;text-align:left;overflow-wrap:anywhere}
+ .mobile-links strong{background:var(--accent);color:white;border-radius:.5rem}
+ .mobile-links small{flex-shrink:0;max-width:33%}
+}

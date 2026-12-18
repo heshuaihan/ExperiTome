@@ -7,49 +7,87 @@
   <title>ExperiImage · 图像判读工作台</title>
   <link rel="icon" type="image/svg+xml" href="experiimage-mark.svg">
   <link rel="stylesheet" href="app.css">
-  <script defer src="pixels.js"></script><script defer src="app.js"></script>
+  <script defer src="../research-record.js"></script><script defer src="pixels.js"></script><script defer src="processor.js"></script><script defer src="app.js"></script>
 </head>
 <body>
   <header>
     <div class="identity"><img class="mark" src="experiimage-mark.svg" width="48" height="48" alt=""><div><nav class="family" aria-label="工作区导航"><a id="site-home" href="https://heshuaihan.github.io/ExperiTome/" target="_blank" rel="noopener">ExperiTome</a><span aria-hidden="true">/</span><a id="site-guide" href="#format-help">阅图说明</a></nav><h1>ExperiImage</h1></div></div>
-    <div class="head-actions"><button id="example">载入合成图</button><label class="file-button">添加图像<input type="file" id="files" accept=".png,.jpg,.jpeg,.tif,.tiff" multiple></label></div>
+    <div class="head-actions"><button type="button" id="tutorial">试用批量测量</button><button id="example">载入合成图</button><label class="file-button">添加图像<input type="file" id="files" accept=".png,.jpg,.jpeg,.tif,.tiff" multiple></label></div>
   </header>
   <main>
-    <div class="workspace">
+    <div class="batch-top">
+      <div class="batch-count" id="batch-count" aria-live="polite">选择图片，或用三张合成教学图试一次批量测量。</div>
+      <div class="batch-actions"><button id="process-open" disabled>批量导出图片</button><button id="review-table" disabled>测量结果表</button><button id="image-note" disabled>加入记录</button></div>
+    </div>
+    <dialog id="process" aria-labelledby="process-title">
+      <div class="ledger-heading"><h2 id="process-title">批量导出图片</h2><button id="process-close">关闭</button></div>
+      <p id="process-summary"></p>
+      <div class="process-grid">
+        <div class="settings-list">
+          <label>选取范围<select id="output-selection"><option value="all">整个队列</option><option value="starred">候选展示图</option><option value="called">已判读</option></select></label>
+          <label>画面<select id="output-area"><option value="whole">完整图像</option><option value="roi">逐张裁剪选区 ROI</option></select></label>
+          <label>通道<select id="output-color"><option value="original">保留原通道</option><option value="R">红通道 → 灰度</option><option value="G">绿通道 → 灰度</option><option value="B">蓝通道 → 灰度</option></select></label>
+          <label>长边上限<select id="output-edge"><option value="0">不缩放</option><option value="2048">2,048 px</option><option value="1280">1,280 px</option><option value="640">640 px</option><option value="320">320 px</option></select></label>
+          <label class="check"><input id="output-outline" type="checkbox">在全图上画选区轮廓</label>
+        </div><div><div id="process-preview"></div><p id="process-status" role="status"></p></div>
+      </div>
+      <p>只生成 8 位显示副本。灰度按原位深全范围映射，原生灰度图不会分离 RGB。保持纵横比，不放大小图。测量请使用原图。</p>
+      <p>ZIP 内含编号 PNG 和记录原文件名、指纹、参数、跳过原因的清单。对外分享前请核查。</p>
+      <button id="process-zip">下载预览图包 ZIP</button>
+    </dialog>
+    <div class="workspace" id="image-workspace">
       <section class="queue panel" aria-labelledby="queue-title">
         <div class="panel-head"><h2 id="queue-title">图像队列</h2><output id="total">0 张</output></div>
-        <label class="queue-filter">筛选<select id="filter"><option>全部图像</option><option>未判读</option><option>已判读</option><option>待复核</option><option>不可判</option><option>候选展示图</option><option>读取失败</option></select></label>
+        <label class="queue-filter">筛选<select id="filter"><option>全部图像</option><option>未判读</option><option>已判读</option><option>待复核</option><option>不可判</option><option>候选展示图</option><option>本轮跳过</option><option>读取失败</option></select></label>
         <ol id="queue"></ol><p id="empty-queue" class="hint">添加图片，或先试用合成图。</p>
         <div class="queue-foot"><button id="phenotype" disabled>按个体统计作图 ↗</button><button id="export" disabled>导出全部 CSV</button>
-          <details><summary>保存与续读</summary><p>保存标注 JSON。下次重新选择同一批图像，再载入标注。</p><button id="save" disabled>保存标注</button><label class="file-button quiet">载入标注<input id="restore" type="file" accept=".json"></label></details>
+          <details><summary>保存与续读</summary><p>保存标注与文件指纹，不含原图。重新载入图片和标注，可按内容找回改名后的文件。</p><button id="save" disabled>保存标注</button><label class="file-button quiet">载入标注<input id="restore" type="file" accept=".json"></label></details>
         </div>
       </section>
       <section class="viewer panel" aria-labelledby="image-title">
         <div class="panel-head"><div><span class="overline">当前图像</span><h2 id="image-title">图像判读工作台</h2></div><div class="navigation"><button id="prev" aria-label="上一张" disabled>上一张</button><button id="next" aria-label="下一张" disabled>下一张</button></div></div>
         <div id="surface"><div id="placeholder"><strong>在原图上选择测量区域</strong><p>支持 PNG、JPEG 和单页未压缩灰度 TIFF。文件在本机浏览器读取。</p></div><div id="stage" hidden><canvas id="canvas" aria-label="图像。拖动绘制矩形 ROI，也可用下方坐标输入。"></canvas><div id="outline" hidden></div></div></div>
         <div class="image-meta"><span id="info">尚未载入图像</span><label id="contrast-box" hidden><input type="checkbox" id="contrast" checked> 自动显示范围</label></div>
+        <div id="mobile-score"></div>
         <fieldset id="measurement" disabled><legend>矩形 ROI</legend>
           <div class="roi-row"><label>X<input id="rx" type="number" min="0" step="1"></label><label>Y<input id="ry" type="number" min="0" step="1"></label><label>宽<input id="rw" type="number" min="1" step="1"></label><label>高<input id="rh" type="number" min="1" step="1"></label><button id="apply-roi">测量</button><button id="clear-roi">清除</button></div>
           <div class="values"><div><small>有效像素</small><output id="n">—</output></div><div><small>平均强度</small><output id="mean">—</output></div><div><small>最小 / 最大</small><output id="range">—</output></div><div><small>强度总和</small><output id="sum">—</output></div></div>
-          <div class="measure-foot"><label>测量通道<select id="channel"><option value="G">绿色 G</option><option value="R">红色 R</option><option value="B">蓝色 B</option><option value="Gray">原始灰度</option></select></label><button id="batch">应用至同尺寸未画 ROI 的图</button></div>
+          <div class="measure-foot"><label>测量通道<select id="channel"><option value="G">绿色 G</option><option value="R">红色 R</option><option value="B">蓝色 B</option><option value="Gray">原始灰度</option></select></label><button id="batch">批量应用到同尺寸未标图</button></div>
         </fieldset>
       </section>
       <section class="score panel" aria-labelledby="score-title">
         <div class="panel-head"><h2 id="score-title">逐图记录</h2></div>
         <fieldset id="record" disabled>
-          <label>独立样本 / 虫号<input id="sample" autocomplete="off" placeholder="同一虫的不同图沿用同一编号"></label>
+          <label>样本 / 个体编号<input id="sample" autocomplete="off" placeholder="同一个体的多张图用同一编号"></label>
           <div class="pair"><label>批次<input id="batchId" autocomplete="off"></label><label>组别盲码<input id="group" autocomplete="off"></label></div>
-          <div class="pair"><label>日龄（天）<input id="age" type="number" min="0" step="1" autocomplete="off"></label><label>品系<input id="strain" autocomplete="off"></label></div>
-          <label>判读状态<select id="status"><option>未判读</option><option>已判读</option><option>待复核</option><option>不可判</option></select></label>
+          <div class="pair species-fields"><label>日龄（天）<input id="age" type="number" min="0" step="1" autocomplete="off"></label><label>品系<input id="strain" autocomplete="off"></label></div>
+          <label id="call-label">判读状态<select id="status"><option>未判读</option><option>已判读</option><option>待复核</option><option>不可判</option></select></label>
           <label>分类标签<input id="category" placeholder="按任务自定义" autocomplete="off"></label>
-          <div class="pair"><label>离散点数<input id="count" type="number" min="0" step="1" placeholder="留空或填 0"></label><label>弥散信号<select id="diffuse"><option value="">未记录</option><option>无</option><option>有</option><option>不确定</option></select></label></div>
+          <div class="pair"><label id="count-label">离散点数<input id="count" type="number" min="0" step="1" placeholder="留空或填 0"></label><label>弥散信号<select id="diffuse"><option value="">未记录</option><option>无</option><option>有</option><option>不确定</option></select></label></div>
           <label>备注 / 复核依据<textarea id="note" rows="3" placeholder="例如通道、Z 层、可疑点位置"></textarea></label>
           <label class="check"><input type="checkbox" id="candidate">候选展示图</label>
           <label class="check"><input type="checkbox" id="primary">以此图记录该个体的最终判读</label>
         </fieldset>
+        <p id="review-history" class="hint" hidden></p>
         <p class="hint">点数由人工判读。未判读、不可判及尚未核准的数值不会作为最终点数导出。</p>
       </section>
     </div>
+    <section id="unresolved" aria-label="未关联的原图" hidden>
+      <div class="batch-actions"><strong id="missing-info"></strong><button id="retry-restore">重新匹配已添加的原图</button><button id="save-pending">下载未匹配标注</button></div>
+      <div id="resolve-options"></div></section>
+    <dialog id="batch-ledger" aria-labelledby="ledger-title">
+      <div class="ledger-heading"><h2 id="ledger-title">批量测量结果</h2><button id="ledger-csv">导出全部 CSV</button><button id="close-ledger">关闭</button></div>
+      <p id="ledger-caption"></p><details id="audit-list"><summary>批量处理历史</summary><ol id="audit-rows"></ol></details>
+      <div class="ledger-view"><table><thead><tr><th>图像 · 点按回查</th><th>样本</th><th>状态</th><th>通道</th><th>选区 (x, y, 宽, 高)</th><th>有效像素</th><th>均值</th><th>总和</th></tr></thead><tbody id="ledger-rows"></tbody></table></div>
+      <div class="batch-actions"><button id="prev-rows">上页</button><span id="row-index"></span><button id="next-rows">下页</button></div>
+    </dialog>
+    <dialog id="decision" aria-labelledby="decision-title">
+      <div class="ledger-heading"><h2 id="decision-title">复核依据</h2><button id="dismiss-review">关闭</button></div>
+      <p>对照来源图，选择能代表该个体的已判读图。其他图的记录会保留。</p>
+      <div id="inspect-images"></div><label>选择理由<input id="decision-reason" type="text" maxlength="600" placeholder="说明采用此图的依据"></label>
+      <p id="decision-info" role="status"></p>
+      <div class="batch-actions"><button id="confirm-choice">采用所选图</button><button id="revoke-choice">撤回指定</button></div>
+    </dialog>
     <p id="message" class="message" role="status" aria-live="polite">支持拖入多张图片。使用左右方向键切换当前筛选内的图像。</p>
     <details class="help" id="format-help"><summary>测量口径与文件要求</summary>
       <p>左上角为 (0, 0)，矩形包含从起点起的指定宽 × 高像素。PNG/JPEG 测量浏览器解码后的 8 位显示通道，忽略非完全不透明像素。16 位 PNG、动画、多页 TIFF、原生 CZI 请先导出单平面。JPEG 有损，合并通道、投影和伪彩色均会改变结果的含义。</p>

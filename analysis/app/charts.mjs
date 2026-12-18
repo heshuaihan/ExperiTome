@@ -344,20 +344,30 @@ export function drawPca(container, pca, sampleIds = [], design = [], {ellipses =
   }
   if (labels && marks.length <= 24) {
     const occupied = marks.map(({x,y}) => [x-9,y-9,x+9,y+9]);
+    // Prefer an uncluttered side of the point. A contour may still cross all
+    // available positions, so the printed label also masks the line below it.
+    const outlines = contours.flatMap(contour=>contour.points.map(p=>[xMap(p.x),yMap(p.y)]));
     for (const { point, x, y } of marks) {
       const label = shortLabel(point.sample, 14);
       const labelWidth = estimatedTextWidth(label, 12) + 2;
       const candidates = [[x+11,y-14], [x+11,y+4], [x-labelWidth-11,y-14], [x-labelWidth-11,y+4],
         [x-labelWidth/2,y-23], [x-labelWidth/2,y+10]];
-      const placement = candidates.find(([left,top]) => {
+      const fits = candidates.filter(([left,top]) => {
         const right = left + labelWidth, bottom = top + 12;
         return left >= box.left && right <= box.left+box.width && top >= box.top && bottom <= box.top+box.height &&
           !occupied.some(([a,b,c,d]) => left < c && right > a && top < d && bottom > b);
       });
-      if (!placement) continue;
-      const [left, top] = placement;
-      occupied.push([left,top,left+labelWidth,top+12]);
-      text(svg,label,left,top+10,{anchor:'start',size:12,fill:INK,title:point.sample});
+      if (!fits.length) continue;
+      const [left,top] = fits.find(([a,b])=>!outlines.some(([u,v])=>
+        u>=a-3 && u<=a+labelWidth+3 && v>=b-3 && v<=b+15)) || fits[0];
+      occupied.push([left-1,top-1,left+labelWidth+1,top+13]);
+      const caption = text(svg,label,left,top+10,{anchor:'start',size:12,fill:INK,title:point.sample});
+      if (outlines.length) {
+        caption.setAttribute('paint-order','stroke');
+        caption.setAttribute('stroke','#fff');
+        caption.setAttribute('stroke-width','2.5');
+        caption.setAttribute('stroke-linejoin','round');
+      }
     }
   }
   legendRows.forEach((row, line) => {
@@ -902,6 +912,7 @@ export function drawScatter(container, data, {title = 'Paired measurements', col
   for (const point of points) {
     const dot=element('circle', {cx: xMap(point.x/x.unit), cy: yMap(point.y/y.unit),
       r: points.length > 1000 ? 2.5 : 4.8, fill: color, 'fill-opacity': .78}, svg);
+    if(point.traceRow)dot.__experimentCell={source:point.traceRow};
     element('title', {}, dot).textContent = point.label + '\n' + xLabel + ': ' + point.x + '\n' + yLabel + ': ' + point.y;
   }
 }
@@ -944,6 +955,7 @@ export function drawGroupedObservations(container, names, columns, {colors={},pa
       if (!Number.isFinite(value)) return;
       const spread=paired?0:(((row+1)*.61803398875)%1-.5)*34;
       const dot=element('circle',{cx:cx+spread,cy:y(value),r:sorted.length>80?2.8:5.4,fill:color,stroke:'white','stroke-width':1,'fill-opacity':.9},svg);
+      dot.__experimentCell={g,row};
       element('title',{},dot).textContent=names[g]+' · row '+(row+1)+' · '+formatNumber(value);
     });
     const bottom=box.top+box.height+24;

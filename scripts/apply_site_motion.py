@@ -74,6 +74,11 @@ def apply_site_motion(site, additional_assets=None):
             if len(data) != row["bytes"] or digest(data) != row["sha256"]:
                 raise ValueError(f"Analysis upstream HTML differs from its verified manifest: {rel}")
 
+    project_pages = {
+        "sequence/map.html", "image/gel.html", "visualization/compose.html",
+        "visualization/plot.html", "assets/experiimage/index.html",
+        "assets/experipathway/index.html", "data/study-compare.html",
+    }
     for page in site.rglob("*.html"):
         relative = page.relative_to(site).as_posix()
         data = page.read_bytes()
@@ -82,11 +87,16 @@ def apply_site_motion(site, additional_assets=None):
         elif b'name="generator" content="quarto-' in data[:4096]:
             base = posixpath.relpath("assets", page.relative_to(site).parent.as_posix()).encode()
             assets = (b'<link rel="stylesheet" href="' + base + b'/site-motion.css">'
-                      b'<script defer src="' + base + b'/site-motion.js"></script>')
+                      b'<script defer src="' + base + b'/site-motion.js"></script>'
+                      b'<script defer src="' + base + b'/launchpad.js"></script>'
+                      b'<script defer src="' + base + b'/research-record.js"></script>')
         elif additional_assets and re.search(br'</(?:head|title)\s*>', data, re.I):
             assets = b''
         else:
             continue
+        if relative in project_pages:
+            base = posixpath.relpath("assets", page.relative_to(site).parent.as_posix()).encode()
+            assets += b'<script defer src="' + base + b'/project-return.js"></script>'
         if additional_assets:
             assets += additional_assets(page.relative_to(site))
         result = decorate(original_html(data), assets)

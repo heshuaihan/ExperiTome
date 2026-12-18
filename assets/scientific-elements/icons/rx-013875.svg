@@ -1,0 +1,31 @@
+<svg width="41" height="24" viewBox="0 0 41 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_938_24814" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="24">
+<rect width="10" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask0_938_24814)">
+<path d="M2 12C2 12 6.04738 5.90524 8 2H10V22H8C6.04738 18.0948 2 12 2 12Z" fill="#CC5082"/>
+<mask id="stroke0_938_24814" maskUnits="userSpaceOnUse" x="0" y="0" width="12" height="24" fill="black">
+<rect fill="white" width="12" height="24"/>
+<path d="M2 12C2 12 6.04738 5.90524 8 2H10V22H8C6.04738 18.0948 2 12 2 12Z"/>
+</mask>
+<path d="M8 2C6.04738 5.90524 2 12 2 12C2 12 6.04738 18.0948 8 22H10V2H8Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#AB00D2" mask="url(#stroke0_938_24814)"/>
+</g>
+<mask id="mask1_938_24814" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="31" y="0" width="10" height="24">
+<rect x="31" y="-8.74228e-07" width="10" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask1_938_24814)">
+<path d="M39 12C39 12 34.9526 5.90524 33 2H31V22H33C34.9526 18.0948 39 12 39 12Z" fill="#CC5082"/>
+<mask id="stroke1_938_24814" maskUnits="userSpaceOnUse" x="29" y="0" width="12" height="24" fill="black">
+<rect fill="white" x="29" width="12" height="24"/>
+<path d="M39 12C39 12 34.9526 5.90524 33 2H31V22H33C34.9526 18.0948 39 12 39 12Z"/>
+</mask>
+<path d="M33 2C34.9526 5.90524 39 12 39 12C39 12 34.9526 18.0948 33 22H31V2H33Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#AB00D2" mask="url(#stroke1_938_24814)"/>
+</g>
+<mask id="path-5-outside-1_938_24814" maskUnits="userSpaceOnUse" x="8" y="0" width="25" height="24" fill="black">
+<rect fill="white" x="8" width="25" height="24"/>
+<path d="M8 2H33V22H8V2Z"/>
+</mask>
+<path d="M8 2H33V22H8V2Z" fill="#CC5082"/>
+<path d="M8 2V4H33V2V0H8V2ZM33 22V20H8V22V24H33V22Z" fill="#AB00D2" mask="url(#path-5-outside-1_938_24814)"/>
+<path d="M9.37891 16V7.41016H15.2676V8.86328H11.1133V10.8965H14.6992V12.3496H11.1133V16H9.37891ZM23.7812 16H21.8945L21.1445 14.0488H17.7109L17.002 16H15.1621L18.5078 7.41016H20.3418L23.7812 16ZM20.5879 12.6016L19.4043 9.41406L18.2441 12.6016H20.5879ZM24.7012 7.41016H27.8711C28.5859 7.41016 29.1309 7.46484 29.5059 7.57422C30.0098 7.72266 30.4414 7.98633 30.8008 8.36523C31.1602 8.74414 31.4336 9.20898 31.6211 9.75977C31.8086 10.3066 31.9023 10.9824 31.9023 11.7871C31.9023 12.4941 31.8145 13.1035 31.6387 13.6152C31.4238 14.2402 31.1172 14.7461 30.7188 15.1328C30.418 15.4258 30.0117 15.6543 29.5 15.8184C29.1172 15.9395 28.6055 16 27.9648 16H24.7012V7.41016ZM26.4355 8.86328V14.5527H27.7305C28.2148 14.5527 28.5645 14.5254 28.7793 14.4707C29.0605 14.4004 29.293 14.2812 29.4766 14.1133C29.6641 13.9453 29.8164 13.6699 29.9336 13.2871C30.0508 12.9004 30.1094 12.375 30.1094 11.7109C30.1094 11.0469 30.0508 10.5371 29.9336 10.1816C29.8164 9.82617 29.6523 9.54883 29.4414 9.34961C29.2305 9.15039 28.9629 9.01562 28.6387 8.94531C28.3965 8.89062 27.9219 8.86328 27.2148 8.86328H26.4355Z" fill="white"/>
+</svg>

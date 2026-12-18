@@ -118,5 +118,13 @@
       el('copy-status').textContent='已选中结果表，可从下框复制。';
     }
   });
+  if(window.ExperiRecord){
+    const add=document.createElement('button');
+    add.type='button';add.id='ld-note';add.textContent='加入记录';
+    el('copy').after(add);
+    const sync=()=>{add.disabled=el('copy').disabled;};sync();
+    new MutationObserver(sync).observe(el('copy'),{attributes:true,attributeFilter:['disabled']});
+    add.onclick=()=>{if(tableText&&!el('copy').disabled)window.ExperiRecord.capture({tool:'ExperiTool',title:'上样量 · 计算与核对',source:'tools/loading.html',context:tableText})};
+  }
   refresh();
 })();

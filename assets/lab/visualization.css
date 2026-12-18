@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: MIT */
+.plate-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(21rem,26rem);gap:1rem;align-items:start;min-width:0}
+.plate-head{padding:.83rem 1rem}
+#desk{background:#e6ece9;border-radius:.85rem;padding:.86rem clamp(.8rem,2vw,2rem) 1.12rem;color:#465d5a;min-width:0}
+#desk>.head{font-size:.91rem}
+#desk.dropping{outline:2px dashed var(--accent)}
+#board{position:relative;background:white;width:100%;box-shadow:0 .48rem 1.2rem #11342815;isolation:isolate;margin:auto}
+#board.transparent{background:repeating-conic-gradient(#f3f3f3 0 25%,#fff 0 50%) 50% / 20px 20px}
+#board>img,#zones{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+#zones button[data-panel]{position:absolute;display:block;min-height:0;min-width:0;padding:0;margin:0;cursor:grab;border-radius:2px;border:1px solid transparent;background:transparent}
+#zones button[data-panel]:hover{background:color-mix(in srgb,var(--accent) 3%,transparent);border-color:var(--accent)}
+#zones button[data-panel][aria-pressed=true]{outline:1.6px solid var(--accent);outline-offset:1px}
+#zones button[data-panel]:focus-visible{outline:3px dashed var(--accent);outline-offset:0}
+#board.blank{min-height:24rem}
+#begin-files{inset:1rem;position:absolute;line-height:2.1;font-size:1.15rem;background:var(--faint);border:1.5px dashed var(--line)}
+#picks button{overflow:hidden;text-overflow:ellipsis;max-width:15rem;white-space:nowrap}
+#picks{margin-top:.38rem}
+#options .three,#properties .two{gap:.62rem}
+#options input,#options select{padding-left:.53rem;padding-right:.4rem}
+#properties aside{min-width:0}
+#properties input,#properties textarea{font-size:.91rem}
+#presets{margin-top:.85rem}
+#presets button{display:flex;align-items:center;justify-content:space-between;padding:1rem}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+#gallery button{display:grid;gap:.35rem;grid-template-columns:minmax(0,1fr)}
+#gallery img{width:100%;height:6.2rem;object-fit:contain}
+@media(max-width:960px){.plate-grid{grid-template-columns:minmax(0,1fr)}.plate-grid aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.plate-grid aside{grid-template-columns:minmax(0,1fr)}#options .three{grid-template-columns:repeat(3,minmax(0,1fr))}#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#properties input,#properties textarea{font-size:16px}#picks button{max-width:9.5rem}#board.blank{min-height:14rem}}

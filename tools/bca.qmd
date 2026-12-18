@@ -34,10 +34,10 @@ format:
   <section id="bca-results" hidden>
     <h2>标准曲线</h2>
     <div class="bca-curve"><div id="bca-chart"></div><div><p id="bca-equation"></p><p id="bca-range"></p><p id="bca-diagnostics"></p></div></div>
-    <details><summary>查看标准点与残差</summary><div class="bca-scroll" tabindex="0"><table><thead id="bca-fit-head"></thead><tbody id="bca-fit-body"></tbody></table></div></details>
+    <details><summary>查看标准点与残差</summary><div class="bca-scroll" tabindex="0"><table data-quarto-disable-processing="true" aria-label="标准点与残差"><thead id="bca-fit-head"><tr><th scope="col">标准点与残差</th></tr></thead><tbody id="bca-fit-body"></tbody></table></div></details>
     <h2>原样浓度</h2>
-    <div class="bca-scroll" tabindex="0"><table><thead id="bca-result-head"></thead><tbody id="bca-result-body"></tbody></table></div>
-    <details><summary>查看逐孔读数与回算</summary><div class="bca-scroll" tabindex="0"><table><thead id="bca-well-head"></thead><tbody id="bca-well-body"></tbody></table></div></details>
+    <div class="bca-scroll" tabindex="0"><table data-quarto-disable-processing="true" aria-label="样品定量结果"><thead id="bca-result-head"><tr><th scope="col">样品定量结果</th></tr></thead><tbody id="bca-result-body"></tbody></table></div>
+    <details><summary>查看逐孔读数与回算</summary><div class="bca-scroll" tabindex="0"><table data-quarto-disable-processing="true" aria-label="逐孔读数与回算"><thead id="bca-well-head"><tr><th scope="col">逐孔读数与回算</th></tr></thead><tbody id="bca-well-body"></tbody></table></div></details>
     <div class="bca-actions"><button type="button" id="bca-copy">复制结果表</button><button type="button" id="bca-download">下载完整 TSV</button></div>
     <p id="bca-feedback" role="status"></p><textarea id="bca-fallback" aria-label="手动复制结果表" rows="4" readonly hidden></textarea>
   </section>

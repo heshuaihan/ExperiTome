@@ -58,3 +58,38 @@
 #sm-selected strong,#sm-selected small{display:block}#sm-selected small{font-size:.76rem;color:#567061}
 @media(max-width:800px){.sm-bases{padding:.65rem}.st-tip{margin-left:0}}
 @media(max-width:480px){.st-columns{font-size:15px}.st-guide{gap:.55rem}#sm-bases{height:55vh}.st-tip{flex-basis:100%}}
+.sequence-editor #title-block-header{display:none}
+.sequence-editor main{margin-top:0}
+.sequence-editor main>.owner-tools {margin:0;padding:.3rem .7rem;font-size:.78rem;gap:.2rem .75rem}
+.sequence-editor #quarto-content{padding-top:1rem}
+.sequence-editor #map-editor{margin-top:.6rem}
+.sm-top,.sm-top strong,#map-editor .sm-doc>div{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;min-width:0}
+.sm-top{justify-content:space-between;padding-bottom:.3rem}
+.sm-top strong{font-size:1.16rem;gap:.35rem;letter-spacing:-.03em}
+#map-editor .sm-top .sm-bar{gap:.4rem;margin:0}
+#map-editor .sm-top a{padding:.25rem .4rem}
+#map-editor button,#map-editor .sm-upload{font-size:.91rem;border-radius:.4rem;line-height:1.35}
+#map-editor button:not([disabled]):hover{background:#deefea;border-color:#236856;color:#143c33}
+#map-editor :focus-visible,.sm-upload:focus-within{outline:3px solid #c79023;outline-offset:2px}
+#map-editor #ref-panel{margin:.3rem 0;padding:.45rem .75rem;font-size:.88rem;border-radius:6px;background:#f8f9f7}
+#sm-status:empty{display:none}
+#map-editor .sm-doc{padding:.6rem .85rem;background:#f5f8f5;gap:.25rem}
+#map-editor .sm-doc h2{font:650 1.08rem/1.45 system-ui,"Microsoft YaHei",sans-serif}
+#map-editor .sm-doc p{margin:0;font-size:.84rem;overflow-wrap:anywhere}
+#sm-saved{font-size:.8rem;color:#44675f}
+#sm-saved[data-edited]{color:#8e470c;font-weight:600}
+#sm-svg-copy{margin-left:auto}
+#map-editor .sm-modes{padding-bottom:.1rem}
+#sm-svg {display:block}
+@media(max-width:760px){
+ .sequence-editor #quarto-content{padding-top:.2rem}
+ #map-editor .sm-top .sm-bar{display:flex;flex-wrap:wrap;gap:.4rem}
+ #map-editor .sm-top button,#map-editor .sm-top .sm-upload,#map-editor .sm-top a{padding:.53rem .6rem;flex:auto;font-size:.92rem;text-align:center}
+ #map-editor #sm-status{font-size:.82rem}
+ #map-editor .sm-doc>div{gap:.3rem}
+ #map-editor .sm-doc{padding:.5rem}
+ #map-editor .sm-tabs{flex-wrap:wrap}
+ #map-editor .sm-modes button{padding:.48rem .55rem}
+}
+#sm-svg .map-callout{cursor:pointer}
+#sm-svg .map-callout:hover text{fill:#0b4c40;text-decoration:underline}

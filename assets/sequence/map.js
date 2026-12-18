@@ -3,11 +3,17 @@
   const el = key => document.getElementById('sm-'+key);
   const formats=window.ExperiSequenceFiles;
   const ns='http://www.w3.org/2000/svg';
+  function changed(value){
+    dirty=value;
+    const flag=el('saved');
+    flag.textContent=value?'本页已修改 · 请保存项目':'项目文件可重新打开';
+    flag.toggleAttribute('data-edited',value);
+  }
   const status=text=>{el('status').textContent=text;};
   let layout='wrap', anchor=1, cursor=0;
   const reader=window.ExperiSequenceReader(el('bases'),select);
   let doc, active=-1, view='circular', dirty=false, request=0, linked=null, tab='map';
-  const build=window.ExperiConstruct({current:()=>doc, change:()=>{dirty=true;select(-1,false);build.render();}, locate:i=>{setTab('seq');select(i);},fork:forkConstruct});
+  const build=window.ExperiConstruct({current:()=>doc, change:()=>{changed(true);select(-1,false);build.render();}, locate:i=>{setTab('seq');select(i);},fork:forkConstruct});
   for(const [type,name] of Object.entries(formats.featureTypes))el('type').add(new Option(name+' · '+type,type));
   function demo(){
     const features=[
@@ -24,7 +30,7 @@
     return formats.validate({name:'示例环形序列',source:'合成教学示例',topology:'circular',sequence,features,relations});
   }
   function install(value){
-    doc=value;active=-1;anchor=1;cursor=0;view=doc.topology;dirty=false;
+    doc=value;active=-1;anchor=1;cursor=0;view=doc.topology;changed(false);
     el('name').textContent=doc.name;
     el('meta').textContent=doc.sequence.length.toLocaleString()+' bp　·　'+(doc.topology==='circular'?'环形分子':'线性分子')+'　·　'+doc.source;
     el('start').max=el('end').max=el('goto').max=doc.sequence.length;
@@ -49,16 +55,22 @@
       window.ExperiSequenceLinear(stage,doc,active,select,svg);return;
     }
     stage.append(svg('circle',{cx:340,cy:175,r:109,fill:'none',stroke:'#9bb4a5','stroke-width':2}));
-    for(let i=0;i<8;i++){
-      const p=Math.round(n*i/8), [x,y]=point(p,148);
-      stage.append(svg('text',{x,y,'text-anchor':'middle',fill:'#61776b','font-size':12},String(Math.max(1,p))));
+    const ticks=svg('g',{'aria-hidden':'true','pointer-events':'none'});
+    const step=Math.max(1,Math.ceil(n/8));
+    for(let p=0;p<n;p+=step){
+      const position=n<=8?p+.5:p;
+      const [x,y]=point(position,148), [x1,y1]=point(position,119), [x2,y2]=point(position,124);
+      ticks.append(svg('line',{x1,y1,x2,y2,stroke:'#698577','stroke-width':1}));
+      ticks.append(svg('text',{x,y:y+4,'text-anchor':'middle',fill:'#49665b','font-size':12,
+        'paint-order':'stroke fill',stroke:'white','stroke-width':4,'stroke-linejoin':'round'},String(n<=8?p+1:Math.max(1,p))));
     }
     stage.append(svg('text',{x:340,y:167,'text-anchor':'middle',fill:'#204a3d','font-size':20,'font-weight':650},n.toLocaleString()+' bp'));
       stage.append(svg('text',{x:340,y:191,'text-anchor':'middle',fill:'#607a68'},doc.features.length+' 个标注'));
     const visible=doc.features.map((feature,i)=>({feature,i})).slice(0,100);
     if(active>=100)visible[99]={feature:doc.features[active],i:active};
     if(doc.features.length>100)stage.append(svg('text',{x:14,y:345,'font-size':11},'图上显示 100 项，可在列表定位其余标注'));
-    const lanes=[[],[],[],[]];
+    const lanes=[[],[],[],[]],labels=[[],[]];
+    const wide=!matchMedia('(max-width:760px)').matches;
     for(const {feature:f,i} of visible){
       const track=lanes.findIndex(occupied=>!f.parts.some(([a,b])=>occupied.some(([c,d])=>a<=d && c<=b)));
       const level=track<0?i%4:track;
@@ -67,6 +79,12 @@
       group.append(svg('title',{},f.name+' · '+f.parts.map(p=>p.join('–')).join(', ')+' bp'));
       group.onclick=()=>select(i);group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}};
       const r=110-level*13;
+      if(wide){
+        // Use the longest displayed segment of a multipart feature as its callout anchor.
+        const [first,last]=f.parts.reduce((best,v)=>v[1]-v[0]>best[1]-best[0]?v:best);
+        const middle=(first-1+last)/2,[x,y]=point(middle,r);
+        labels[x<340?0:1].push({x,y,i,f,middle});
+      }
       for(const [a,b] of f.parts){
           const from=point(a-1,r),to=point(b-(b-a+1===n ? .001 : 0),r);
           group.append(svg('path',{d:'M '+from.join(' ')+' A '+r+' '+r+' 0 '+(b-a+1>n/2?1:0)+' 1 '+to.join(' '),
@@ -79,6 +97,31 @@
       }
       stage.append(group);
     }
+    if(wide)labels.forEach((all,side)=>{
+      const sideX=side?532:148,sign=side?1:-1;
+      const shown=all.slice().sort((a,b)=>Number(b.i===active)-Number(a.i===active)||a.i-b.i).slice(0,8).sort((a,b)=>a.y-b.y);
+      let bottom=0;
+      for(let j=0;j<shown.length;j++){
+        const {f,i,x,y,middle}=shown[j];
+        const row=Math.min(312-(shown.length-1-j)*37,Math.max(bottom+37,y));
+        bottom=row;
+        const wrap=svg('g',{'aria-hidden':'true',class:'map-callout'});
+        const [edgeX,edgeY]=point(middle,127);
+        wrap.append(svg('path',{d:'M '+x+' '+y+' L '+edgeX+' '+edgeY+' L '+(sideX-14*sign)+' '+row+' H '+sideX,
+          fill:'none',stroke:f.color,'stroke-width':i===active?1.9:1,opacity:i===active?1:.7}));
+        wrap.append(svg('circle',{cx:x,cy:y,r:2.5,stroke:f.color,'stroke-width':1.4,fill:'white'}));
+        const anchor=side?'start':'end';
+        const text=svg('text',{x:sideX+5*sign,y:row-4,fill:i===active?'#154a40':'#253c37','font-size':12,'text-anchor':anchor,'font-weight':i===active?700:560});
+        const arr=Array.from(f.name),short=arr.reduce((a,c)=>a+(c.codePointAt(0)>255?2:1),0)>18;
+        text.textContent=short?arr.slice(0,arr.some(c=>c.codePointAt(0)>255)?8:15).join('')+'…':f.name;
+        const region=f.parts.length===1?f.parts[0].join('–')+' bp':f.parts.length+' 段';
+        wrap.append(text,svg('text',{x:sideX+5*sign,y:row+10,fill:'#536e65','font-size':10,'text-anchor':anchor},region));
+        wrap.append(svg('title',{},f.name+' · '+f.parts.map(v=>v.join('–')).join(', ')+' bp'));
+        wrap.onclick=()=>select(i);stage.append(wrap);
+      }
+    });
+    // Paint ticks last so a leader cannot run through a coordinate label.
+    stage.append(ticks);
     const legend = document.createElement('div');
     legend.className='sm-key'; legend.setAttribute('aria-label','图谱区段');
     const examples=visible.slice(0,12);
@@ -89,7 +132,7 @@
       button.append(dot,document.createTextNode(feature.name));button.onclick=()=>select(i);legend.append(button);
     }
     const previous=stage.parentElement.querySelector('.sm-key');if(previous)previous.replaceWith(legend);else stage.after(legend);
-    if(active>=0)stage.append(svg('text',{x:340,y:347,'text-anchor':'middle',fill:'#28513f','font-weight':600},doc.features[active].name.slice(0,36)));
+    if(active>=0&&!wide)stage.append(svg('text',{x:340,y:347,'text-anchor':'middle',fill:'#28513f','font-weight':600},doc.features[active].name.slice(0,36)));
   }
   function bases(pos=anchor,align='start'){
     if(tab!=='seq')return;
@@ -153,11 +196,11 @@
   function forkConstruct(name){
     const parent={id:crypto.randomUUID(),role:'parent',name:doc.name,source:doc.source,library:linked?.library||'',recordId:linked?.id||'',version:linked?.version||0,sequence:doc.sequence};
     const copy=formats.validate({...doc,name,relations:[parent],features:doc.features.map(f=>{const {relationId,...rest}=f;return rest;})});
-    ++request;linked=null;install(copy);dirty=true;setTab('build');status('已建立构建副本，可继续关联材料和测序结果。');
+    ++request;linked=null;install(copy);changed(true);setTab('build');status('已建立构建副本，可继续关联材料和测序结果。');
   }
   el('list').onchange=e=>select(+e.target.value);
   el('new').onclick=()=>{select(-1,false);el('label').focus();};
-  el('delete').onclick=()=>{if(active>=0 && confirm('删除选中的区段标注？')){doc.features.splice(active,1);dirty=true;select(-1,false);}};
+  el('delete').onclick=()=>{if(active>=0 && confirm('删除选中的区段标注？')){doc.features.splice(active,1);changed(true);select(-1,false);}};
   el('form').onsubmit=e=>{
     e.preventDefault();
     const a=+el('start').value,b=+el('end').value,label=el('label').value.trim();
@@ -171,7 +214,7 @@
     const f={...(old?.relationId && !linkedPrimerChanged?{relationId:old.relationId}:{}),...(oligo?{oligo}:{}),type,name:label,strand:+el('strand').value,color:el('color').value,
       parts:unchanged?old.parts:formats.ranges(a,b,doc.sequence.length,doc.topology==='circular')};
     if(!old && doc.features.length>=4000)return status('已经达到 4,000 项标注上限。');
-    const index=old?active:doc.features.length;doc.features[index]=f;dirty=true;select(index);
+    const index=old?active:doc.features.length;doc.features[index]=f;changed(true);select(index);
     status(linkedPrimerChanged?'已更新标注。原引物快照留在构建关联中，可按原序列重新定位。':'已更新图谱中的标注。导出文件或登记到资料库以保留修改。');
   };
   el('ring').onclick=()=>{view='circular';draw();};el('line').onclick=()=>{view='linear';draw();};
@@ -200,7 +243,28 @@
     if(f.strand===-1)seq=formats.revcomp(seq);
     download('>'+doc.name+' | '+f.name+'\n'+seq.match(/.{1,70}/g).join('\n')+'\n','-CDS.fa','text/plain');
   };
-  el('json').onclick=()=>{download(JSON.stringify({format:'ExperiSequence.map.v1',document:doc},null,2),'.json','application/json');dirty=false;status('已导出可重新打开的图谱 JSON。');};
+  el('json').onclick=()=>{download(JSON.stringify({format:'ExperiSequence.map.v1',document:doc},null,2),'.json','application/json');changed(false);status('已生成项目文件。请保留下载的 JSON，可从“打开序列文件”继续编辑。');};
+  el('svg-copy').onclick=()=>{
+    const copy=el('svg').cloneNode(true);
+    const [x,y,w,h]=copy.getAttribute('viewBox').split(/\s+/).map(Number);
+    copy.setAttribute('width',w*2);copy.setAttribute('height',h*2);
+    copy.setAttribute('style','font-family:Arial,Microsoft YaHei,sans-serif;font-size:14px');
+    copy.querySelectorAll('[role],[tabindex]').forEach(e=>{e.removeAttribute('role');e.removeAttribute('tabindex')});
+    copy.setAttribute('role','img');copy.setAttribute('aria-label',doc.name+' · '+doc.sequence.length+' bp');
+    copy.prepend(svg('title',{},copy.getAttribute('aria-label')));
+    download(new XMLSerializer().serializeToString(copy),'-map.svg','image/svg+xml;charset=utf-8');
+    status('已生成当前视图的 SVG。区段名称可能包含敏感信息，分享前请检查。');
+  };
+  if(window.ExperiRecord){
+    el('capture').hidden=false;
+    el('capture').onclick=()=>{
+      const lines=[doc.name+' · '+doc.sequence.length+' bp · '+(doc.topology==='circular'?'环形':'线性'),
+       doc.features.length+' 个标注 · '+(doc.relations?.length||0)+' 个关联条目','摘要不含碱基。只有另选附件才保留可重开的序列项目。'];
+      const project=JSON.stringify({format:'ExperiSequence.map.v1',document:doc});
+      window.ExperiRecord.capture({tool:'ExperiSequence',title:'图谱 · '+doc.name,context:lines.join('\n'),source:'sequence/map.html',
+        preview:tab==='map'?el('svg'):null,attachmentNote:'含完整碱基、标注、来源和关联材料，请勿随意分享。',assets:[{name:'ExperiSequence-map.json',text:project}]});
+    };
+  }
   el('gb').onclick=()=>{download(formats.writeGenbank(doc),'.gb','text/plain');status('已导出碱基、拓扑和当前图谱标注。原文件请另行保管。');};
   el('register').onclick=()=>{
     try{
@@ -225,7 +289,29 @@
   if(panel==='reference')document.getElementById('ref-panel').open=true;
   try{
     const raw=sessionStorage.getItem('experisequence.view');
-    if(raw){sessionStorage.removeItem('experisequence.view');const data=JSON.parse(raw);install(formats.validate(data.doc));linked=data;status('已打开资料库中的图谱。'+doc.warnings.join(' '));}
+    if(raw){sessionStorage.removeItem('experisequence.view');const data=JSON.parse(raw);install(formats.validate(data.doc));linked=data;status('已打开资料库中的图谱。'+doc.warnings.join(' '));
+      if(data.collection && /^[a-f0-9-]{20,90}$/i.test(data.collection) && typeof BroadcastChannel!=='undefined' && el('project-copy')){
+        linked=null;
+        const button=el('project-copy'),channel=new BroadcastChannel('et.collection.'+data.collection);
+        const initial=doc;
+        button.hidden=false;
+        status('来自序列项目。可将标注改动存为新版本，原始文件不会改变。');
+        let serial=0,latest;
+        button.onclick=()=>{
+          if(doc!==initial){status('已切换文档，请从集合重新打开需要修改的版本。');return}
+          serial++;latest=JSON.stringify(doc);button.disabled=true;
+          channel.postMessage({type:'save-copy',serial,document:doc});
+          const current=serial;
+          setTimeout(()=>{if(current===serial&&button.disabled){button.disabled=false;status('没有收到原项目的确认，请检查来源标签页，或下载图谱 JSON。')}},4200);
+        };
+        channel.onmessage=e=>{
+          if(e.data?.serial!==serial||e.data?.type!=='receipt')return;
+          button.disabled=false;
+          if(!e.data.ok){status('集合未接收，请核对原项目或保存图谱 JSON。');return}
+          if(JSON.stringify(doc)===latest)changed(false);
+          status('已在来源标签页添加新版本。请在该页保存整个项目。')
+        };
+      }}
     else status('当前显示合成教学示例。可打开自己的 SnapGene、ApE、GenBank 或 FASTA 文件。');
   }catch(err){status('无法打开记录图谱。'+err.message);}
 })();

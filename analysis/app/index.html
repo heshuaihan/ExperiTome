@@ -332,7 +332,13 @@
         <div class="subheading"><div><h3 id="omnibusHeading">多组整体检验</h3><p id="omnibusStatus" class="field-help"></p></div><button id="downloadOmnibus" class="button button-small" type="button">下载整体检验 TSV</button></div>
         <div id="omnibusTable"></div>
       </section>
-      <p id="resultOverview" class="result-overview"></p><div id="resultMetrics" class="result-metrics"></div>
+      <section class="result-evidence" aria-label="比较方向与计数">
+        <div class="evidence-header"><p id="resultOverview" class="result-overview"></p>
+        <button type="button" id="analysis-note" class="button button-secondary">记录比较摘要</button></div>
+        <div id="resultMetrics" class="result-metrics"></div>
+        <p id="evidence-callout"></p>
+        <details><summary>核对样本、缺失与排除原因</summary><div id="evidence-detail"></div></details>
+      </section>
       <details class="methods-box"><summary>查看方法、版本与完整筛选记录</summary>
         <div id="methodSummary" class="method-summary"></div>
       </details>

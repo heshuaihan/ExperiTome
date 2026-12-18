@@ -10,6 +10,10 @@ const kinds = new Map([
   ['groups','分组散点'], ['scatter','双变量散点'], ['pca','PCA'], ['correlation','相关热图'],
   ['expression','表达热图'], ['volcano','火山图'], ['enrichment','富集气泡图'],
 ]);
+// The website can extend this stand-alone editor with additional table charts.
+const studio=globalThis.ExperiPlotStudio;
+const extras=studio?.examples||Object.create(null);
+for(const [key,value] of Object.entries(extras))kinds.set(key,value.name);
 const matrixKinds = new Set(['pca','expression','correlation']);
 const labels = {x:'横轴数据列',y:'纵轴数据列',id:'条目标识',logFC:'log₂ 倍数变化',FDR:'校正 P 值',PValue:'原始 P 值',term:'通路名称',ratio:'命中比例',count:'命中数'};
 const drafts = new Map();
@@ -52,17 +56,17 @@ function syncGroupStyles() {
 
 function configureColumns(saved={}) {
   $('mapping').replaceChildren();
-  const keys=kind==='volcano'?['id','logFC',$('metric').value]:kind==='enrichment'?['term','ratio','count','FDR']:kind==='scatter'?['x','y']:[];
+  const keys=extras[kind]?Object.keys(extras[kind].fields):kind==='volcano'?['id','logFC',$('metric').value]:kind==='enrichment'?['term','ratio','count','FDR']:kind==='scatter'?['x','y']:[];
   if (!keys.length) return;
   const firstLine=$('table').value.trimStart().split(/\r?\n/,1)[0];
   let headers=[];
-  try { headers=delimitedRows(firstLine).header; } catch { return; }
+  try { headers=extras[kind]?studio.table($('table').value).headers:delimitedRows(firstLine).header; } catch { return; }
   for (const key of keys) {
     const label=document.createElement('label'),select=document.createElement('select');
-    label.textContent=labels[key]; select.dataset.key=key;
+    label.textContent=extras[kind]?.fields[key]||labels[key]; select.dataset.key=key;
     select.add(new Option('选择列',''));
     for(const h of headers) select.add(new Option(h,h));
-    select.value=headers.includes(saved[key])?saved[key]:suggestPlotColumn(headers,key);
+    select.value=headers.includes(saved[key])?saved[key]:extras[kind]?(headers.includes(key)?key:''):suggestPlotColumn(headers,key);
     select.onchange=invalidate;label.append(select);$('mapping').append(label);
   }
 }
@@ -71,6 +75,7 @@ function status(message,error=false) {
   $('status').classList.toggle('error',error);
 }
 function invalidate() {
+  studio?.clear();
   data=null;$('legend').hidden=true;$('groupStyles').replaceChildren();
   $('chart').replaceChildren();$('svg').disabled=$('png').disabled=$('pdf').disabled=true;
   $('dimensions').textContent='';
@@ -119,6 +124,7 @@ function syncSize() {
 }
 
 function paint() {
+  studio?.clear();
   if (!data) return;
   const c=$('chart'),d=data;
   const design=styledDesign();
@@ -128,6 +134,7 @@ function paint() {
     c.replaceChildren();syncSize();status('请填写有效的显著性阈值和非负倍数变化阈值。',true);return;
   }
   switch(kind) {
+    default: studio.paint(c,kind,d,title,theme);break;
     case 'groups': drawGroupedObservations(c,d.sampleIds,d.distributions,{title:title || 'Group comparison',colors:groupColors(design),paired:$('paired').checked,boxes:$('boxes').checked,yLabel:$('axis').value.trim() || 'Measurement'});break;
     case 'scatter': drawScatter(c,d,{title:title || 'Paired measurements',color:theme.groups[0]});break;
     case 'pca': drawPca(c,d.pca,d.sampleIds,design,{ellipses:$('ellipses').checked,labels:$('labels').checked,ungroupedColor:theme.groups[0],title:title || 'Principal component analysis'});break;
@@ -154,12 +161,13 @@ function paint() {
   }
   if(matrixKinds.has(kind)) notes.unshift(d.featureIds.length+' 个特征 · '+d.sampleIds.length+' 个样本');
   status(notes.join(' '));
+  if(svg&&studio)studio.bind({kind,data:d,svg,source,columns:currentColumns(),notes});
 }
 function render() {
   try {
     const columns=currentColumns();
     if(Object.values(columns).some(v=>!v)) throw Error('请为每个绘图字段选择对应的数据列。');
-    data=parsePlotData(kind,$('table').value,$('metadata').value,{paired:$('paired').checked,metric:$('metric').value,method:$('method').value,columns,analysisTable});
+    data=extras[kind]?studio.parse($('table').value,columns):parsePlotData(kind,$('table').value,$('metadata').value,{paired:$('paired').checked,metric:$('metric').value,method:$('method').value,columns,analysisTable,trackSources:!!studio});
     syncGroupStyles();paint();
   } catch(error) { invalidate();status(error.message,true); }
 }
@@ -171,7 +179,8 @@ function showExample() {
   analysisTable=false;
   $('highlight').value='';
   $('volcanoLabel').checked=true;
-  const example=plotExample(kind);
+  const example=extras[kind]?{text:extras[kind].table}:plotExample(kind);
+  if(extras[kind])$('figureTitle').value=extras[kind].title;
   $('table').value=example.text;$('metadata').value=example.groupText || '';
   demoGrouping = Boolean(example.groupText);
   source='合成示例';$('source').textContent=source;
@@ -184,7 +193,8 @@ function choose(next, waitForAnalysis=false) {
   kind=next;
   for(const tab of $('kinds').children) tab.setAttribute('aria-pressed',String(tab.dataset.kind===kind));
   $('chartName').textContent=kinds.get(kind);
-  $('formatHint').textContent=({groups:'每列一组，或使用 sample、group、value 三列。配对时请核对样本对应关系。',scatter:'每行一个观测。选择横轴和纵轴数值列，可用 id 列标识数据点。',pca:'首列为特征 ID，其余列为样本。输入的数值将用于主成分分析。',correlation:'首列为特征 ID，其余列为样本。按样本对计算相关系数。',expression:'首列为特征 ID，其余列为样本。',volcano:'提供条目标识、log₂ 倍数变化和显著性列。',enrichment:'提供通路名称、命中比例、命中数和 FDR。'})[kind];
+  studio?.onKind(kind);
+  $('formatHint').textContent=extras[kind]?.hint||({groups:'每列一组，或使用 sample、group、value 三列。配对时请核对样本对应关系。',scatter:'每行一个观测。选择横轴和纵轴数值列，可用 id 列标识数据点。',pca:'首列为特征 ID，其余列为样本。输入的数值将用于主成分分析。',correlation:'首列为特征 ID，其余列为样本。按样本对计算相关系数。',expression:'首列为特征 ID，其余列为样本。',volcano:'提供条目标识、log₂ 倍数变化和显著性列。',enrichment:'提供通路名称、命中比例、命中数和 FDR。'})[kind];
   for(const field of ['pairedField','boxesField','axisField']) $(field).hidden=kind!=='groups';
   for(const field of ['ellipseField','labelField']) $(field).hidden=kind!=='pca';
   $('metaField').hidden=!matrixKinds.has(kind);$('metricField').hidden=kind!=='volcano';
@@ -257,7 +267,7 @@ async function download(format) {
       window.addEventListener('afterprint',finish,{once:true});
       window.print();return;
     }
-    const fileName='ExperiAnalysis-'+kind+(legend?'-legend.svg':'.'+format);
+    const fileName=(studio?'ExperiVisualization-':'ExperiAnalysis-')+kind+(legend?'-legend.svg':'.'+format);
     const blob=format!=='png'?new Blob([serializeFigure(svg,options)],{type:'image/svg+xml'}):await exportFigurePng(svg,options);
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   }catch(error){status(error.message,true);}
@@ -265,6 +275,20 @@ async function download(format) {
 $('legend').onclick=()=>download('legend');
 $('pdf').onclick=()=>download('pdf');
 $('svg').onclick=()=>download('svg');$('png').onclick=()=>download('png');
+if(studio)studio.setup({
+  kinds,
+  snapshot:()=>({kind,table:$('table').value,metadata:$('metadata').value,source,columns:currentColumns(),colors:[...customColors],demoGrouping,analysisTable}),
+  valid:()=>Boolean(data&&$('chart').querySelector('svg')),
+  install:(project,apply)=>{
+    pendingRead++;choose(project.kind,true);apply();
+    customColors.clear();for(const [key,value] of project.colors)customColors.set(key,value);
+    analysisTable=project.analysisTable;demoGrouping=project.demoGrouping;
+    source=project.source;$('source').textContent=source;
+    $('table').value=project.table;$('metadata').value=project.metadata;
+    configureColumns(project.columns);syncSwatches();render();
+  },
+  paint
+});
 const requested=new URLSearchParams(location.search).get('kind');
 if (requested==='volcano' && location.hash==='#analysis-result') {
   choose('volcano', true);

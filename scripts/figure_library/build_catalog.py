@@ -64,7 +64,7 @@ def main(cache):
             raise ValueError("Expected SVG: " + item["id"])
         item["viewBox"] = root.get("viewBox", "")
         additions.append(item)
-        vectors[item["id"]] = raw.decode("utf-8-sig")
+        vectors[item["id"]] = raw.decode("utf-8")
 
     with (HERE / "originals.tsv").open(encoding="utf-8") as source:
         for row in csv.DictReader(source, delimiter="\t"):

@@ -1,7 +1,7 @@
 ---
 title: "ExperiVisualization"
-subtitle: "科研绘图与实验示意图"
-description: "按数据选择统计图，使用公开授权的科研素材拼图，或编辑实验设计 SVG 模板。"
+subtitle: "科研可视化与论文图版"
+description: "按数据选择统计图，编辑科学插画和实验示意图，组合多面板图并保留图注。"
 body-classes: "viz-workspace"
 toc: false
 format:
@@ -11,21 +11,52 @@ format:
       body-width: 1080px
 ---
 
-::: {.viz-jump}
-[从结果表作图](#gallery){.viz-primary} [浏览科研矢量素材](elements.qmd) [打开拼图画布](compose.qmd) [编辑实验设计图](schematic.qmd)
-:::
+~~~{=html}
+<div class="et-module-intro" style="--etch:#984468">
+  <div class="et-module-copy"><strong>把数据与想法画清楚</strong><p>按数据选统计图，在画布上编辑科学插图。把独立图件排成一版，统一尺寸、面板编号与图注。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=visualization">排版论文图 →</a><a href="../visualization/plot.html">绘图室</a><a href="../visualization/compose.html">科研画布</a><a href="../visualization/elements.html">素材库</a><a href="schematic.html">实验设计图</a></div>
+  </div>
+  <img src="../assets/lab/art/visualization.svg" width="720" height="340" alt="一版含分布图、趋势图与示意图的多面板科研图">
+</div>
+~~~
 
-从可编辑模板开始：[抗体结构](compose.html?templates=免疫学) · [根到叶的水分运输](compose.html?templates=植物学)。
+
+~~~{=html}
+<section class="ev-feature" aria-labelledby="ev-feature-title">
+  <div>
+    <h2 id="ev-feature-title">生命科学插图库</h2>
+    <p>6,229 件素材 · 45 类 · 44 张可编辑模板</p>
+    <div class="ev-quick"><a href="elements.html">浏览插图 →</a><a href="elements.html?view=templates">选一张模板</a><a href="compose.html">新建画布</a></div>
+  </div>
+  <div class="ev-studies" aria-label="打开模板预览">
+    <a href="elements.html?example=cell-portrait"><img src="../assets/scientific-elements/icons/evf-animal-cell.svg" width="92" height="92" alt="">细胞</a>
+    <a href="elements.html?example=recognition"><img src="../assets/scientific-elements/icons/evf-igg.svg" width="92" height="92" alt="">免疫</a>
+    <a href="elements.html?example=neural-closeup"><img src="../assets/scientific-elements/icons/evf-neuron.svg" width="92" height="92" alt="">神经</a>
+    <a href="elements.html?example=anatomy"><img src="../assets/scientific-elements/icons/evf-heart.svg" width="92" height="92" alt="">器官</a>
+    <a href="elements.html?example=animal-models"><img src="../assets/scientific-elements/icons/evf-fly.svg" width="92" height="92" alt="">动物</a>
+    <a href="elements.html?example=model-plants"><img src="../assets/scientific-elements/icons/evf-plant-cell.svg" width="92" height="92" alt="">植物</a>
+  </div>
+</section>
+~~~
+
+[统计图成图库](#gallery) · [在示意图中选择部件](#parts) · [多面板排版](../assets/lab/index.html?space=visualization)
 
 ## 统计图成图库 {#gallery}
 
-缩略图由绘图室用合成数据生成。打开图型可直接编辑示例，也可以导入自己的 CSV 或 TSV。
+::: {.callout-note appearance="minimal" icon="false"}
+**从一份数据到一张图**　[打开影片里的火山图](plot.html?kind=volcano&example=film) · [模拟矩阵](../assets/lab/examples/Synthetic-features.tsv) · [分组表](../assets/lab/examples/Synthetic-design.tsv)
+
+两组各 4 个模拟样本。点选 SIM-1922 核对数值，调整标注后可直接放入图版。数据仅供练习。
+:::
+
+缩略图由绘图室用合成数据生成。打开图型可直接编辑示例，或导入 CSV 与 TSV。点选图上读数，可回看对应标记。绘图室支持保存项目、另存图注和导出可离线查看的只读图页。
 
 ```{=html}
 <div class="viz-filters" id="viz-filters" hidden>
   <label>按输入表筛选<select id="viz-data"><option value="">所有数据</option><option value="observations">观测值或配对表</option><option value="differential">差异结果表</option><option value="matrix">特征 × 样本矩阵</option><option value="enrichment">富集结果表</option><option value="sets">集合与成员</option><option value="series">时间序列</option><option value="composition">分类计数</option><option value="effects">排名与区间</option></select></label>
   <label>查找图型或任务<input id="viz-query" type="search" placeholder="例如：跨物种、PCA、富集"></label>
   <output id="viz-count" aria-live="polite"></output>
+  <button type="button" id="viz-clear" hidden>重置筛选</button>
 </div>
 <div class="viz-cards">
 <article class="viz-card" data-table="observations" data-keywords="组别对比 个体分布 独立观测 配对 组间比较 dot plot boxplot">
@@ -64,52 +95,67 @@ format:
   <div class="viz-card-actions"><a href="plot.html?kind=enrichment">打开绘图室</a><a download href="../assets/experivisualization/examples/enrichment.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="sets" data-keywords="交集 overlap 组学 基因 蛋白 集合">
-  <a class="viz-preview" href="comparisons.html?kind=upset" aria-label="打开UpSet 交集图"><img src="../assets/extra-plots/gallery/upset.svg" alt="UpSet 交集图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=upset">UpSet 交集图</a></h3><p>三个或更多列表中，哪些组合独有的条目最多？</p><p class="viz-format">每行一个集合和成员 ID。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=upset">打开绘图室</a><a download href="../assets/extra-plots/examples/upset.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=upset" aria-label="打开UpSet 交集图"><img src="../assets/extra-plots/gallery/upset.svg" alt="UpSet 交集图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=upset">UpSet 交集图</a></h3><p>三个或更多列表中，哪些组合独有的条目最多？</p><p class="viz-format">每行一个集合和成员 ID。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=upset">打开绘图室</a><a download href="../assets/extra-plots/examples/upset.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="sets" data-keywords="venn 维恩 overlap 韦恩 基因集">
-  <a class="viz-preview" href="comparisons.html?kind=venn" aria-label="打开双集合韦恩图"><img src="../assets/extra-plots/gallery/venn.svg" alt="双集合韦恩图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=venn">双集合韦恩图</a></h3><p>两个研究分别发现了多少独有和共有条目？</p><p class="viz-format">两个集合的名称与各自成员 ID。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=venn">打开绘图室</a><a download href="../assets/extra-plots/examples/venn.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=venn" aria-label="打开双集合韦恩图"><img src="../assets/extra-plots/gallery/venn.svg" alt="双集合韦恩图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=venn">双集合韦恩图</a></h3><p>两个研究分别发现了多少独有和共有条目？</p><p class="viz-format">两个集合的名称与各自成员 ID。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=venn">打开绘图室</a><a download href="../assets/extra-plots/examples/venn.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="series" data-keywords="时间 趋势 时序 年龄 折线 line trajectory">
-  <a class="viz-preview" href="comparisons.html?kind=trend" aria-label="打开时间趋势折线图"><img src="../assets/extra-plots/gallery/trend.svg" alt="时间趋势折线图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=trend">时间趋势折线图</a></h3><p>同一系列的观测值随时间怎样变化？</p><p class="viz-format">每个系列和时间点对应一个值。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=trend">打开绘图室</a><a download href="../assets/extra-plots/examples/trend.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=trend" aria-label="打开时间趋势折线图"><img src="../assets/extra-plots/gallery/trend.svg" alt="时间趋势折线图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=trend">时间趋势折线图</a></h3><p>同一系列的观测值随时间怎样变化？</p><p class="viz-format">每个系列和时间点对应一个值。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=trend">打开绘图室</a><a download href="../assets/extra-plots/examples/trend.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="composition" data-keywords="组成 比例 分母 组别 堆叠 stacked bar">
-  <a class="viz-preview" href="comparisons.html?kind=composition" aria-label="打开百分比堆叠图"><img src="../assets/extra-plots/gallery/composition.svg" alt="百分比堆叠图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=composition">百分比堆叠图</a></h3><p>不同组的表型组成各占多少？</p><p class="viz-format">各组每一互斥类别的非负数量。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=composition">打开绘图室</a><a download href="../assets/extra-plots/examples/composition.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=composition" aria-label="打开百分比堆叠图"><img src="../assets/extra-plots/gallery/composition.svg" alt="百分比堆叠图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=composition">百分比堆叠图</a></h3><p>不同组的表型组成各占多少？</p><p class="viz-format">各组每一互斥类别的非负数量。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=composition">打开绘图室</a><a download href="../assets/extra-plots/examples/composition.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="effects" data-keywords="区间 置信区间 forest 森林图 CI">
-  <a class="viz-preview" href="comparisons.html?kind=interval" aria-label="打开效应量区间图"><img src="../assets/extra-plots/gallery/interval.svg" alt="效应量区间图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=interval">效应量区间图</a></h3><p>各比较的效应方向和不确定性如何？</p><p class="viz-format">估计值及在同一尺度上计算的区间上下限。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=interval">打开绘图室</a><a download href="../assets/extra-plots/examples/interval.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=interval" aria-label="打开效应量区间图"><img src="../assets/extra-plots/gallery/interval.svg" alt="效应量区间图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=interval">效应量区间图</a></h3><p>各比较的效应方向和不确定性如何？</p><p class="viz-format">估计值及在同一尺度上计算的区间上下限。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=interval">打开绘图室</a><a download href="../assets/extra-plots/examples/interval.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="differential" data-keywords="平均丰度 差异 基因 蛋白 log2FC 偏差">
-  <a class="viz-preview" href="comparisons.html?kind=ma" aria-label="打开MA 图"><img src="../assets/extra-plots/gallery/ma.svg" alt="MA 图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=ma">MA 图</a></h3><p>变化幅度是否随平均丰度而改变？</p><p class="viz-format">每个条目的平均 log₂ 丰度和 log₂FC。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=ma">打开绘图室</a><a download href="../assets/extra-plots/examples/ma.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=ma" aria-label="打开MA 图"><img src="../assets/extra-plots/gallery/ma.svg" alt="MA 图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=ma">MA 图</a></h3><p>变化幅度是否随平均丰度而改变？</p><p class="viz-format">每个条目的平均 log₂ 丰度和 log₂FC。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=ma">打开绘图室</a><a download href="../assets/extra-plots/examples/ma.csv">示例 CSV</a></div></div>
 </article>
 <article class="viz-card" data-table="effects" data-keywords="排名 排序 棒棒糖 lollipop 效应">
-  <a class="viz-preview" href="comparisons.html?kind=ranking" aria-label="打开排名棒棒糖图"><img src="../assets/extra-plots/gallery/ranking.svg" alt="排名棒棒糖图的合成示例" loading="lazy"></a>
-  <div class="viz-details"><h3><a href="comparisons.html?kind=ranking">排名棒棒糖图</a></h3><p>候选条目如何按带符号的效应值排序？</p><p class="viz-format">条目名称和同一尺度的数值。</p>
-  <div class="viz-card-actions"><a href="comparisons.html?kind=ranking">打开绘图室</a><a download href="../assets/extra-plots/examples/ranking.csv">示例 CSV</a></div></div>
+  <a class="viz-preview" href="plot.html?kind=ranking" aria-label="打开排名棒棒糖图"><img src="../assets/extra-plots/gallery/ranking.svg" alt="排名棒棒糖图的合成示例" loading="lazy"></a>
+  <div class="viz-details"><h3><a href="plot.html?kind=ranking">排名棒棒糖图</a></h3><p>候选条目如何按带符号的效应值排序？</p><p class="viz-format">条目名称和同一尺度的数值。</p>
+  <div class="viz-card-actions"><a href="plot.html?kind=ranking">打开绘图室</a><a download href="../assets/extra-plots/examples/ranking.csv">示例 CSV</a></div></div>
 </article>
 </div>
 <p id="viz-no-results" hidden>没有匹配的图型。可更换关键词，或选择“所有数据”。</p>
+<script src="../assets/figure-composer/templates.js" defer></script>
+<script src="../assets/figure-composer/blueprints.js" defer></script>
 <script src="../assets/experivisualization/gallery.js" defer></script>
 ```
 
 [图注与统计口径](../analysis/plot-style.qmd) · [可复画的 R / Python 样式模板](../analysis/app/figure-styles.html) · [从表达矩阵做分析](../analysis/index.qmd) · [在通路图上对照两份结果](../pathway/index.qmd)
 
-## 科研矢量素材
+## 科研矢量素材 {#parts}
 
-从 28 类、2,856 个图形中按关键词、领域或来源找图，涵盖植物与藻类、免疫与血液、人体与器官、微生物、生态及实验仪器等。可以下载单个 SVG、复制对应署名，也可从 12 张可编辑模板中选一张开始拼图。
+选一张示意图，再点其中的部件。可以单独查它的来源，也可以带着整张构图进入画布。
 
-[下载 v0.7.0 完整离线绘图工作台（ZIP）](https://github.com/heshuaihan/ExperiTome/releases/download/v0.7.0/ExperiVisualization-studio.zip)
+~~~{=html}
+<section class="parts-demo" id="parts-demo" hidden aria-label="从示意图回到素材">
+  <div class="parts-choices" role="group" aria-label="模板领域"></div>
+  <div class="parts-layout">
+    <div class="parts-paper"><h3></h3><div class="parts-strip" role="group" aria-label="可选部件"></div></div>
+    <div class="parts-credit" aria-live="polite"><span>选中部件</span><h4></h4><p></p><a id="parts-edit" class="viz-primary">在画布中编辑 →</a><a id="parts-source">查看作者与许可 ↗</a></div>
+  </div>
+  <p class="parts-help">导出 SVG 时会写入所用部件的署名和许可信息。也可以单独下载署名文本。</p>
+</section>
+~~~
+
+在[精绘系列](elements.html?style=drawn)中挑选统一画风的部件，也可以浏览[通路图形](elements.html?style=reactome)和[医学符号](elements.html?style=health)。从详情页换色、查看同类图形或加入选材栏。可将多件素材一次放入画布，或连同清单和署名一起下载。
+
+[历史版本 · 下载 v0.7.0 离线绘图工作台（ZIP，仅含当时的素材和模板）](https://github.com/heshuaihan/ExperiTome/releases/download/v0.7.0/ExperiVisualization-studio.zip)
 
 [浏览全部素材](elements.qmd){.viz-primary} · [打开空白画布](compose.qmd)
 

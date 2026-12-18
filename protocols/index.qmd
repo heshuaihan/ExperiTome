@@ -1,9 +1,18 @@
 ---
 title: "ExperiProtocol"
-subtitle: "生命科学实验方法库"
-description: "按实验目的浏览完整路线，查找操作步骤、方法依据与配套资料。"
+subtitle: "记录、修订与分享实验方法"
+description: "按研究目的浏览方法与依据，对照不同版本，记录修改理由，整理可复用的实验路线。"
 body-classes: "library-home protocol-home"
 ---
+
+~~~{=html}
+<div class="et-module-intro" style="--etch:#17675d">
+  <div class="et-module-copy"><strong>让方法经得起下一次使用</strong><p>查阅实验路线，核对材料与步骤。并排读两个版本，写下改动理由，把可复用的做法分享给同行。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=protocol">对照两个版本 →</a><a href="#实验路线">浏览实验路线</a><a href="../protocols/routes/builder.html">自定义流程</a><a href="../protocols/submit.html">方法投稿</a></div>
+  </div>
+  <img src="../assets/lab/art/protocol.svg" width="720" height="340" alt="展开的实验记录本上，旧版与修订版用批注相连">
+</div>
+~~~
 
 ## 实验路线
 

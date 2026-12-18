@@ -155,7 +155,44 @@
     return [map.searchAliases,map.aliases].some(list=>list?.some(a=>keyOf(a)===id)) ||
       Boolean(map.nodes?.some(n=>[n.label,...n.aliases].some(a=>keyOf(a)===id)));
   }
-  const api = {speciesNames, keyOf, readTable, tableRows, atlasTable, matchRows, styleValue, searchIndex, keggPathwayId, mapMatches};
+  // Prefilter by aliases, then use the exact same resolver as the painted diagram.
+  // An ambiguous alias may map to several nodes. Keep all candidates in matchRows.
+  function coverageRanker(pair,species) {
+    const indexed=['left','right'].map(side=>{
+      const lookup=new Map();
+      for(const record of pair[side]){
+        if(record.species!==species||record.status!=='matched')continue;
+        for(const name of record.ids){
+          const id=keyOf(name);
+          if(!id)continue;
+          if(!lookup.has(id))lookup.set(id,[]);
+          lookup.get(id).push(record);
+        }
+      }
+      return lookup;
+    });
+    return function coverage(nodes){
+      const relevant=[new Set(),new Set()];
+      for(const n of nodes)for(const name of [n.label,...n.aliases]){
+        const id=keyOf(name);
+        for(const i of [0,1])for(const row of indexed[i].get(id)||[])relevant[i].add(row);
+      }
+      // matchRows ignores row order when establishing uniqueness.
+      const unique=relevant.map(rows=>rows.size?matchRows(nodes,rows,species).hits:new Map());
+      const [left,right]=unique,only=(m,k)=>m.get(k)?.length===1;
+      const shared=[],leftKeys=[],rightKeys=[];
+      for(const n of nodes){
+        const key=n.key,a=only(left,key),b=only(right,key);
+        if(a)leftKeys.push(key);
+        if(b)rightKeys.push(key);
+        if(a&&b)shared.push(key);
+      }
+      const measured=shared.filter(k=>[left,right].every(m=>Number.isFinite(m.get(k)[0].value)));
+      return {left:leftKeys.length,right:rightKeys.length,both:shared.length,numeric:measured.length,
+        first:measured[0]||shared[0]||leftKeys[0]||rightKeys[0]||''};
+    };
+  }
+  const api = {coverageRanker, speciesNames, keyOf, readTable, tableRows, atlasTable, matchRows, styleValue, searchIndex, keggPathwayId, mapMatches};
   globalThis.ExperiPathwayCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

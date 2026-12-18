@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="subject">
+<title id="subject">两个通路分支和共用节点，示意成员之间的连接</title>
+<defs><filter id="shadow" x="-40%" y="-45%" width="185%" height="205%">
+ <feDropShadow dx="1.4" dy="3" stdDeviation="2" flood-color="#28443f" flood-opacity=".09"/>
+ <feDropShadow dx="5" dy="12" stdDeviation="10" flood-color="#19332e" flood-opacity=".14"/>
+ </filter><radialGradient id="glow" r=".68"><stop stop-color="#fffffb" offset="0"/><stop stop-color="#e6efda" offset="1"/></radialGradient></defs>
+<rect x="0" y="0" width="720" height="340" fill="url(#glow)" rx="0" stroke="none"></rect>
+<g transform="translate(90 33) rotate(-3 264.5 133.0)">
+<rect x="0" y="0" width="529" height="266" fill="#fdfef7" rx="13" stroke="none" filter="url(#shadow)"></rect>
+<text x="27" y="36" fill="#123d3f" font-size="14" font-weight="650" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="1.75">PATHWAY   /   NETWORK</text>
+<rect x="365" y="22" width="13" height="13" fill="#167b70" rx="3" stroke="none"></rect>
+<text x="386" y="34" fill="#51706e" font-size="14" font-weight="530" text-anchor="start" font-family="Arial,sans-serif">Set A</text>
+<rect x="432" y="22" width="13" height="13" fill="#db963d" rx="3" stroke="none"></rect>
+<text x="453" y="34" fill="#51706e" font-size="14" font-weight="530" text-anchor="start" font-family="Arial,sans-serif">Set B</text>
+<rect x="24" y="56" width="481" height="187" fill="#f4f5e9" rx="45" stroke="none"></rect>
+<ellipse cx="193" cy="149" rx="135" ry="82" fill="#a4dac9" opacity="0.48"></ellipse>
+<ellipse cx="339" cy="149" rx="135" ry="82" fill="#eac681" opacity="0.46"></ellipse>
+<path d="M84 133L151 90" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(129.96034113423516 103.50306464519235) rotate(-32.69198418257207)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M84 133L162 188" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(141.5685466529883 173.59320597326098) rotate(35.18874313200395)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M151 90L230 129" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(207.58285604251708 117.93330867921729) rotate(26.274212154727437)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M162 188L230 129" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(211.1169383174472 145.38383293045024) rotate(-40.946445768168594)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M230 129L308 160" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(284.76759806552195 150.76660948757925) rotate(21.674649119024142)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M308 160L369 98" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(351.4666308135104 115.82080146823532) rotate(-45.46580908276499)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M369 98L430 152" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(411.280944373613 135.42903272418204) rotate(41.516728531002336)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M308 160L370 207" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(350.07738413682443 191.89737184565726) rotate(37.164474893511446)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M370 207L430 152" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(411.57114649498146 168.89311571293365) rotate(-42.510447078000844)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<path d="M308 160L430 152" stroke="#5e8074" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(405.05357627374224 153.6358310640169) rotate(-3.7517290705259754)">
+<path d="M0 0l-8 -4 0 8 Z" stroke="#5e8074" stroke-width="1" fill="#5e8074" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<circle cx="84" cy="133" r="20" fill="#fffef9" stroke="#167b70" stroke-width="2.5"></circle>
+<circle cx="84" cy="133" r="11" fill="#167b70" stroke="none" stroke-width="1"></circle>
+<circle cx="151" cy="90" r="20" fill="#fffef9" stroke="#167b70" stroke-width="2.5"></circle>
+<circle cx="151" cy="90" r="11" fill="#167b70" stroke="none" stroke-width="1"></circle>
+<circle cx="162" cy="188" r="20" fill="#fffef9" stroke="#167b70" stroke-width="2.5"></circle>
+<circle cx="162" cy="188" r="11" fill="#167b70" stroke="none" stroke-width="1"></circle>
+<circle cx="230" cy="129" r="20" fill="#fffef9" stroke="#4a7358" stroke-width="2.5"></circle>
+<circle cx="230" cy="129" r="11" fill="#4a7358" stroke="none" stroke-width="1"></circle>
+<circle cx="230" cy="129" r="25" fill="none" stroke="#527058" stroke-width="1.3" stroke-dasharray="3 4"></circle>
+<circle cx="308" cy="160" r="20" fill="#fffef9" stroke="#4a7358" stroke-width="2.5"></circle>
+<circle cx="308" cy="160" r="11" fill="#4a7358" stroke="none" stroke-width="1"></circle>
+<circle cx="308" cy="160" r="25" fill="none" stroke="#527058" stroke-width="1.3" stroke-dasharray="3 4"></circle>
+<circle cx="369" cy="98" r="20" fill="#fffef9" stroke="#b87828" stroke-width="2.5"></circle>
+<circle cx="369" cy="98" r="11" fill="#b87828" stroke="none" stroke-width="1"></circle>
+<circle cx="430" cy="152" r="20" fill="#fffef9" stroke="#b87828" stroke-width="2.5"></circle>
+<circle cx="430" cy="152" r="11" fill="#b87828" stroke="none" stroke-width="1"></circle>
+<circle cx="370" cy="207" r="20" fill="#fffef9" stroke="#b87828" stroke-width="2.5"></circle>
+<circle cx="370" cy="207" r="11" fill="#b87828" stroke="none" stroke-width="1"></circle>
+</g>
+<g transform="translate(481 206) rotate(6 78.5 40.0)">
+<rect x="0" y="0" width="157" height="80" fill="#255a4f" rx="8" stroke="none" filter="url(#shadow)"></rect>
+<text x="16" y="30" fill="#fffef9" font-size="13" font-weight="650" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="1.75">SHARED</text>
+<text x="16" y="60" fill="#fffef9" font-size="24" font-weight="600" text-anchor="start" font-family="Arial,sans-serif">02</text>
+<circle cx="101" cy="43" r="21" fill="none" stroke="#8cc9b7" stroke-width="3"></circle>
+<circle cx="120" cy="43" r="21" fill="none" stroke="#ffd386" stroke-width="3"></circle>
+</g>
+</svg>

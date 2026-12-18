@@ -1,0 +1,25 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M40 80C62.0914 80 80 62.0914 80 40C80 17.9086 62.0914 0 40 0C17.9086 0 0 17.9086 0 40C0 62.0914 17.9086 80 40 80Z" fill="url(#paint0_radial_938_25704)"/>
+<mask id="stroke0_938_25704" fill="white">
+<path d="M40 80C62.0914 80 80 62.0914 80 40C80 17.9086 62.0914 0 40 0C17.9086 0 0 17.9086 0 40C0 62.0914 17.9086 80 40 80Z"/>
+</mask>
+<path d="M80 40C80 62.0914 62.0914 80 40 80C17.9086 80 0 62.0914 0 40C0 17.9086 17.9086 0 40 0C62.0914 0 80 17.9086 80 40Z" stroke-width="6" stroke="#5656A5" mask="url(#stroke0_938_25704)"/>
+<use xlink:href="#stroke1_938_25704" fill="url(#paint1_radial_938_25704)"/>
+<mask id="stroke2_938_25704" fill="white">
+<use xlink:href="#stroke1_938_25704"/>
+</mask>
+<path d="M28.1904 57.3795C28.1904 61.2455 25.0564 64.3795 21.1904 64.3795C17.3244 64.3795 14.1904 61.2455 14.1904 57.3795C14.1904 53.5135 17.3244 50.3795 21.1904 50.3795C25.0564 50.3795 28.1904 53.5135 28.1904 57.3795Z" stroke-width="1.4" stroke="#4B4C96" mask="url(#stroke2_938_25704)"/>
+<defs>
+<radialGradient id="paint0_radial_938_25704" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(29.5991 23.3445) scale(52.5724)">
+<stop stop-color="#AFBAF7"/>
+<stop offset="0.3111" stop-color="#6D96CE"/>
+<stop offset="0.8032" stop-color="#285FCC"/>
+</radialGradient>
+<radialGradient id="paint1_radial_938_25704" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(21.1954 57.3975) rotate(-15.5149) scale(8.6878)">
+<stop stop-color="#B0B7DC"/>
+<stop offset="0.3" stop-color="#B697C6"/>
+<stop offset="0.8032" stop-color="#525281"/>
+</radialGradient>
+<path id="stroke1_938_25704" d="M21.1904 64.3795C25.0564 64.3795 28.1904 61.2455 28.1904 57.3795C28.1904 53.5135 25.0564 50.3795 21.1904 50.3795C17.3244 50.3795 14.1904 53.5135 14.1904 57.3795C14.1904 61.2455 17.3244 64.3795 21.1904 64.3795Z"/>
+</defs>
+</svg>

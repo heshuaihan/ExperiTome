@@ -9,165 +9,138 @@ format:
   html:
     css: assets/home.css
     grid:
-      body-width: 1080px
+      body-width: 1176px
 ---
-
-::: {.home-cover}
-::: {.cover-copy}
-# [生命科学]{.cover-title-line}[实验与分析手册]{.cover-title-line} {.unlisted .unnumbered}
-
-查实验方法、算配液用量，分析自己的数据，和公开研究比对，再把结果画成科研图。
-
-[选择工作区](#workspaces){.btn .btn-primary} [随手记](assets/notebook/index.html){.cover-link} [ExperiNote 工作站愿景](note/index.qmd){.cover-link} [比较组学数据](data/study-compare.html){.cover-link}
-:::
-
-```{=html}
-<picture class="cover-illustration">
-  <source type="image/webp" srcset="assets/experitome-hero.webp">
-  <img src="assets/experitome-hero.png" width="1672" height="941" alt="展开的实验记录本，书页延伸为实验步骤、数据表和分析图。">
-</picture>
-```
-:::
 
 ~~~{=html}
 <script defer src="assets/home-marks.js"></script>
+<script defer src="assets/lab/catalog.js"></script>
+<script defer src="assets/home-demo.js"></script>
+<div class="home-cover">
+  <div class="cover-copy">
+    <p class="cover-eyebrow"><i aria-hidden="true"></i>生命科学开放工作台</p>
+    <h1 aria-label="ExperiTome">Experi<i aria-hidden="true">+</i><span>Tome</span></h1>
+    <div class="cover-motto" lang="en">Built on experience. Made for discovery.</div>
+    <p class="cover-summary">起初，我只想把实验方法记清楚。半年后再做，翻开笔记就知道改过哪一步、为什么改。同事来问，也能直接把用过的那一版分享给他。</p>
+    <p class="cover-origin">实验（Experiment）和经验（Experience）都以 <b>Experi</b> 开头。<b>Tome</b> 是一本厚书。后来，我把常用的工具和数据也收了进来，想和更多做实验的人一起写这本书。</p>
+  </div>
+  <section id="showcase" class="et-showcase" role="region" aria-label="八个工具的用途与预览" aria-roledescription="轮播" tabindex="0">
+    <div class="et-show-slider">
+      <a class="et-show-illustration" href="protocols/index.html" aria-label="进入 ExperiProtocol">
+        <img id="show-art" src="assets/lab/art/protocol.svg" width="720" height="340" alt="展开的实验记录本上，旧版与修订版用批注相连" fetchpriority="high">
+      </a>
+      <div class="et-show-info">
+        <div class="et-show-h"><a id="show-tool" lang="en" href="protocols/index.html">ExperiProtocol</a><span id="show-label">实验方法库</span></div>
+        <p id="show-text">把方法写清楚，也把每次修改的原因留下来。</p>
+      </div>
+    </div>
+    <div class="et-show-bar" hidden>
+      <div class="et-show-ctrl">
+        <button class="show-toggle" aria-label="暂停轮播"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button>
+        <div class="et-show-index" role="group" aria-label="选择工具"></div>
+        <button id="show-prev" aria-label="上一个工具"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+        <button id="show-next" aria-label="下一个工具"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+      </div>
+      <a id="show-try" href="assets/lab/index.html?space=protocol">版本对照 <span aria-hidden="true">↗</span></a>
+    </div>
+    <span class="visually-hidden" id="show-status" aria-live="polite"></span>
+  </section>
+</div>
+<nav class="workspaces" id="workspaces" aria-label="研究工作区">
+<a class="work-card protocol-card" data-space="protocol" style="--brand:#17675d" href="protocols/index.html" title="把方法写清楚，也把每次修改的原因留下来。"><img class="work-mark" src="assets/experiprotocol-mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiProtocol</strong><span class="work-label">实验方法库</span></span></a>
+<a class="work-card tool-card" data-space="tool" style="--brand:#95621c" href="tools/index.html" title="从样品编号、孔位安排到计时、换算和标签打印。"><img class="work-mark" src="assets/experitool-mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiTool</strong><span class="work-label">实验工具箱</span></span></a>
+<a class="work-card sequence-card" data-space="sequence" style="--brand:#175f5d" href="sequence/index.html" title="把序列、图谱、标注和相关文件收进同一个项目。"><img class="work-mark" src="assets/sequence/mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiSequence</strong><span class="work-label">序列管理与图谱</span></span></a>
+<a class="work-card image-card" data-space="image" style="--brand:#714894" href="image/index.html" title="从多通道观察和区域测量，到批量处理与图像标注。"><img class="work-mark" src="assets/experiimage-mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiImage</strong><span class="work-label">图像处理与分析</span></span></a>
+<a class="work-card analysis-card" data-space="analysis" style="--brand:#b55235" href="analysis/index.html" title="检查数据质量和样本设计，再比较不同条件下的变化。"><img class="work-mark" src="assets/experianalysis-mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiAnalysis</strong><span class="work-label">数据分析</span></span></a>
+<a class="work-card atlas-card" data-space="atlas" style="--brand:#265f93" href="data/index.html" title="检索数据库和公开研究，也能在自己的数据表里交叉查找。"><img class="work-mark" src="assets/experiatlas-mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiAtlas</strong><span class="work-label">科研数据资源库</span></span></a>
+<a class="work-card pathway-card" data-space="pathway" style="--brand:#5e742f" href="pathway/index.html" title="从一个条目找到相关通路，比较不同图谱中的共同成员。"><img class="work-mark" src="assets/experipathway-mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiPathway</strong><span class="work-label">通路探索</span></span></a>
+<a class="work-card visualization-card" data-space="visualization" style="--brand:#984468" href="visualization/index.html" title="从统计图和科学插画，到一整版可以交付的论文图。"><img class="work-mark" src="assets/experivisualization/mark.svg" width="44" height="44" alt=""><span><strong class="product-name" lang="en">ExperiVisualization</strong><span class="work-label">科研可视化</span></span></a>
+</nav>
 <section id="experinote" class="note-home" aria-labelledby="note-home-title">
   <div class="note-home-copy">
     <div class="note-home-brand"><img class="work-mark" src="assets/experinote/mark.svg" width="44" height="44" alt=""><span>ExperiNote</span></div>
     <h2 id="note-home-title">个人实验工作站</h2>
-    <p>ExperiNote 是为生命科学研究者构想的本地工作站。我们希望把一个课题从文献里的第一条线索，到实验中的取舍、分析中的发现，连成一份由研究者自己掌握的档案。</p>
-    <p>几年后重看一张结果图，你仍能找到它来自哪份样品、当时为什么这样解释，以及还有什么值得再试。</p>
-    <a class="note-home-link" href="note/index.html">探索桌面软件愿景 <span aria-hidden="true">→</span></a>
+    <p>一张图，往往要翻好几本笔记才能讲清楚。用的是哪批样品？原图存在哪儿？上次讨论后，又改了什么？</p>
+    <p>我们想把这些线索留在同一本研究笔记里。写下观察，链接原图和分析记录。准备组会时，顺着链接就能找回当时的思路。</p>
+    <div class="note-launch"><a class="note-home-link" href="assets/experinote/workbench.html">试用工作站原型 <span aria-hidden="true">→</span></a><a href="note/index.html">桌面版愿景</a></div>
   </div>
-  <button class="note-art-link" type="button" popovertarget="note-art-view" aria-label="放大查看 ExperiNote 工作站概念图">
-    <picture><source media="(max-width: 600px)" srcset="assets/experinote/workstation-studio-small.webp"><img src="assets/experinote/workstation-studio.webp" width="1536" height="1024" alt="展开的实验本连接质粒图谱、显微图标注、热图和通路图，页上还有凝胶、孔板和整理好的结果图。" decoding="async"></picture>
-    <span aria-hidden="true">放大概念图 ↗</span>
+  <button class="note-art-link" type="button" popovertarget="note-art-view" aria-label="放大查看 ExperiNote 工作站界面示意">
+    <span class="note-view-slot" aria-hidden="true">
+      <span class="folio">
+        <span class="folio-side">
+          <span class="folio-name"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="19" height="20" rx="3"/><path d="M8 3V23M12 9H19M12 14H17"/></svg>ExperiNote</span>
+          <span class="folio-sub">我的项目</span>
+          <span class="folio-folder">显微成像</span>
+          <span class="folio-file active">选区对照</span>
+          <span class="folio-file">原始图像</span>
+          <span class="folio-file">位置调整</span>
+          <span class="folio-folder closed">文献笔记</span>
+          <span class="folio-folder closed">组会与周报</span>
+          <span class="folio-local">本地笔记</span>
+        </span>
+        <span class="folio-page">
+          <span class="folio-top">显微成像　/　实验记录</span>
+          <span class="folio-h">选区移动前后</span>
+          <span class="folio-meta">12 月 12 日　 <b># 图像分析</b>　<b># 复核</b></span>
+          <span class="folio-image"><img width="640" height="384" src="assets/experiimage/field-2.png" alt="" loading="lazy"><span class="folio-roi"></span></span>
+          <span class="folio-caption">图 2　·　合成示例<span>ExperiImage</span></span>
+          <span class="folio-p">选区左移 10 px 后，绿色通道均值从 <b>81.57</b> 升到 <b>83.66</b>。另外两张图的变化方向一致吗？</span>
+          <span class="folio-check">回看<span>原始图像</span>，核对三组读数</span>
+        </span>
+        <span class="folio-side folio-right">
+          <span class="folio-sub">局部关系图</span>
+          <svg class="folio-graph" viewBox="0 0 180 166" fill="none">
+            <path d="M33 124 90 42 147 124Z" stroke="#b2a7df" stroke-width="2"/>
+            <circle cx="90" cy="42" r="20" fill="#e6e0fd"/><circle cx="90" cy="42" r="10" fill="#7558c2"/>
+            <circle cx="33" cy="124" r="8" fill="#188679"/><circle cx="147" cy="124" r="8" fill="#c7833d"/>
+            <g fill="#423c58" text-anchor="middle" font-size="14"><text x="90" y="15">选区对照</text><text x="33" y="151">原图</text><text x="147" y="151">左移</text></g>
+          </svg>
+          <span class="folio-sub">关联记录　2</span>
+          <span class="folio-ref">原始图像</span><span class="folio-ref">位置调整</span>
+          <span class="folio-sub folio-data">绿色通道均值</span>
+          <span class="folio-value">原图 <i style="--ratio:81.57%"></i>81.57</span>
+          <span class="folio-value">左移 <i style="--ratio:83.66%"></i>83.66</span>
+        </span>
+      </span>
+    </span>
+    <span class="zoom-note" aria-hidden="true">放大查看 ↗</span>
   </button>
-  <div class="note-art-view" id="note-art-view" popover="auto" role="dialog" aria-label="ExperiNote 工作站概念图">
-    <header><strong>ExperiNote 工作站概念图</strong><button type="button" popovertarget="note-art-view" popovertargetaction="hide" autofocus>关闭</button></header>
-    <div class="note-art-scroll" tabindex="0" aria-label="概念图大图，可滚动查看细节"><img src="assets/experinote/workstation-studio.webp" width="1536" height="1024" loading="lazy" alt="质粒图谱、显微图中的测量区域、聚类热图和通路节点在上方并排展示。下方实验本收录胶图、孔板、统计图和线粒体示意图。"></div>
+  <div class="note-art-view" id="note-art-view" popover="auto" role="dialog" aria-label="ExperiNote 工作站界面示意">
+    <header><strong>ExperiNote · 界面设想</strong><a class="folio-demo" href="assets/experinote/workbench.html?sample=paired">打开教学项目 ↗</a><button type="button" popovertarget="note-art-view" popovertargetaction="hide" autofocus>关闭</button></header>
+    <div class="note-art-scroll" tabindex="0" aria-label="工作站界面示意，可滚动查看细节"></div>
   </div>
 </section>
 ~~~
 
-## 研究工作区 {#workspaces}
-
-::: {.workspaces}
-::: {.work-card .prot-card}
-<img class="work-mark" src="assets/experiprotocol-mark.svg" width="46" height="46" alt="">
-
-### 实验方法
-
-[ExperiProtocol](protocols/index.qmd){.product-name}
-
-按样品和实验目标找路线、操作条件和记录模板。
-
-[浏览方法](protocols/index.qmd){.work-link} [提交方法](protocols/submit.qmd){.work-link}
-:::
-
-::: {.work-card .tool-card}
-<img class="work-mark" src="assets/experitool-mark.svg" width="46" height="46" alt="">
-
-### 实验小工具
-
-[ExperiTool](tools/index.qmd){.product-name}
-
-算配液与分装用量，按货号找生工 Marker 条带和厂家原图。
-
-[配液计算](tools/calculators.qmd){.work-link} [Marker 图卡](tools/markers.qmd){.work-link}
-:::
-
-::: {.work-card .sequence-card}
-<img class="work-mark" src="assets/sequence/mark.svg" width="46" height="46" alt="">
-
-### 序列与质粒
-
-[ExperiSequence](sequence/index.qmd){.product-name}
-
-查找引物、crRNA 和质粒，把文献来源与样品测序记录放在一起。
-
-[查找序列](sequence/index.qmd){.work-link} [打开图谱](sequence/map.qmd){.work-link}
-:::
-
-::: {.work-card .atlas-card}
-<img class="work-mark" src="assets/experiatlas-mark.svg" width="46" height="46" alt="">
-
-### 公开数据与论文比对
-
-[ExperiAtlas](data/index.qmd){.product-name}
-
-选一篇公开研究，核对自己的结果与论文中哪些分子变化一致。
-
-[整表比对](data/study-compare.html){.work-link} [论文数据](data/paper-datasets.qmd){.work-link}
-:::
-
-::: {.work-card .image-card}
-<img class="work-mark" src="assets/experiimage-mark.svg" width="46" height="46" alt="">
-
-### 实验图像判读
-
-[ExperiImage](image/index.qmd){.product-name}
-
-批量阅图、圈选区域测强度，按个体复核表型。
-
-[开始阅图](assets/experiimage/index.html){.work-link} [胶图标注](image/gel.qmd){.work-link}
-:::
-
-::: {.work-card .analysis-card}
-<img class="work-mark" src="assets/experianalysis-mark.svg" width="46" height="46" alt="">
-
-### 组学数据分析
-
-[ExperiAnalysis](analysis/index.qmd){.product-name}
-
-从变异、RNA 计数或蛋白定量表做质控、差异比较和功能富集。
-
-[分析工作台](analysis/app/index.html){.work-link} [输入与方法](analysis/browser-workbench.qmd){.work-link}
-:::
-
-::: {.work-card .pathway-card}
-<img class="work-mark" src="assets/experipathway-mark.svg" width="46" height="46" alt="">
-
-### 通路图对照
-
-[ExperiPathway](pathway/index.qmd){.product-name}
-
-把两份组学结果放到同一通路布局，查看测量变化落在哪些分子上。
-
-[打开通路图](assets/experipathway/index.html){.work-link} [图库说明](pathway/index.qmd){.work-link}
-:::
-
-::: {.work-card .visualization-card}
-<img class="work-mark" src="assets/experivisualization/mark.svg" width="46" height="46" alt="">
-
-### 科研绘图
-
-[ExperiVisualization](visualization/index.qmd){.product-name}
-
-从结果表画统计图，或把科研矢量素材组合成实验示意图。
-
-[浏览成图](visualization/index.qmd){.work-link} [科研素材库](visualization/elements.qmd){.work-link}
-:::
-:::
-
-## 跟着实例做
+## 把工具连起来用
 
 ::: {.case-list}
 ::: {.case-row}
-### [和论文中的整张组学表比较](data/study-compare.html)
+### [从样品清单到可打印的标签](assets/lab/index.html?space=tool)
 
-选择相近的组织、组学类型与对照，比较共同测得的条目，再查看哪些变化一致或相反。
+导入编号和分组，安排孔位或冻存盒位置，打印标签。记录同一份样品分装到哪些位置。
 :::
 ::: {.case-row}
-### [从 DA9 显微图像到逐虫判读表](protocols/worm/da9-rab3-scoring.qmd)
+### [从一张结果图回到原始记录](assets/experinote/workbench.html?sample=paired)
 
-先用方法页统一判读标准，再到 [ExperiImage](assets/experiimage/index.html) 记录离散亮点、弥散和无法判读的个体。
+读一个数据点，找到对应的测量区域与原图，再比较前后两次记录。使用合成示例。
 :::
 ::: {.case-row}
-### [从一张结果表到可复画的科研图](visualization/index.qmd)
+### [从一组标识找到相关数据与通路](assets/lab/index.html?space=atlas)
 
-对照基准图核对数据列、配色和误差表示，再保存导出的图与绘图参数。
+从自己的表格中筛选条目，查询数据库，将清单带到通路库核对共同成员。
 :::
+::: {.case-row}
+### [从一组数据到论文图版](assets/lab/index.html?space=analysis)
+
+检查样本与缺失值，选择合适的统计图，把输出的矢量图排成一版，保留图注和物理尺寸。
+:::
+:::
+
+## 来源与版本
+
+::: {.source-rail}
+[查看方法依据](protocols/index.qmd)  [核对公开研究原表](data/paper-datasets.qmd)  [查阅更新记录](maintenance/index.qmd)  [引用与许可](licensing/index.qmd)
 :::
 
 ## 常用资料
@@ -177,8 +150,9 @@ format:
 何帅涵（Shuaihan He）维护。[作者简介](profile/index.qmd) · [关于与引用](about.qmd) · [标识与下载](assets/brand-guide.html)
 
 ~~~{=html}
+<details class="activity-disclosure"><summary>浏览与点赞 · 查看计数说明</summary>
 <section class="home-engagement" data-home-engagement data-counter-api="https://experitome-engagement.heshuaihan.chatgpt.site/api/engagement" aria-label="浏览与点赞" aria-describedby="engagement-scope" title="新增浏览与点赞由所有访客共享累计；显示值含初始基数，详见About。">
-  <div class="engagement-intro"><span>这份手册对你有帮助吗？</span></div>
+  <div class="engagement-intro"><span>这些工具对你有帮助吗？</span></div>
   <div class="engagement-metrics">
     <div class="engagement-stat" aria-label="浏览量">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -189,9 +163,10 @@ format:
       <span class="engagement-value" data-likes>—</span><span class="engagement-caption" data-like-label>点赞</span>
     </button>
   </div>
-  <p class="engagement-disclosure visually-hidden" id="engagement-scope" data-disclosure>所有访客共享新增浏览与点赞；同一浏览器每天访问计一次，显示值含历史初始基数。</p>
+  <p class="engagement-disclosure" id="engagement-scope" data-disclosure>共享计数含未核验的初始展示值（浏览 1,280，点赞 86）。详见网站说明。</p>
   <p class="engagement-disclosure" data-counter-status role="status" aria-live="polite" hidden></p>
 </section>
-<noscript><p>启用JavaScript后可使用点赞。</p></noscript>
+<noscript><p>启用 JavaScript 后可使用点赞。</p></noscript>
+</details>
 <script src="assets/engagement-shared.js" defer></script>
 ~~~

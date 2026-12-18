@@ -92,6 +92,3 @@ PCA 虚线是样本得分的 95% 正态参考轮廓。每个椭圆需要至少 3
 准备 DIA-NN 数据时，先阅读[数据分析设置怎么选](diann-settings.qmd)，再阅读[DIA-NN 报告 filter](diann-filter.qmd)。使用矩阵导入时，已丢失的前体筛选信息不能从矩阵恢复。
 
 [常规蛋白组分析流程](proteomics-workflow.qmd) · [绘图风格](plot-style.qmd) · [分析计划空表](../templates/proteomics-analysis-plan.md.txt)
-
-
-

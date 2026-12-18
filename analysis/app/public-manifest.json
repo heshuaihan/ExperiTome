@@ -13,8 +13,8 @@
     },
     {
       "path": "charts.mjs",
-      "bytes": 55739,
-      "sha256": "e1304eb34de33272328bc67a101edcc0626e42e880ff1e6aedc77500764c80a4"
+      "bytes": 55501,
+      "sha256": "fe40b2208cc374c31541712d2d96517cae3e2307a3ef854a62f52128eabb6417"
     },
     {
       "path": "compute.mjs",
@@ -23,8 +23,8 @@
     },
     {
       "path": "core.mjs",
-      "bytes": 11663,
-      "sha256": "e2501da97585612ddd7fc36a6f79eecce362f18565a09eb6a62f0820050eb8bc"
+      "bytes": 14491,
+      "sha256": "ee4b2a781cbba3674baeaadbfac7a6310ad580a599dc660cb4ec2ceb211517e6"
     },
     {
       "path": "data/manifest.json",
@@ -103,8 +103,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 44808,
-      "sha256": "3aa56e94ff0a6d9fb52ccd6e38b481b8bf80bb22248af3c84b91b154bb866c84"
+      "bytes": 44781,
+      "sha256": "ef20ae042908210e2b3f95573db1ef82ceca05af59b7cb390affa672b174f324"
     },
     {
       "path": "local-helper-client.mjs",
@@ -128,8 +128,8 @@
     },
     {
       "path": "phenotype.html",
-      "bytes": 19505,
-      "sha256": "a36a4993cced797f2bc2ff832fd58fa7faff1cee0a9eb2524c033cc7af4d1b8a"
+      "bytes": 20466,
+      "sha256": "b6ec795268034970a027a91d419861d83f453bbb20ada3823eed95be4b4f44e2"
     },
     {
       "path": "pipeline.mjs",
@@ -138,13 +138,13 @@
     },
     {
       "path": "plot-data.mjs",
-      "bytes": 33439,
-      "sha256": "678d866cd65efae13b6bf444dbc07c179014897565e7d2e56689e52a7784b394"
+      "bytes": 33138,
+      "sha256": "7cfed8b8ad621ad7fc7cbd7f1cc16f4094fd95b4a01399e60fedad22f021dc39"
     },
     {
       "path": "plot-studio.mjs",
-      "bytes": 18119,
-      "sha256": "86dd48ce27c90939386cd094d2412226cac62198b2f2ab04ba516fe29f2b3548"
+      "bytes": 19382,
+      "sha256": "55a35262d05ac73164ebe92c3e7367f9aafc2f8549302321cebca58ccfb92c8c"
     },
     {
       "path": "plot.css",
@@ -183,13 +183,13 @@
     },
     {
       "path": "styles.css",
-      "bytes": 37586,
-      "sha256": "ed77d0afaaebf68028cad43c216181e6425d7ae3d56d1c803cfd13f3a7220555"
+      "bytes": 38508,
+      "sha256": "c876d9b82d633e9c6d22f3dcc95d4fbd5ba1c0d45da64a22d8e2ff3c9518163d"
     },
     {
       "path": "ui.mjs",
-      "bytes": 137471,
-      "sha256": "32be3047b6ab13ef1dcceb64c9fd6e7a7e2afc0f458889ece16649ea48cc42ba"
+      "bytes": 137889,
+      "sha256": "f129e5328cf037c521dd1d478d69468bee52ab7028fcb172162fb04d10c41b74"
     },
     {
       "path": "vendor/duckdb/LICENSE",

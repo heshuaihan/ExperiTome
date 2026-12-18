@@ -112,7 +112,54 @@
     };
     return '\ufeff' + rows.map(row=>row.map(escape).join(',')).join('\r\n') + '\r\n';
   }
-  const api = {dimensions,decodeTiff,roiValid,measure,synthetic,csv};
+  async function readImage(row) {
+    if (row.example !== null) return synthetic(row.example);
+    const f = row.file;
+    if (f.size > 256*1024*1024) throw Error('文件超过 256 MiB，请导出目标平面。');
+    const buf = await f.arrayBuffer(), b = new Uint8Array(buf), v = new DataView(buf);
+    if ((b[0] === 73 && b[1] === 73) || (b[0] === 77 && b[1] === 77)) return decodeTiff(buf);
+    const png = b.length >= 33 && [137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n);
+    const jpeg = b[0] === 255 && b[1] === 216 && b[2] === 255;
+    if (!png && !jpeg) throw Error('未识别为 PNG、JPEG 或经典 TIFF。CZI 请从原文件导出目标通道与 Z 层。');
+    if (png) {
+      dimensions(v.getUint32(16),v.getUint32(20));
+      if (b[24] > 8) throw Error('此 PNG 超过 8 位。请从原始数据导出未压缩 16 位单通道 TIFF 以保留强度。');
+      for (let off=8; off+12<=b.length;) {
+        const size = v.getUint32(off);
+        if (off+12+size>b.length) throw Error('PNG 数据块不完整。');
+        if (b[off+4]===97 && b[off+5]===99 && b[off+6]===84 && b[off+7]===76)
+          throw Error('不支持动画 PNG，请先导出指定平面。');
+        off += size+12;
+      }
+    } else {
+      // Read the JPEG frame header before asking the browser to allocate its decoded raster.
+      let off=2, found=false;
+      while (off+3<b.length && b[off]===255) {
+        while (b[off]===255) off++;
+        const marker=b[off++];
+        if (marker===0xda || marker===0xd9 || off+2>b.length) break;
+        const len=v.getUint16(off);
+        if (len<2 || off+len>b.length) break;
+        if ([0xc0,0xc1,0xc2].includes(marker) && len>=8) {
+          if (b[off+2]!==8) throw Error('仅支持 8 位 JPEG。');
+          dimensions(v.getUint16(off+5),v.getUint16(off+3));found=true;break;
+        }
+        off+=len;
+      }
+      if (!found) throw Error('JPEG 的图幅或编码方式无法识别。');
+    }
+    const url = URL.createObjectURL(f);
+    try {
+      const picture = new Image(); picture.src = url; await picture.decode();
+      const width=picture.naturalWidth, height=picture.naturalHeight;
+      dimensions(width,height);
+      const temp=document.createElement('canvas');temp.width=width;temp.height=height;
+      const c=temp.getContext('2d',{willReadFrequently:true});
+      c.drawImage(picture,0,0);
+      return {width,height,bits:8,rgba:c.getImageData(0,0,width,height).data,source:(png?'PNG':'JPEG')+' 显示 RGB'};
+    } finally {URL.revokeObjectURL(url);}
+  }
+  const api = {readImage,dimensions,decodeTiff,roiValid,measure,synthetic,csv};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.ExperiImagePixels = api;
 })();

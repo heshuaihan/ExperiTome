@@ -1,57 +1,113 @@
 ---
-title: "科研矢量素材库"
-subtitle: "ExperiVisualization"
-description: "按学科与来源浏览生命科学开放图形，下载原始 SVG 或在画布中组合。"
+title: "生命科学插图库"
+description: "浏览细胞、免疫、器官、模式生物、医学符号与可编辑的科研插图模板。"
 body-classes: "element-library"
 toc: false
 format:
   html:
     css: ../assets/scientific-elements/library.css
     grid:
-      body-width: 1080px
+      body-width: 1260px
 ---
-
-[返回 ExperiVisualization](index.qmd) · [打开拼图画布](compose.qmd)
 
 ```{=html}
 <div class="el-library" id="el-library">
-  <div class="el-controls" role="search" aria-label="筛选科研素材">
-    <label>搜索素材<input id="el-query" type="search" placeholder="例如：气孔、抗体、nephron" autocomplete="off"></label>
-    <label>按类别<select id="el-category"><option value="">所有类别</option></select></label>
-    <label>按来源<select id="el-source-filter"><option value="">全部来源</option><option value="ExperiVisualization">项目原创</option><option value="Bioicons">Bioicons</option></select></label>
-    <label>按许可<select id="el-license"><option value="">所有许可</option></select></label>
+  <div class="el-nav">
+    <a class="el-home" href="index.html" id="el-home">‹ ExperiVisualization</a>
+    <div id="el-mode" aria-label="浏览视图">
+      <button data-view="icons" aria-pressed="true">素材</button>
+      <button data-view="templates" aria-pressed="false">模板 <small id="el-tc"></small></button>
+      <button data-view="saved" aria-pressed="false">我的收藏 <small id="el-sc"></small></button>
+    </div>
+    <a class="el-editor" href="compose.html">打开画布 ↗</a>
   </div>
-  <div class="el-results"><p id="el-count" role="status">正在读取素材目录…</p><button id="el-reset" type="button" hidden>重置筛选</button></div>
+  <section class="el-banner" aria-labelledby="el-heading">
+    <div class="el-intro">
+      <h1 id="el-heading">生命科学插图库</h1>
+      <p id="el-overview">查找科学插图，选择同一画风的部件，组合成自己的图。</p>
+      <div class="el-search" role="search">
+        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15 15l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <input id="el-query" type="search" aria-label="搜索素材或模板" placeholder="搜中文、英文或编号，如线粒体、neuron、P04637" autocomplete="off" maxlength="100">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="el-suggestions" id="el-suggestions">
+        <button>细胞器</button><button>抗体</button><button>神经元</button><button>小鼠</button><button>显微镜</button>
+      </div>
+    </div>
+    <a class="el-feature" href="compose.html?example=cell-portrait" aria-label="打开动物细胞与细胞器模板">
+      <svg viewBox="0 0 420 228" aria-hidden="true">
+        <path d="M155 80Q215 34 292 36 M163 123Q232 127 335 105M136 164Q198 213 266 184" stroke="#7797ad" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="1.6" fill="none"></path>
+        <circle cx="110" cy="116" r="108" fill="#fff" fill-opacity=".71"></circle>
+        <circle cx="295" cy="43" r="41" fill="white"></circle><circle cx="350" cy="122" r="45" fill="white"></circle><circle cx="254" cy="181" r="41" fill="white"></circle>
+        <image href="../assets/scientific-elements/icons/evf-animal-cell.svg" x="4" y="10" width="212" height="212"></image>
+        <image href="../assets/scientific-elements/icons/evf-mitochondrion.svg" x="258" y="6" width="74" height="74"></image>
+        <image href="../assets/scientific-elements/icons/evf-nucleus.svg" x="310" y="82" width="80" height="80"></image>
+        <image href="../assets/scientific-elements/icons/evf-golgi.svg" x="220" y="147" width="68" height="68"></image>
+      </svg>
+      <span>编辑这组插图 ↗</span>
+    </a>
+  </section>
+  <nav id="el-topics" aria-label="按专题查找"></nav>
+  <div class="el-controls">
+    <div id="el-styles" aria-label="图形风格">
+      <button data-series="" aria-pressed="true">全部</button>
+      <button data-series="drawn" aria-pressed="false">彩色精绘</button>
+      <button data-series="reactome" aria-pressed="false">通路图形</button>
+      <button data-series="health" aria-pressed="false">医学符号</button>
+      <button data-series="classic" aria-pressed="false">原有图库</button>
+    </div>
+    <div class="el-filter">
+      <select id="el-category" aria-label="类别"><option value="">全部类别</option></select>
+      <select id="el-source-filter" aria-label="来源"><option value="">全部来源</option></select>
+      <select id="el-license" aria-label="许可"><option value="">全部许可</option></select>
+      <select id="el-domain" aria-label="模板领域" hidden><option value="">全部领域</option></select>
+      <select id="el-size" aria-label="缩略图大小"><option value="normal">标准预览</option><option value="large">大图预览</option><option value="small">紧凑排列</option></select>
+    </div>
+  </div>
+  <div class="el-results"><p id="el-count" role="status">正在载入本地目录…</p><button id="el-reset" type="button" hidden>重置筛选</button><a id="el-recent" href="#el-grid" hidden>最近浏览</a></div>
   <div id="el-grid" class="el-grid" aria-label="匹配的科研素材"></div>
-  <nav id="el-pages" class="el-pages" aria-label="素材翻页" hidden><button id="el-back" type="button">上一页</button><span id="el-page"></span><button id="el-next" type="button">下一页</button></nav>
-  <p class="el-empty" id="el-empty" hidden>没有找到匹配的素材。可以尝试英文原名，或放宽类别和许可筛选。</p>
-  <noscript>启用 JavaScript 即可浏览素材。也可以下载本页底部的来源清单。</noscript>
+  <nav id="el-pages" class="el-pages" aria-label="素材翻页" hidden><button id="el-back">上一页</button><label><input id="el-current" type="number" min="1" value="1" aria-label="跳到第几页"><span id="el-page"></span></label><button id="el-next">下一页</button></nav>
+  <p class="el-empty" id="el-empty" hidden></p>
+  <p id="el-hint" role="status"></p>
+  <aside class="el-tray" id="el-tray" aria-label="已选素材" hidden>
+    <strong id="el-chosen"></strong><div id="el-chips"></div>
+    <button id="el-clear">清空</button><button id="el-zip">下载素材包</button>
+    <a class="el-primary" id="el-insert" href="compose.html">一起放入画布 →</a>
+  </aside>
+  <noscript>使用素材库需启用 JavaScript。本页底部提供来源和许可清单。</noscript>
   <dialog id="el-dialog" aria-labelledby="el-title">
-    <div class="el-dialog-top"><span>素材详情</span><button type="button" id="el-close" aria-label="关闭素材详情">关闭</button></div>
+    <div class="el-dialog-top"><span id="el-type"></span><button type="button" id="el-close" aria-label="关闭素材详情">×</button></div>
     <div class="el-detail-layout">
       <div class="el-large"><img id="el-preview" alt=""></div>
       <div class="el-detail-body">
-        <p class="el-sub" id="el-type"></p><h2 id="el-title"></h2><p id="el-original" lang="en"></p>
-        <dl><dt>原作者</dt><dd><a id="el-author" target="_blank" rel="noopener noreferrer"></a></dd><dt>许可</dt><dd><a id="el-terms" target="_blank" rel="noopener noreferrer"></a></dd><dt>来源</dt><dd><a id="el-source" target="_blank" rel="noopener noreferrer"></a></dd></dl>
-        <p id="el-usage"></p>
-        <div class="el-actions"><a id="el-compose" class="el-primary">加入画布</a><a id="el-download" download>下载 SVG</a><a id="el-license-download" download hidden>下载许可文本</a><button type="button" id="el-copy">复制署名</button></div>
-        <p id="el-feedback" role="status"></p>
-        <textarea id="el-credit" aria-label="素材署名文本" readonly hidden></textarea>
+        <h2 id="el-title"></h2><p id="el-original" lang="en"></p>
+        <dl><dt>作者</dt><dd><a id="el-author" target="_blank" rel="noopener noreferrer"></a></dd><dt>许可</dt><dd><a id="el-terms" target="_blank" rel="noopener noreferrer"></a></dd><dt>来源</dt><dd><a id="el-source" target="_blank" rel="noopener noreferrer"></a></dd></dl>
+        <div id="el-color" role="group" aria-label="调整配色"></div>
+        <div class="el-actions"><a id="el-compose" class="el-primary">加入画布</a><button id="el-add">加入选材栏</button><button id="el-favorite"></button></div>
+        <div class="el-actions el-downloads"><button id="el-download">保存 SVG</button><button id="el-png">透明 PNG</button><button id="el-copy">复制署名</button><a id="el-license-download" download hidden>许可文本</a></div>
+        <p id="el-usage"></p><p id="el-feedback" role="status"></p>
+        <textarea id="el-credit" aria-label="素材署名" readonly hidden></textarea>
       </div>
     </div>
+    <div id="el-family"><h3>搭配使用</h3><div id="el-related"></div></div>
   </dialog>
-  <details class="el-citation"><summary>论文图怎么引用？</summary>
-    <p>使用本站图形时，点「复制署名」即可取得该素材的作者、来源和许可。在画布里可一次复制整张图使用的素材署名。修改过的 CC BY 图注明改动，改编 CC BY-SA 图还应核对相同方式共享条款。</p>
-    <p>如果你在 BioRender 用其图标制作论文成图，请按账号的发表许可导出，复制该图专属引用和链接，放进图注或参考文献。BioRender 条款限制把单个图标提取后供他人下载复用。<a href="https://help.biorender.com/hc/en-gb/articles/17605511350685-How-to-cite-your-BioRender-figure">官方引用说明</a> · <a href="https://www.biorender.com/individual-terms">使用条款</a> · <a href="https://www.biorender.com/library">BioRender 图库</a></p>
-    <p><a href="../assets/scientific-elements/coverage.json" download>下载 Bioicons 完整覆盖清单</a></p>
+  <dialog id="el-scene" aria-labelledby="el-scene-title">
+    <div class="el-dialog-top"><strong id="el-scene-title"></strong><button id="el-dismiss" aria-label="关闭模板预览">×</button></div>
+    <div id="el-design"></div>
+    <div id="el-use"><p id="el-summary"></p><select aria-label="模板语言" id="el-language"><option value="">默认标注</option><option value="zh">中文</option><option value="en">English</option><option value="bi">中英对照</option></select><a id="el-start" class="el-primary">编辑此模板 →</a></div>
+    <div id="el-scene-items"></div>
+  </dialog>
+  <details class="el-citation"><summary>素材来源与论文署名</summary>
+    <p>项目原创插图与画布代码采用 MIT 许可。Bioicons 保留各自的许可。Reactome 图形标明设计者和 CSHL、OICR、EBI，并附仓库许可。Health Icons 采用 CC0。下载素材包会一并保存引用信息，改色或改编时请在图注中说明。</p>
+    <p>可以按类别和许可筛选。使用 CC BY-SA 素材时，请一并核对改编版本的共享条件。医学插图仅用于表达结构和概念，图表符号为示意。</p>
+    <p><a href="../assets/scientific-elements/NOTICE.txt" download>全部署名</a> · <a href="../assets/scientific-elements/catalog.json" download>文件校验清单</a> · <a href="../assets/scientific-elements/coverage.json" download>Bioicons 覆盖记录</a> · <a href="../assets/scientific-elements/illustration-origins.json" download>新增图库来源</a></p>
+    <p><a href="https://github.com/duerrsimon/bioicons/tree/30f1dd71314bf99d22668318769e5f91834660ee">Bioicons</a> · <a href="https://reactome.org/icon-lib">Reactome</a> · <a href="https://healthicons.org/licenses">Health Icons</a> · <a href="https://www.biorender.com/library">BioRender 图库参考</a></p>
   </details>
 </div>
 <script src="../assets/scientific-elements/catalog.js" defer></script>
+<script src="../assets/scientific-elements/workshop.js" defer></script>
+<script src="../assets/figure-composer/templates.js" defer></script>
+<script src="../assets/figure-composer/blueprints.js" defer></script>
+<script src="../assets/experiimage/processor.js" defer></script>
 <script src="../assets/scientific-elements/library.js" defer></script>
 ```
-
-## 来源与使用
-
-ExperiVisualization 原创 SVG 与画布代码采用 MIT 许可。Bioicons 图形逐项标注作者、上游来源、许可与静态化修改。目录同时支持项目原创、开放原图及相应的可编辑模板。
-
-[查看 Bioicons 项目](https://github.com/duerrsimon/bioicons/tree/30f1dd71314bf99d22668318769e5f91834660ee) · [下载全部署名](../assets/scientific-elements/NOTICE.txt){download="figure-credits.txt"} · [下载来源与校验清单](../assets/scientific-elements/catalog.json){download="figure-catalog.json"}

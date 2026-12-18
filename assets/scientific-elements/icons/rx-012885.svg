@@ -1,0 +1,23 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#stroke0_938_24234" fill="url(#paint0_radial_938_24234)"/>
+<mask id="stroke1_938_24234" maskUnits="userSpaceOnUse" x="0" y="0" width="50.4578" height="50.4578" fill="black">
+<rect fill="white" width="50.4578" height="50.4578"/>
+<use xlink:href="#stroke0_938_24234"/>
+</mask>
+<path d="M24.9997 1.00916C11.7713 1.00916 1.00916 11.7718 1.00916 25.0002C1.00916 38.2287 11.7714 48.9904 24.9997 48.9904C38.2287 48.9904 48.9908 38.2287 48.9908 25.0002C48.9908 11.7718 38.2287 1.00916 24.9997 1.00916Z" stroke-width="2.01831" stroke="#417799" mask="url(#stroke1_938_24234)"/>
+<path d="M21.011 29.2655V20.597H22.7612V29.2655H21.011ZM24.4819 29.2655V20.668H26.2322V27.805H30.5841V29.2655H24.4819Z" fill="white"/>
+<defs>
+<radialGradient id="paint0_radial_938_24234" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.7017 15.2398) scale(22.9769)">
+<stop stop-color="#E4FFB9"/>
+<stop offset="0.0022" stop-color="#E3FEB9"/>
+<stop offset="0.0779" stop-color="#C1E8B7"/>
+<stop offset="0.1603" stop-color="#A4D5B6"/>
+<stop offset="0.2529" stop-color="#8DC6B5"/>
+<stop offset="0.3579" stop-color="#7ABAB4"/>
+<stop offset="0.4826" stop-color="#6EB1B3"/>
+<stop offset="0.6464" stop-color="#66ACB3"/>
+<stop offset="1" stop-color="#64ABB3"/>
+</radialGradient>
+<path id="stroke0_938_24234" d="M24.9997 1.00916C11.7713 1.00916 1.00916 11.7718 1.00916 25.0002C1.00916 38.2287 11.7714 48.9904 24.9997 48.9904C38.2287 48.9904 48.9908 38.2287 48.9908 25.0002C48.9908 11.7718 38.2287 1.00916 24.9997 1.00916Z"/>
+</defs>
+</svg>

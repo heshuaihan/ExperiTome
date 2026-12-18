@@ -123,3 +123,43 @@ export function tableToTSV(rows){if(!rows.length)return '';const keys=Object.key
 export async function makeResultZip(...args){return (await import('./export.mjs')).makeResultZip(...args);}
 const crcTable=Array.from({length:256},(_,i)=>{let n=i;for(let j=0;j<8;j++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
 export function crc32(data){let c=0xffffffff;for(const b of data)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+// Count the biological sample matrix before imputation. These are matrix
+// cells across the retained table, never the n for a particular test.
+export function evidenceSummary(result) {
+  const samples=result.sampleIds||[],groups=result.groups||[],features=result.featureIds||[];
+  const a=result.audit||{},opt=result.options||{};
+  const exploratory=result.mode==='expression';
+  const arm=s=>({name:s||'未提供',n:groups.length===samples.length?groups.filter(k=>k===s).length:null});
+  const arms=exploratory?[]:[arm(opt.caseGroup),arm(opt.controlGroup)];
+  const label=exploratory?'表达探索':arms.map(s=>s.name).join(' − ');
+  const total=samples.length*features.length;
+  const sameShape=m=>Array.isArray(m)&&m.length===features.length&&m.every(row=>Array.isArray(row)&&row.length===samples.length);
+  const matrix=result.mode==='counts'?result.rawMatrix:result.observedMatrix;
+  const known=sameShape(matrix), mask=sameShape(result.imputedMask);
+  let observed=0,filled=0,badMask=false;
+  if(known){
+    for(let i=0;i<matrix.length;i++)for(let j=0;j<samples.length;j++){
+      const actual=Number.isFinite(matrix[i][j]);
+      if(actual)observed++;
+      const flag=mask?result.imputedMask[i][j]:false;
+      if(mask&&typeof flag!=='boolean'&&flag!==1&&flag!==0)badMask=true;
+      if(flag===true||flag===1){if(actual)badMask=true;else filled++}
+    }
+  }
+  const missing=known?total-observed:null;
+  const byAudit=Number.isInteger(a.imputedCells)&&a.imputedCells>=0?a.imputedCells:null;
+  const inconsistent=badMask||!!(known&&byAudit!=null&&(byAudit>missing||(mask&&byAudit!==filled)));
+  const imputed=inconsistent?null:known&&mask?filled:byAudit;
+  const members=a.technicalMembers, included=members&&samples.every(s=>Object.hasOwn(members,s)&&Array.isArray(members[s]))?
+    samples.reduce((n,id)=>n+members[id].length,0):null;
+  const excluded=Array.isArray(a.excludedRuns)?a.excludedRuns.length:null;
+  const tested=exploratory?null:(a.testedFeatures??null);
+  const testing=exploratory?null:Array.isArray(a.testingSamples)?a.testingSamples.length:Array.isArray(result.modelSampleIds)?result.modelSampleIds.length:null;
+  const scope=a.imputationScope||opt.imputationScope,method=a.imputation||opt.imputation;
+  const purpose=method==='none'?'未插补':({visualization:'仅用于可视化',model:'仅用于模型',both:'用于可视化与模型'})[scope]||'用途未提供';
+  const stats=new Map();
+  for(const row of result.differential||[])if(row.status!=='tested')stats.set(row.status||'unknown',(stats.get(row.status||'unknown')||0)+1);
+  return {label,arms,total,samples:samples.length,features:features.length,observed:known?observed:null,missing,imputed,inconsistent,
+    remaining:missing!=null&&imputed!=null?missing-imputed:null,included,excluded,tested,testing,purpose,method:method||'未提供',
+    all:a.fitScope==='all'||opt.fitScope==='all',excludedFeatures:[...stats],synthetic:a.synthetic===true,exploratory};
+}

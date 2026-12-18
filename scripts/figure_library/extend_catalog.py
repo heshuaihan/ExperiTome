@@ -169,7 +169,7 @@ def extend(cache):
             state = "available"
         coverage.append(dict(path=path,gitBlob=row["sha"],status=state,id=identifier))
     for bundle in repaired_bundles:
-        values = {i["id"]:(ROOT / i["svg"]).read_text(encoding="utf-8-sig") for i in items if i["bundle"] == bundle}
+        values = {i["id"]:(ROOT / i["svg"]).read_bytes().decode("utf-8") for i in items if i["bundle"] == bundle}
         prefix = "Object.assign(window.ExperiElementSVGs || (window.ExperiElementSVGs = Object.create(null)), "
         (ROOT / bundle).write_text(prefix + compact(values) + ");\n",encoding="utf-8")
     for number, values in batches.items():

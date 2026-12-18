@@ -270,7 +270,7 @@
   "repository_url": "https://github.com/heshuaihan/ExperiTome",
   "site_url": "https://heshuaihan.github.io/ExperiTome/",
   "publication_status": "site-published",
-  "release_status": "0.9.0-prepared",
+  "release_status": "0.9.0-deployed",
   "prepared_on": "2026-10-18",
   "naming_status": "confirmed",
   "name_check_date": "2026-10-18",
@@ -325,11 +325,11 @@
   "logo_version": "v1",
   "logo_generated_on": "2026-10-19",
   "release_authorized_on": "2026-12-10",
-  "last_published_version": "0.8.2",
-  "last_published_commit": "3d9498a41c661bbe6f7971739970e3035ea501c4",
-  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/48488074208",
+  "last_published_version": "0.9.0",
+  "last_published_commit": "0a764d6c62508b1b86b9e6b839126305498aa6fb",
+  "last_deployment_run": "https://github.com/heshuaihan/ExperiTome/actions/runs/48497967991",
   "last_publication_date": "2026-12-10",
   "experiatlas_url": "https://heshuaihan.github.io/ExperiTome/atlas/",
   "experianalysis_url": "https://heshuaihan.github.io/ExperiTome/analysis/app/",
-  "last_payload_commit": "3d9498a41c661bbe6f7971739970e3035ea501c4"
+  "last_payload_commit": "0a764d6c62508b1b86b9e6b839126305498aa6fb"
 }

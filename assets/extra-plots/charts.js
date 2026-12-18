@@ -256,7 +256,7 @@
     const [plot,defaultTitle]=charts.get(kind), title=safeText(clean(options.title)||defaultTitle,'标题',120);
     return plot(rows,title,options);
   }
-  const api={render};
+  const api={render,scale};
   if (typeof window!=='undefined') window.ExperiExtraPlots=api;
   if (typeof module!=='undefined' && module.exports) module.exports=api;
 })();

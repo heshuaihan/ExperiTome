@@ -2,6 +2,7 @@
 title: "序列工作台"
 subtitle: "ExperiSequence"
 description: "在图谱和双链序列间切换，查看引物位置、标注区段和构建材料，打开线虫基因组参考。"
+body-classes: "sequence-editor"
 toc: false
 sidebar: false
 format:
@@ -13,16 +14,16 @@ format:
 
 ~~~{=html}
 <div id="map-editor">
- <div class="sm-bar"><label class="sm-upload">打开序列文件<input type="file" id="sm-file" accept=".dna,.ape,.gb,.gbk,.genbank,.fa,.fasta,.fna,.json"></label><button id="sm-demo">教学示例</button><a href="index.html">返回资料库</a></div>
+ <header class="sm-top"><strong><img src="../assets/sequence/mark.svg" alt="" width="32" height="32">ExperiSequence</strong><div class="sm-bar"><label class="sm-upload">打开序列文件<input type="file" id="sm-file" accept=".dna,.ape,.gb,.gbk,.genbank,.fa,.fasta,.fna,.json"></label><button id="sm-json" class="sm-primary" title="保存序列、标注与全部关联材料">保存项目 JSON</button><button id="sm-project-copy" hidden>存为集合新版本</button><button id="sm-capture" hidden>加入记录</button><button id="sm-demo">教学示例</button><a href="index.html">资料库</a></div></header>
  <details id="ref-panel" class="ref-panel"><summary>线虫参考序列 · C. elegans WBcel235</summary>
  <div class="ref-fields"><label>基因名或 RefSeq 编号<input type="search" id="ref-query" placeholder="输入基因名或转录本编号"></label><label>匹配基因<select id="ref-gene"></select></label>
  <label>转录本及染色体位置<select id="ref-tx"></select></label><label>上游 bp<input id="ref-up" type="number" value="1000" min="0" max="10000"></label><label>下游 bp<input id="ref-down" type="number" value="1000" min="0" max="10000"></label>
  <button id="ref-open" disabled>打开参考窗口</button></div><p id="ref-status" role="status"></p>
  <small>以所选转录本的 5′→3′ 方向显示基因组序列，上下游从该转录本的边界计算。<a href="../assets/sequence/ce11/NOTICE.txt">数据来源与使用说明</a></small></details>
  <p id="sm-status" role="status" aria-live="polite"></p>
- <div class="sm-doc"><div><h2 id="sm-name"></h2><p id="sm-meta"></p></div></div>
+ <div class="sm-doc"><div><h2 id="sm-name"></h2><p id="sm-meta"></p></div><span id="sm-saved" role="status"></span></div>
  <nav class="sm-tabs" aria-label="文档视图"><button id="sm-tab-map">图谱</button><button id="sm-tab-seq">序列</button><button id="sm-tab-build">构建关联</button></nav>
- <div class="sm-grid"><section class="sm-map" id="sm-map-pane"><div class="sm-modes"><button id="sm-ring">环形</button><button id="sm-line">线性</button></div><svg id="sm-svg" viewBox="0 0 680 355" role="group" aria-label="可选择标注的序列图谱"></svg></section>
+ <div class="sm-grid"><section class="sm-map" id="sm-map-pane"><div class="sm-modes"><button id="sm-ring">环形</button><button id="sm-line">线性</button><button id="sm-svg-copy" title="导出当前图谱视图，不包含碱基原文">导出图谱 SVG</button></div><svg id="sm-svg" viewBox="0 0 680 355" role="group" aria-label="可选择标注的序列图谱"></svg></section>
  <section class="sm-bases" id="sm-seq-pane" hidden><div class="st-toolbar"><div class="st-switch" role="group" aria-label="序列排版"><button id="sm-wrap" aria-pressed="true">连续换行</button><button id="sm-single" aria-pressed="false">单行横览</button></div><form id="sm-navigation"><label>跳至 <input type="number" id="sm-goto" min="1" required aria-label="碱基坐标"> bp</label><button id="sm-jump">定位</button></form></div>
  <div class="st-guide"><span class="st-legend-primer">引物</span><span class="st-legend-read">读段</span><span class="st-legend-diff">字符差异</span><span class="st-tip">拖选正链碱基可标注</span></div><div id="sm-bases" tabindex="0" role="region" aria-label="连续双链序列"></div></section>
  <section class="sm-inspect" id="sm-inspect"><h3>区段标注</h3><div id="sm-selected"></div><label>已有标注<select id="sm-list"></select></label>
@@ -30,7 +31,7 @@ format:
  <div class="sm-pair"><label>起点 bp<input id="sm-start" type="number" min="1" required></label><label>终点 bp<input id="sm-end" type="number" min="1" required></label></div>
  <div class="sm-pair"><label>方向<select id="sm-strand"><option value="1">正链 →</option><option value="-1">反链 ←</option><option value="0">未指定</option></select></label><label>颜色<input type="color" id="sm-color" value="#238477"></label></div>
  <label id="sm-oligo-field" hidden>实际引物序列 · 5′→3′<input id="sm-oligo" maxlength="5000" placeholder="可选，保留原引物及其 5′ 延伸"></label>
- <p id="sm-parts"></p><div class="sm-bar"><button class="sm-primary" id="sm-apply">保存标注</button><button type="button" id="sm-new">新增</button><button type="button" id="sm-delete">删除</button></div></form></section></div>
+ <p id="sm-parts"></p><div class="sm-bar"><button class="sm-primary" id="sm-apply">应用标注</button><button type="button" id="sm-new">新增</button><button type="button" id="sm-delete">删除</button></div></form></section></div>
  <section id="sm-build-pane" hidden>
  <header class="sm-build-head"><div><h3>当前构建的材料与证据</h3><p id="rel-summary"></p></div><button id="rel-fork">以当前序列新建构建</button></header>
  <div id="rel-board"></div>
@@ -42,7 +43,7 @@ format:
  <div class="ref-fields"><label>模板起点 bp（可选）<input id="rel-start" type="number" min="1"></label><label>模板终点 bp（可选）<input id="rel-end" type="number" min="1"></label>
  <label>方向<select id="rel-strand"><option value="1">正链 →</option><option value="-1">反链 ←</option></select></label><button type="button" id="rel-find">查找完全匹配位置</button><button class="sm-primary">添加到当前构建</button></div>
  <p id="rel-status" role="status"></p></form></section>
- <div class="sm-bar sm-exports"><button id="sm-register" class="sm-primary">登记到资料库</button><button id="sm-json">导出完整记录 JSON</button><button id="sm-gb">导出 GenBank</button><button id="sm-fa">导出 FASTA</button><button id="sm-cds" hidden>导出剪接 CDS</button></div>
+ <div class="sm-bar sm-exports"><button id="sm-register" class="sm-primary">登记到资料库</button><button id="sm-gb">导出 GenBank</button><button id="sm-fa">导出 FASTA</button><button id="sm-cds" hidden>导出剪接 CDS</button></div>
 </div>
 <script defer src="../assets/sequence/formats.js"></script>
 <script defer src="../assets/sequence/reference.js"></script>
@@ -51,4 +52,4 @@ format:
 <script defer src="../assets/sequence/map.js"></script>
 ~~~
 
-JSON 保存当前序列、区段标注和关联快照；GenBank 保存序列与区段，FASTA 保存碱基。SnapGene 原文件可另存以保留完整历史和专用信息。
+**保存项目 JSON** 可完整保留序列、区段标注和关联快照。应用标注只更新当前页面。GenBank 保存序列与区段，FASTA 保存碱基。SnapGene 原文件可另存以保留完整历史和专用信息。

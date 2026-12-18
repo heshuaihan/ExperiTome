@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Measure a batch of images · ExperiTome</title>
+<meta name="description" content="Try ExperiImage with three synthetic images. Move a region, compare green channel measurements and export an auditable CSV. No sign-in or upload.">
+<link rel="stylesheet" href="tour.css">
+<link rel="icon" href="../experitome-mark.svg" type="image/svg+xml">
+<script src="pixels.js" defer></script>
+<script src="tour.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="../../index.html"><img src="../experitome-mark.svg" alt="" width="39" height="39">ExperiTome</a>
+<a href="#tools">Explore the tools</a><a href="../../index.html" lang="zh-CN">中文首页</a></nav></header>
+<main>
+<div class="intro"><div><div class="eyebrow"><img width="27" height="27" src="../experiimage-mark.svg" alt="">ExperiImage　/　Interactive demo</div>
+<h1>Measure three images at once.</h1></div><p>Drag the gold box or use the arrow keys. The same rectangle moves across all three fields. Select a row to see where each reading came from.</p></div>
+<section id="bench" aria-label="Interactive measurement">
+<div class="stage"><div class="top"><strong id="field-title">Field 01</strong><span>640 × 384 px</span></div>
+<div id="media"><img src="field-1.png" id="field" width="640" height="384" alt="Synthetic green and blue fluorescence field">
+<button id="roi" type="button" aria-label="Move the measurement region with the arrow keys" aria-describedby="position"></button></div>
+<div class="foot"><span id="position">x 312 · y 124</span><span>124 × 104 px</span><button id="reset" type="button">Reset</button></div>
+</div>
+<div class="report">
+<div class="result-title"><h2>Green channel</h2><span>8-bit</span></div>
+<div class="caps"><span>Source image</span><span>Mean intensity</span></div>
+<div id="results" role="group" aria-label="Choose a source field"></div>
+<div id="status" role="status">Reading images…</div>
+<div class="actions"><button id="export" type="button" disabled>Download CSV ↓</button>
+<a href="index.html?demo=fields" id="studio">Continue in Chinese ↗</a></div>
+</div>
+</section>
+<div class="disclaimer">
+<p><strong>Teaching images.</strong> These are three crops of one synthetic image. They are not independent observations. Even at identical coordinates, the box may cover different structures.</p>
+<details><summary>How are the results calculated?</summary>
+<p>The origin is the top left. Coordinates start at zero. Each mean is the sum of the original green pixel values divided by the 12,896 pixels inside the box. Values run from 0 to 255. The CSV includes the source file, coordinates, number of pixels, range and unrounded mean for every field.</p>
+<p>The demo runs in this browser. Opening the full editor passes only the selected example and rectangle in the URL. The editor and the rest of the site are currently in Chinese.</p></details>
+</div>
+<section id="tools">
+<p class="eyebrow">ExperiTome · Life sciences</p><h2>From methods to figures</h2>
+<p>Choose a workspace to continue on the Chinese site.</p>
+<div id="catalog">
+<a href="../../protocols/index.html"><img loading="lazy" src="../experiprotocol-mark.svg" alt=""><b>ExperiProtocol</b><span>Browse methods, versions and references.</span></a>
+<a href="../../tools/index.html"><img loading="lazy" src="../experitool-mark.svg" alt=""><b>ExperiTool</b><span>Calculate dilutions, look up markers and add scale bars.</span></a>
+<a href="../../sequence/map.html"><img loading="lazy" src="../sequence/mark.svg" alt=""><b>ExperiSequence</b><span>Explore a map, annotations and linked sequence records.</span></a>
+<a href="index.html?demo=fields"><img loading="lazy" src="../experiimage-mark.svg" alt=""><b>ExperiImage</b><span>Review a batch, check source images and export crops.</span></a>
+<a href="../../analysis/index.html"><img loading="lazy" src="../experianalysis-mark.svg" alt=""><b>ExperiAnalysis</b><span>Check sample coverage and compare groups.</span></a>
+<a href="../../data/study-compare.html"><img loading="lazy" src="../experiatlas-mark.svg" alt=""><b>ExperiAtlas</b><span>Compare a table with published studies.</span></a>
+<a href="../experipathway/index.html"><img loading="lazy" src="../experipathway-mark.svg" alt=""><b>ExperiPathway</b><span>Locate matched records on pathway maps.</span></a>
+<a href="../../visualization/index.html"><img loading="lazy" src="../experivisualization/mark.svg" alt=""><b>ExperiVisualization</b><span>Plot your data or build a scientific illustration.</span></a>
+</div>
+<a class="note" href="../experinote/workbench.html?sample=1"><img width="47" height="47" src="../experinote/mark.svg" alt=""><span><b>ExperiNote</b>　Local prototype</span><span>Keep decisions with your results and choose what to share. ↗</span></a>
+</section>
+</main><footer>ExperiTome　·　Built on experience. Made for discovery.</footer>
+</body></html>

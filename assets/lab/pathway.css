@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: MIT */
+#pw .search input{flex:1;min-width:min(100%,13rem)}
+.pw-stat,.choose-map{background:var(--faint);padding:.75rem 1rem;border-radius:.65rem}
+.wrap{overflow-wrap:anywhere}
+#maps .scroll{max-height:33rem}
+#maps .map-title{white-space:normal;text-align:left;min-width:9rem;font-size:.94rem;text-decoration:none;font-weight:660;line-height:1.25}
+#maps .map-title[aria-pressed=true]{text-decoration:underline;text-underline-offset:.24rem}
+#maps .small{font-size:.82rem}
+#maps td:first-child{width:44%;white-space:normal}
+#maps .row:has([data-slot]){min-width:5rem}
+#maps td:last-child button{padding:.2rem .58rem}
+#maps .frac{width:7.25rem;border-radius:1rem;background:#e6ece7;overflow:hidden;height:5px;margin-bottom:.22rem}
+.frac span{height:100%;background:var(--accent);display:block}
+#maps[inert],#inspect[inert]{opacity:.65}
+#inspect h2{overflow-wrap:anywhere}
+.member-table td:last-child{white-space:normal;min-width:13rem;max-width:28rem;overflow-wrap:anywhere;font-size:.84rem;color:var(--dim)}
+#ribbon{padding:1rem 0 0}
+.pw-bar,.pw-counts,.pw-counts button{display:flex;align-items:center}
+.pw-bar{border-radius:.44rem;height:1.65rem;overflow:hidden;background:var(--faint)}
+.pw-bar div{height:100%}
+.bar-left{background:#3a709a}.bar-both{background:#278274}.bar-right{background:#c68242}
+.pw-counts{flex-wrap:wrap;justify-content:space-between;gap:.65rem;margin-top:.6rem}
+.pw-counts button{border:0;padding:.22rem .32rem}
+.pw-counts b{font-size:1.2rem;margin-left:.4em}
+#pw i[class^=bar]{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.45rem}
+#members .scroll{max-height:38rem}
+#compare-mode,.choose-map select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.choose-map label{grid-template-columns:minmax(0,1fr)}
+#pw [data-slot][aria-pressed=true]{color:#fff;background:var(--accent)}
+@media(max-width:600px){.pw-counts{display:grid;grid-template-columns:1fr 1fr}#list-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#pw .search input{min-width:100%}#lookup,#pw select{max-width:100%}}
+.head>select,.row>select{width:auto}#pw .row>input[type=search],#filter-node{width:auto;flex:1;min-width:min(12rem,100%)}#taxon{min-width:10rem}
+@media(max-width:450px){#lookup,#pw .row>#filter-member{flex-basis:100%}.search select{flex:1}}

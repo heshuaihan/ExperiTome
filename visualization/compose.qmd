@@ -1,66 +1,116 @@
 ---
-title: "科研示意图画布"
-subtitle: "ExperiVisualization"
-description: "从多个生命科学领域查找图形或选用模板，在同一画布组合插图、文字和箭头。"
-body-classes: "viz-workspace"
+title: "科研插图画布"
+description: "在浏览器内组合生命科学插图、修改配色和连接线，保留矢量部件、图层与署名。"
+body-classes: "viz-workspace ev-editor"
 toc: false
 format:
   html:
     css: [../assets/experivisualization/workspace.css, ../assets/figure-composer/composer.css]
     grid:
-      body-width: 1280px
+      body-width: 1310px
 ---
 
-[浏览素材、作者与许可](elements.qmd)
-
 ```{=html}
-<div id="figure-composer" class="figure-composer">
-  <div class="fc-palette" role="complementary" aria-label="素材与模板">
-    <div class="fc-tabs"><button type="button" id="fc-tab-icons" aria-pressed="true" aria-controls="fc-icon-pane">素材</button><button type="button" id="fc-tab-templates" aria-pressed="false" aria-controls="fc-template-pane">模板</button></div>
-    <section id="fc-icon-pane" aria-label="搜索和筛选">
-      <label>查找图形<input type="search" id="fc-search" placeholder="中文或英文，如「抗体」"></label>
-      <div class="fc-filters"><label>领域<select id="fc-category"><option value="">全部领域</option></select></label><label>来源<select id="fc-source"><option value="">全部来源</option><option value="ExperiVisualization">项目原创</option><option value="Bioicons">Bioicons</option></select></label></div>
-      <div class="fc-tools"><label><input id="fc-used" type="checkbox"> 仅看画布已用素材</label><button id="fc-clear-filters" type="button">清除筛选</button></div>
-      <div id="fc-results" role="status"></div>
-      <div class="fc-thumbs" id="fc-icons"></div>
-      <div id="fc-pager"><button id="fc-prev" type="button" aria-label="上一页素材">上一页</button><span id="fc-page"></span><button id="fc-next" type="button" aria-label="下一页素材">下一页</button></div>
-    </section>
-    <section id="fc-template-pane" aria-label="可编辑模板" hidden>
-      <label>查找模板<input id="fc-template-search" type="search" placeholder="名称、图中对象或用途"></label>
-      <label>模板领域<select id="fc-template-domain"><option value="">全部领域</option></select></label>
-      <p id="fc-template-count" role="status"></p><div id="fc-templates"></div>
-    </section>
-  </div>
-  <section class="fc-workarea" aria-label="图形编辑区">
-    <div class="fc-tools fc-commandbar">
-    <button id="fc-new" type="button" disabled>新建</button>
-    <button id="fc-text" type="button">添加文字</button><button id="fc-arrow" type="button">添加箭头</button>
-    <button id="fc-undo" type="button" disabled>撤销</button><button id="fc-redo" type="button" disabled>重做</button>
-    <button id="fc-open" type="button">打开 SVG</button><input id="fc-file" type="file" accept=".svg,image/svg+xml" hidden>
-    <label>图稿名称<input id="fc-title" maxlength="80" placeholder="科研示意图"></label><button id="fc-save" type="button" class="viz-primary" disabled>导出 SVG</button>
-  </div>
-  <div class="fc-sheet">
-    <svg id="fc-stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" aria-label="示意图画布"></svg>
-    <p id="fc-empty">点击素材，或将它拖到画布上。<br>也可以从模板开始。</p>
-  </div>
-  <fieldset id="fc-selection" disabled>
-    <legend>调整对象</legend>
-    <div class="fc-fields">
-      <label>对象<select id="fc-layer"></select></label>
-      <label>中心 X<input id="fc-x" type="number" min="0" max="900" step="1"></label>
-      <label>中心 Y<input id="fc-y" type="number" min="0" max="520" step="1"></label>
-      <label><span id="fc-size-label">大小</span><input id="fc-size" type="number" min="8" max="500" step="1"></label>
-      <label>旋转角度<input id="fc-rotation" type="number" min="-180" max="180" step="1"></label>
-      <label id="fc-content-label" hidden>标签文字<input id="fc-content" type="text" maxlength="80"></label>
+<div class="ev-studio">
+  <div class="fc-filebar">
+    <a id="fc-library" href="elements.html">‹ 科研插图库</a>
+    <input id="fc-title" aria-label="图稿名称" maxlength="80" placeholder="未命名图稿">
+    <div class="fc-commands">
+      <button id="fc-new" disabled>新建</button>
+      <button id="fc-open">打开图稿</button><input id="fc-file" type="file" accept=".svg,image/svg+xml,.json,application/json" hidden>
+      <button id="fc-note" hidden>加入记录</button>
+      <button id="fc-to-plate" hidden>放入图版 ↗</button>
+      <button id="fc-png" disabled>透明 PNG</button>
+      <button id="fc-save" class="fc-primary" disabled>导出 SVG</button>
     </div>
-    <div class="fc-tools"><button id="fc-duplicate" type="button">复制对象</button><button id="fc-up" type="button">移到最前</button><button id="fc-remove" type="button">移除选中对象</button></div>
-  </fieldset>
-  <details id="fc-credit-box" hidden><summary>素材署名与来源</summary><pre id="fc-credits"></pre><button id="fc-copy" type="button">复制署名</button> <button id="fc-download-credits" type="button">下载署名 TXT</button></details>
-  <p id="fc-status" role="status" aria-live="polite"></p>
-  </section>
+  </div>
+  <div id="fc-incoming" hidden></div>
+  <div id="figure-composer" class="figure-composer">
+    <div role="complementary" class="fc-palette" aria-label="素材与模板">
+      <div class="fc-tabs"><button id="fc-tab-icons" aria-pressed="true" aria-controls="fc-icon-pane">素材</button><button id="fc-tab-templates" aria-pressed="false" aria-controls="fc-template-pane">模板</button><button id="fc-tab-layers" aria-pressed="false" aria-controls="fc-layer-pane">图层</button></div>
+      <section id="fc-icon-pane" aria-label="搜索和筛选">
+        <input type="search" id="fc-search" aria-label="查找图形" placeholder="搜索素材或编号" maxlength="100">
+        <div class="fc-filters">
+          <select id="fc-category" aria-label="类别"><option value="">全部类别</option></select>
+          <select id="fc-source" aria-label="来源"><option value="">全部来源</option><option value="ExperiVisualization">项目原创</option><option>Bioicons</option><option>Reactome</option><option>Health Icons</option></select>
+        </div>
+        <div class="fc-filterbar">
+          <select id="fc-select" aria-label="素材分组"><option value="">全部素材</option><option value="drawn">彩色精绘</option><option value="saved">我的收藏</option><option value="recent">最近浏览</option><option value="health">医学符号</option></select>
+          <label class="fc-switch"><input id="fc-used" type="checkbox">画布已用</label>
+        </div>
+        <div id="fc-replacing" hidden><span></span><button id="fc-stop-swap">取消替换</button></div>
+        <div class="fc-info"><span id="fc-results" role="status"></span><button id="fc-clear-filters">重置</button></div>
+        <div class="fc-thumbs" id="fc-icons"></div>
+        <div id="fc-pager"><button id="fc-prev" aria-label="上一页素材">上一页</button><span id="fc-page"></span><button id="fc-next" aria-label="下一页素材">下一页</button></div>
+      </section>
+      <section id="fc-template-pane" aria-label="可编辑模板" hidden>
+        <input type="search" id="fc-template-search" aria-label="查找模板" placeholder="模板名称或图中对象" maxlength="100">
+        <div class="fc-template-options"><select id="fc-template-domain" aria-label="模板领域"><option value="">全部领域</option></select><select aria-label="模板语言" id="fc-language"><option value="">默认标注</option><option value="zh">中文</option><option value="en">English</option><option value="bi">中英对照</option></select></div>
+        <div class="fc-info"><span id="fc-template-count" role="status"></span><a href="elements.html?view=templates">大图浏览</a></div>
+        <div id="fc-templates"></div>
+      </section>
+      <section id="fc-layer-pane" aria-label="对象图层" hidden>
+        <div class="fc-info"><span>上方图层显示在前</span><span id="fc-total"></span></div>
+        <div id="fc-layers"></div>
+      </section>
+    </div>
+    <section class="fc-workarea" aria-label="图形编辑区">
+      <div class="fc-tools fc-commandbar">
+        <button id="fc-undo" title="Ctrl / ⌘ + Z" disabled>撤销</button><button id="fc-redo" title="Ctrl / ⌘ + Y" disabled>重做</button>
+        <span class="fc-rule"></span>
+        <button id="fc-text">文字</button><button id="fc-arrow">箭头</button><button id="fc-line">连线</button>
+        <button id="fc-panel">底板</button><button id="fc-oval">圆形</button>
+        <label class="fc-switch"><input id="fc-grid" type="checkbox">网格吸附</label>
+        <button id="fc-multi" aria-pressed="false" aria-controls="fc-group" title="也可按住 Shift 点选多个对象">多选</button>
+        <button id="fc-focus" aria-pressed="false">专注</button>
+      </div>
+      <div id="fc-group" class="fc-tools" hidden role="group" aria-label="多选与对齐">
+        <strong id="fc-n">已选 0</strong>
+        <button id="fc-mark-all" title="选择所有未锁定的对象">全选</button>
+        <button id="fc-row" title="按中心点排成一行">排成一行</button><button id="fc-col" title="按中心点排成一列">排成一列</button>
+        <button id="fc-space-x" title="两端不动，按中心点水平等距">水平等距</button><button id="fc-space-y" title="两端不动，按中心点垂直等距">垂直等距</button>
+        <button id="fc-same-size" title="使插图与最后选中的插图等大">同尺寸</button>
+        <button id="fc-clone">复制</button><button id="fc-discard">移除</button><button id="fc-done" class="fc-primary">完成</button>
+      </div>
+      <div class="fc-board">
+        <div class="fc-sheet">
+          <svg id="fc-stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" tabindex="0" aria-label="示意图画布，用方向键微调选中对象"></svg>
+          <div id="fc-empty"><img alt="" src="../assets/scientific-elements/icons/evf-animal-cell.svg"><strong>从一件插图开始</strong><span>点击或拖入素材，也可以选择现成构图。</span><button id="fc-start">挑选模板 →</button></div>
+        </div>
+      </div>
+      <p id="fc-status" role="status" aria-live="polite"></p>
+      <div id="fc-parts" role="group" aria-label="图中使用的部件" hidden></div>
+      <div id="fc-origin" hidden><span></span> <a id="fc-license" href="elements.html">来源与许可</a><button id="fc-star">收藏</button><button id="fc-swap">替换部件</button></div>
+      <fieldset id="fc-selection" disabled>
+        <legend>对象设置</legend>
+        <div class="fc-fields">
+          <label>对象<select id="fc-layer" aria-label="选择对象"></select></label>
+          <label>中心 X<input id="fc-x" type="number" min="0" max="900" step="1"></label>
+          <label>中心 Y<input id="fc-y" type="number" min="0" max="520" step="1"></label>
+          <label><span id="fc-size-label">大小</span><input id="fc-size" type="number" min="8" max="500" step="1"></label>
+          <label id="fc-height-label" hidden>高度<input id="fc-height" type="number" min="1" max="520" step="1"></label>
+          <label>角度<input id="fc-rotation" type="number" min="-180" max="180" step="1"></label>
+          <label id="fc-content-label" hidden>标签文字<input id="fc-content" type="text" maxlength="80"></label>
+        </div>
+        <div class="fc-styleline"><div id="fc-color" role="group" aria-label="调整选中对象颜色"></div>
+          <button id="fc-matching" hidden>应用到同款</button><button id="fc-bold" hidden>加粗</button><button id="fc-flip" hidden>水平翻转</button></div>
+        <div class="fc-tools fc-objectbar">
+          <button id="fc-lock">锁定</button>
+          <button id="fc-duplicate">复制对象</button><button id="fc-center">水平居中</button>
+          <button id="fc-down">移到最后</button><button id="fc-up">移到最前</button><button id="fc-remove">移除选中</button>
+        </div>
+      </fieldset>
+      <details id="fc-credit-box" hidden><summary>素材署名与来源</summary><pre id="fc-credits"></pre><button id="fc-copy">复制署名</button> <button id="fc-download-credits">下载署名 TXT</button></details>
+    </section>
+  </div>
+  <p id="fc-help">按住 Shift 点选或开启「多选」，即可一起移动、对齐和等距排列。锁定的对象保留在原位。导出的 SVG 保存图稿、部件与署名。可再次打开编辑。PNG 适合直接使用，需要保留来源时请一并下载署名。</p>
 </div>
 <script src="../assets/scientific-elements/catalog.js" defer></script>
+<script src="../assets/scientific-elements/workshop.js" defer></script>
+<script src="../assets/lab/core.js" defer></script>
+<script src="../assets/lab/plate.js" defer></script>
+<script src="../assets/figure-composer/templates.js" defer></script>
+<script src="../assets/figure-composer/blueprints.js" defer></script>
+<script src="../assets/figure-composer/drawing.js" defer></script>
 <script src="../assets/figure-composer/composer.js" defer></script>
 ```
-
-导出的 SVG 内嵌原始矢量素材和逐项署名。保留此文件即可在本站重新打开，调整对象、箭头和文字。发表时可将“素材署名与来源”中的文字随图附上。

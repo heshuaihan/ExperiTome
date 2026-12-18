@@ -1,6 +1,6 @@
 # ExperiTome
 
-面向生命科学研究者的中文实验与分析手册。可按实验方法查材料，计算配液用量，分析自己的数据，与发表研究进行比较，或将结果整理成科研图。
+Experi 引自 Experiment（实验）与 Experience（经验），Tome 意为厚书。ExperiTome 是面向生命科学的开放工作台，汇集实验方法、实验工具、序列项目、图像处理、数据分析、科研资源、通路和可视化。
 
 **v0.9.0** 新增 [ExperiSequence 序列工作台](https://heshuaihan.github.io/ExperiTome/sequence/map.html)、[胶图泳道标注](https://heshuaihan.github.io/ExperiTome/image/gel.html)和[科研画布](https://heshuaihan.github.io/ExperiTome/visualization/compose.html)更新。[ExperiNote](https://heshuaihan.github.io/ExperiTome/note/) 展示本地个人实验工作站的设计愿景。
 
@@ -19,9 +19,9 @@
 | **ExperiSequence** | 在图谱和双链序列之间切换，把质粒、引物、测序结果和来源记录放进同一份构建档案。 | [资料库](https://heshuaihan.github.io/ExperiTome/sequence/) · [序列工作台](https://heshuaihan.github.io/ExperiTome/sequence/map.html) |
 | **ExperiAtlas** | 导入带有基因或蛋白标识及 log₂FC 的结果表，与发表研究逐行比较覆盖、变化方向和效应量。也可查询线虫、小鼠和人的同源关系。 | [整表比对](https://heshuaihan.github.io/ExperiTome/data/study-compare.html) · [研究目录](https://heshuaihan.github.io/ExperiTome/data/paper-datasets.html) · [跨物种查询](https://heshuaihan.github.io/ExperiTome/atlas/) |
 | **ExperiImage** | 批量判读显微图像、测量矩形 ROI、记录离散亮点和弥散信号。同一个体的多个视野可一起复核，分组统计保留分子、分母和原图依据。 | [开始阅图](https://heshuaihan.github.io/ExperiTome/assets/experiimage/index.html) · [判读与统计说明](https://heshuaihan.github.io/ExperiTome/image/index.html) |
-| **ExperiAnalysis** | 从 VCF、bulk RNA-seq 计数或 DIA-NN 定量结果做质控、组间比较和功能富集。 | [组学工作台](https://heshuaihan.github.io/ExperiTome/analysis/app/) · [输入与方法](https://heshuaihan.github.io/ExperiTome/analysis/browser-workbench.html) |
+| **ExperiAnalysis** | 先复核缺失值、技术重复和样本设计，再从 VCF、bulk RNA-seq 计数或 DIA-NN 定量结果做分析。 | [组学工作台](https://heshuaihan.github.io/ExperiTome/analysis/app/) · [输入与方法](https://heshuaihan.github.io/ExperiTome/analysis/browser-workbench.html) |
 | **ExperiPathway** | 按物种、通路名或成员查找完整通路图，在同一布局上并排查看两份数据，选择分子核对效应量和来源行。 | [通路工作台](https://heshuaihan.github.io/ExperiTome/assets/experipathway/index.html) · [图库与导入说明](https://heshuaihan.github.io/ExperiTome/pathway/index.html) |
-| **ExperiVisualization** | 按示例选择统计图、导入自己的结果表，或编辑实验设计示意图并导出 SVG。 | [科研绘图](https://heshuaihan.github.io/ExperiTome/visualization/index.html) · [实验设计图](https://heshuaihan.github.io/ExperiTome/visualization/schematic.html) |
+| **ExperiVisualization** | 用结果表制作统计图，从 6,229 件插图与 44 张模板中挑选部件，编辑示意图和论文图版。 | [科研绘图](https://heshuaihan.github.io/ExperiTome/visualization/index.html) · [生命科学插图库](https://heshuaihan.github.io/ExperiTome/visualization/elements.html) |
 
 **第一次使用可以从真实数据试起。** 在整表比对页点击「用真实海马全表试比对」，以 Tsumagari 等发表的 6,910 条小鼠海马蛋白记录对照 Adler 等独立研究。选定昼夜时点后，可查看两边共同测得的蛋白，再点「将此对比送入通路图」检查变化落在哪些节点上。[试用海马蛋白组实例](https://heshuaihan.github.io/ExperiTome/data/study-compare.html)
 

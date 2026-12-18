@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>ExperiNote · 个人实验工作站</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="workbench.css">
+<script defer src="../project-return.js"></script>
+<script defer src="records.js"></script>
+<script defer src="field-project.js"></script>
+<script defer src="workbench.js"></script>
+</head>
+<body>
+<a href="#book" class="skip">跳到记录</a>
+<header class="mast">
+ <a class="brand" data-site href="../../index.html" aria-label="返回 ExperiTome"><img src="mark.svg" width="38" height="38" alt=""><span>ExperiNote</span></a>
+ <span class="edition">本地原型</span>
+ <span id="persistence" role="status">仅当前标签页</span>
+ <nav aria-label="文件与汇报"><button id="open">打开文件</button><button id="backup">备份记录</button><button id="report" class="primary">整理汇报</button><button id="settings" aria-label="管理与帮助">•••</button></nav>
+ <input id="imports" type="file" accept=".json" multiple hidden>
+</header>
+<noscript>请允许浏览器运行此页脚本以使用本地工作站。</noscript>
+<div id="message" role="status" hidden></div>
+<main id="book" class="layout" tabindex="-1">
+ <aside id="library" aria-label="项目与记录">
+  <div class="bar"><h2>记录本</h2><button id="new" class="new">＋ 新建</button></div>
+  <label class="control"><span class="sr">筛选项目</span><select id="project-filter"></select></label>
+  <label class="control"><span class="sr">搜索记录与标签</span><input type="search" id="query" autocomplete="off" placeholder="搜索记录、标签或附件名"></label>
+  <button class="sub" id="time-index">时间轴与对照</button>
+  <div class="bar quiet"><span id="total">目前没有记录</span><button class="sub" id="show-archive">已归档</button></div>
+  <button class="sub folder" type="button" id="folder" hidden>本地备份文件夹</button>
+  <div id="entries"></div>
+   <div class="shelf" id="tools"><h3>研究工具</h3>
+    <div class="toolbox">
+     <a data-site href="../../protocols/index.html">实验方法</a><a data-site href="../../tools/index.html">工具箱</a>
+     <a data-site href="../../sequence/index.html">序列管理</a><a data-site href="../../image/index.html">图像分析</a>
+     <a data-site href="../../analysis/index.html">数据分析</a><a data-site href="../../data/index.html">数据资源</a>
+     <a data-site href="../../pathway/index.html">通路探索</a><a data-site href="../../visualization/index.html">科研绘图</a>
+    </div>
+  </div>
+ </aside>
+ <section class="desk">
+  <div id="welcome">
+   <div class="kicker">ExperiNote　/　个人实验工作站</div>
+   <h1>今天想记下什么？</h1>
+   <p>为课题写下第一条笔记，或打开一组相互关联的记录，试着从图表找到当时的原图和想法。</p>
+   <div class="actions"><button class="primary" id="start">新建笔记</button><button id="practice">比较两版记录</button></div>
+   <div class="example-sheet" id="sample">
+    <div><span class="kicker">教学项目　/　3 条笔记</span><h2>选区移动前后</h2>
+    <p>同一幅合成图上，选区左移 10 px，读数会变多少？沿着关系图，查看移动前后的两次记录。</p><button id="paired">打开教学项目 →</button></div>
+    <img id="demo-field-1" hidden src="../experiimage/field-1.png" alt=""><img id="demo-field-3" hidden src="../experiimage/field-3.png" alt="">
+    <figure><img id="demo-field-2" src="../experiimage/field-2.png" width="640" height="384" alt="合成荧光示例，金框标出矩形读数区"><span></span><figcaption>图 2　·　绿通道均值 81.6</figcaption></figure>
+   </div>
+   <p class="hint">草稿只暂存于当前标签页。关闭前请备份到自己的设备。支持普通 JSON 和口令加密备份。</p>
+  </div>
+  <article id="editor" hidden>
+   <div class="bar"><div class="kicker" id="from"></div><button id="mobile-list" class="sub">记录列表 ↓</button><span class="hint" id="time"></span><button type="button" id="focus-mode" class="sub" aria-pressed="false">专注书写</button></div>
+   <label class="title"><span class="sr">标题</span><input id="title" data-key="title" placeholder="为这条记录起个名字" maxlength="220"></label>
+   <div class="meta">
+    <label>项目<input data-key="project" id="project" list="projects" placeholder="未分组" maxlength="90"></label>
+    <datalist id="projects"></datalist>
+    <label>日期<input data-key="date" id="date" type="date" required></label>
+    <label>标签<input data-key="tags" id="tags" maxlength="280" placeholder="用逗号分隔"></label>
+   </div>
+   <div id="linked" hidden><details open id="snapshot"><summary>原始摘录</summary><pre id="context"></pre></details><a data-site id="source" hidden>回到来源页面 ↗</a></div>
+   <div id="plate" class="visual-strip" hidden></div>
+   <label class="paper"><span id="change-label">观察与做法</span><textarea data-key="change" id="change" rows="4" placeholder="记录实际发生的事，保留差异与例外。"></textarea></label>
+   <label class="paper"><span id="reason-label">判断与限制</span><textarea data-key="reason" id="reason" rows="3" placeholder="有哪些依据？还不能说明什么？"></textarea></label>
+   <label class="paper future"><span id="next-label">接下来</span><textarea data-key="next" id="next" rows="2" placeholder="下次打开时，先做哪件事？"></textarea></label>
+   <div class="bar bottom"><button id="revision">保留此版</button><button id="copy">另存为新记录</button><button id="archive" class="sub">归档</button></div>
+  </article>
+ </section>
+ <aside class="margin" id="inspector" aria-label="相关资料">
+  <section id="template-rail" hidden>
+   <h2>常用模板</h2><div id="quick-templates"></div>
+  </section>
+  <section class="relations"><div class="bar"><h2>局部关系图</h2><button class="sub" id="connect">＋ 关联</button></div>
+   <div id="link-map" role="group" aria-label="当前笔记和与它直接相连的记录" hidden></div>
+   <div class="bar" id="link-key"><h3>关联记录</h3><span class="hint" id="link-count"></span></div>
+   <div id="connections"></div>
+  </section>
+  <section><div class="bar"><h2>汇报清单</h2><span id="selected">0</span></div><label class="check"><input id="include" type="checkbox">选入本次汇报</label><div id="selection"></div><p class="hint">默认仅包含标题、日期和观察。导出前可逐项核对。</p></section>
+  <section><div class="bar"><h2>附件</h2><button class="sub" id="attach">＋ 添加</button></div><input type="file" id="files" hidden multiple accept=".tsv,.csv,.json,.txt,.md,.png,.jpg,.jpeg,.webp"><div id="attachments"></div></section>
+  <section><div class="bar"><h2>文字版本</h2><span id="changes"></span></div><div id="versions"></div></section>
+  <p class="hint">内容留在本机，未连接云端。汇报只带出预览中选定的文字和小图。</p>
+ </aside>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+ <header class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">关闭</button></header>
+ <div id="content"></div><p id="warning" role="alert" hidden></p><footer class="actions" id="actions"></footer>
+</dialog>
+</body>
+</html>

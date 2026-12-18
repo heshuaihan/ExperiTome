@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="subject">
+<title id="subject">展开的实验记录本上，旧版与修订版用批注相连</title>
+<defs><filter id="shadow" x="-40%" y="-45%" width="185%" height="205%">
+ <feDropShadow dx="1.4" dy="3" stdDeviation="2" flood-color="#28443f" flood-opacity=".09"/>
+ <feDropShadow dx="5" dy="12" stdDeviation="10" flood-color="#19332e" flood-opacity=".14"/>
+ </filter><radialGradient id="glow" r=".68"><stop stop-color="#fffffb" offset="0"/><stop stop-color="#e1efe5" offset="1"/></radialGradient></defs>
+<rect x="0" y="0" width="720" height="340" fill="url(#glow)" rx="0" stroke="none"></rect>
+<g transform="translate(112 48) rotate(-8 196.0 128.5)">
+<rect x="0" y="0" width="392" height="257" fill="#14635e" rx="14" stroke="none" filter="url(#shadow)"></rect>
+<rect x="369" y="40" width="43" height="36" fill="#db963d" rx="7" stroke="none"></rect>
+<rect x="369" y="98" width="43" height="36" fill="#ce674d" rx="7" stroke="none"></rect>
+<rect x="369" y="156" width="43" height="36" fill="#167b70" rx="7" stroke="none"></rect>
+<rect x="9" y="6" width="372" height="244" fill="#f5efda" rx="10" stroke="none"></rect>
+<rect x="9" y="5" width="369" height="241" fill="#fdfcf5" rx="8" stroke="none"></rect>
+</g>
+<g transform="translate(119 25) rotate(-3 196.5 132.5)">
+<rect x="0" y="0" width="393" height="265" fill="#fffef9" rx="8" stroke="none" filter="url(#shadow)"></rect>
+<rect x="8" y="5" width="38" height="253" fill="#f2eee0" rx="5" stroke="none"></rect>
+<circle cx="27" cy="22" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 22q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 21q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="50" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 50q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 49q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="78" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 78q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 77q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="106" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 106q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 105q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="134" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 134q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 133q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="162" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 162q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 161q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="190" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 190q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 189q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="218" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 218q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 217q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="27" cy="246" r="5" fill="#836437" stroke="none" stroke-width="1"></circle>
+<path d="M28 246q-34 2 -43 -3q-5 -9 10 -9" stroke="#916632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M28 245q-35 2 -42 -3" stroke="#f2cc89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="68" y="36" fill="#51706e" font-size="14" font-weight="650" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="1.75">METHODS   /   04</text>
+<text x="67" y="78" fill="#123d3f" font-size="32" font-weight="600" text-anchor="start" font-family="Georgia,serif">Lab notebook</text>
+<path d="M68 95L357 95" stroke="#c2d2cb" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="68" y="116" width="19" height="19" fill="#ecf5ed" rx="5" stroke="none"></rect>
+<path d="M72 125l4 5 8 -10" stroke="#167b70" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="100" y="118" width="197" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="100" y="129" width="124" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="68" y="160" width="19" height="19" fill="#ecf5ed" rx="5" stroke="none"></rect>
+<path d="M72 169l4 5 8 -10" stroke="#167b70" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="100" y="162" width="235" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="100" y="173" width="148" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="68" y="204" width="19" height="19" fill="#f9eed4" rx="5" stroke="none"></rect>
+<path d="M73 214L82 214" stroke="#ce674d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="100" y="206" width="112" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="100" y="217" width="70" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+</g>
+<g transform="translate(412 90) rotate(7 108.0 97.5)">
+<rect x="0" y="0" width="216" height="195" fill="#fff8df" rx="5" stroke="none" filter="url(#shadow)"></rect>
+<rect x="55" y="-12" width="106" height="24" fill="#e9d7a8" rx="2" stroke="none" opacity="0.7"></rect>
+<text x="23" y="40" fill="#996124" font-size="14" font-weight="650" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="1.75">REVISION   02</text>
+<text x="23" y="80" fill="#123d3f" font-size="23" font-weight="600" text-anchor="start" font-family="Georgia,serif">What changed?</text>
+<rect x="24" y="99" width="161" height="4" fill="#dfcfac" rx="2" stroke="none"></rect>
+<rect x="24" y="113" width="139" height="4" fill="#dfcfac" rx="2" stroke="none"></rect>
+<text x="23" y="161" fill="#167b70" font-size="18" font-weight="600" text-anchor="start" font-family="Georgia,serif" font-style="italic">Keep the original</text>
+<path d="M23 170 Q80 162 159 169" stroke="#ce674d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<g transform="translate(532 304) rotate(-42)">
+<path d="M-25 6L0 0H159V13H0Z" stroke="#935f24" stroke-width="1" fill="#f7d49b" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="0" y="0" width="152" height="13" fill="#145f57" rx="1" stroke="none"></rect>
+<rect x="120" y="0" width="10" height="13" fill="#dca756" rx="0" stroke="none"></rect>
+<path d="M-27 6L-20 6" stroke="#123d3f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M0 3L149 3" stroke="#589b8f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>

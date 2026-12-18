@@ -1,9 +1,24 @@
 ---
 title: "ExperiPathway"
-subtitle: "通路原图与组学数据对照"
-description: "查看站内完整通路图，在相同分子布局上比较两个研究的效应量，并追溯数据表行。"
+subtitle: "通路探索与成员比较"
+description: "按物种、名称或成员在本地图库中定位通路，核对重叠条目和研究结果。"
 body-classes: "pathway-home"
 ---
+
+~~~{=html}
+<div class="et-module-intro" style="--etch:#5e742f">
+  <div class="et-module-copy"><strong>从一份清单找到相关通路</strong><p>按物种、名称与成员在本地检索。比较两份清单或两张通路图，回到图中的节点核对数据和来源。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=pathway">检索与比较 →</a><a href="../assets/experipathway/index.html">通路工作台</a></div>
+  </div>
+  <img src="../assets/lab/art/pathway.svg" width="720" height="340" alt="两个通路分支和共用节点，示意成员之间的连接">
+</div>
+~~~
+
+## 多张通路图有哪些共同成员？
+
+[并排比较同一物种的通路图](../assets/lab/index.html?space=pathway&view=many)。可以按标注名称或主要编号比较两到十二张图。先看哪些成员只出现在某种组合中，点开成员回到原图，也能将各表送到 Atlas 继续检索。相似度描述成员集合的重叠，不能据此判断通路活性。
+
+## 在通路图上查看数据
 
 在两张相同的通路图上比较自己的数据和公开研究。可以从一个分子出发定位它在图上的位置，也可以从 [ExperiAtlas 整表比对](../data/study-compare.html) 进入。
 

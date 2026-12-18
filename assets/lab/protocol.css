@@ -1,0 +1,28 @@
+#pr-a,#pr-b{font:14px/1.8 Consolas,"Microsoft YaHei",monospace;min-height:22rem}
+.protocol-side{position:sticky;top:1rem}
+.compare,.compare-title{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.compare-title b{padding:.8rem 1rem;background:var(--tint);border-bottom:1px solid #c9dbd1;overflow-wrap:anywhere}
+.hunk{padding:0;border-top:1px solid #e6eeeb;break-inside:avoid}
+.hunk:first-child{border:0}
+.compare>div{min-width:0;padding:.72rem 0}
+.compare .old,.compare-title b:first-child{border-right:1px solid #dfe9e3}
+.hunk:not(.same) .old{background:#fcf1ea;color:#8b4128}
+.hunk:not(.same) .new{background:#eaf6f0;color:#1a5143}
+.hunk.remove .new,.hunk.add .old{background:#f6f7f6}
+.old mark{color:#813d24;background:#ffd6be}
+.new mark{color:#123b36;background:#bfe6d2}
+.line{display:flex;gap:.84rem;padding:.14rem .84rem .14rem .36rem;align-items:baseline;line-height:1.68}
+.line small{min-width:2.2rem;text-align:right;font:12px/1.5 Consolas,monospace;color:#688078}
+.line span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.empty-side{margin-left:1.35rem;color:#77908b}
+.decision{padding:.54rem .95rem;background:#fafcfb;gap:.56rem}
+.decision b{color:var(--dim);font-size:.86rem;margin-right:.3rem}
+.decision .fit{width:auto;min-width:min(12rem,100%);min-height:2.1rem!important;padding:.28rem .56rem!important}
+.decision button[aria-pressed=true]{background:var(--accent);color:white}
+#progress progress{width:100%;height:.68rem;display:block}
+#history{max-height:16rem;overflow:auto}
+#history button{text-align:left;justify-content:start;overflow-wrap:anywhere}
+@media(max-width:850px){.protocol-side{position:static}.decision input{flex-basis:100%}.line{gap:.4rem;padding-right:.52rem;font-size:.91rem}.line small{min-width:1.35rem}.compare-title b{padding:.64rem}}
+@media print{.line{font-size:11pt}.hunk p{padding:.3rem 1rem;font-size:10pt;color:#285c4d}}
+.reader-comment{background:#fff9e8;border-left:3px solid #d1a758;padding:.64rem 1rem;font-size:.94rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.reader-comment strong{color:#73510f}

@@ -1834,6 +1834,51 @@ function selectResultComparison() {
   $('volcanoTransferStatus').textContent = '';
 }
 
+function renderEvidence(result) {
+  const e=core.evidenceSummary(result);
+  const fmt=n=>n==null?'未提供':Number(n).toLocaleString();
+  const heading=e.exploratory?'表达探索 · 不作差异检验':e.label+'　·　正值表示前一组较高';
+  const sample=e.arms.length?e.arms.map(g=>g.name+'　n = '+fmt(g.n)).join('　/　'):'共 '+fmt(e.samples)+' 个生物样本';
+  const source=(e.synthetic?'合成教学数据 · ':'')+heading;
+  $('resultOverview').textContent=source;
+  const summaries=[
+    [sample,e.exploratory?'表达矩阵':'比较中的生物样本'],
+    [fmt(e.included)+' → '+fmt(e.samples),'纳入的 run → 全表生物样本'],
+    [fmt(e.observed)+' / '+fmt(e.total),'全表插补前观测 / 矩阵单元'],
+    [fmt(e.imputed)+' / '+fmt(e.missing),'已插补 / 原缺失单元'],
+    [fmt(e.features),'全表输入特征'],
+    [e.exploratory?'—':fmt(e.tested),e.exploratory?'未作检验':'当前比较有效检验']
+  ];
+  const slot=$('resultMetrics');slot.replaceChildren();
+  for(const [v,label] of summaries){
+    const card=document.createElement('div'),num=document.createElement('strong'),caption=document.createElement('span');
+    num.textContent=v;caption.textContent=label;card.append(num,caption);slot.append(card);
+  }
+  const trace=$('evidence-detail');trace.replaceChildren();
+  const notes=[
+    e.exploratory?'仅探索输入矩阵。':(e.all?'全部组共同拟合':'两组拟合')+'，建模样本数 '+fmt(e.testing)+'。比较两侧的 n 按分组计数，单个特征实际参与检验的样本数还受缺失与筛选影响。',
+    '排除 '+fmt(e.excluded)+' 个 run。技术重复已按同一生物样本汇总。全表计数覆盖所有保留样本和特征，零计数与空缺分开。',
+    '插补方式 '+e.method+'，'+e.purpose+'。仍缺失 '+fmt(e.remaining)+' 个单元。插补不增加观测数。',
+    e.excludedFeatures.length?'未进入有效检验的行按原因统计　'+e.excludedFeatures.map(([k,n])=>k+' × '+fmt(n)).join('　'):'',
+    e.inconsistent?'原始观测与插补标志或审计计数不符。请在结果包核对，当前不展示插补数。':'',
+    result.audit?.inputSHA256?'输入文件 SHA-256　'+result.audit.inputSHA256:''
+  ].filter(Boolean);
+  for(const text of notes){const p=document.createElement('p');p.textContent=text;trace.append(p)}
+  $('evidence-callout').textContent=e.inconsistent?notes.find(x=>x.startsWith('原始观测')):e.purpose+' · 计数以技术重复汇总后的矩阵为准。';
+  $('analysis-note').onclick=async()=>{
+    const summary=[source,...summaries.map(([v,k])=>k+'　'+v),...notes,'ExperiAnalysis '+(result.versions?.ExperiAnalysis||'')].join('\n');
+    const title='分析记录 · '+e.label;
+    if(/\/analysis\/app\/(?:index\.html)?$/.test(location.pathname)&&location.protocol!=='file:'){
+      try{if(!globalThis.ExperiRecord)await new Promise(resolve=>{const script=document.createElement('script');script.src='../../assets/research-record.js';script.onload=script.onerror=resolve;document.head.append(script)})}catch{}
+    }
+    if(globalThis.ExperiRecord){globalThis.ExperiRecord.capture({tool:'ExperiAnalysis',title,context:summary,source:'analysis/app/index.html'});return}
+    const date=new Date();
+    const record={id:crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),tool:'ExperiAnalysis',title:title.slice(0,220),date:new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,10),context:summary.slice(0,24000),source:'analysis/app/index.html'};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'ExperiNote-1',records:[record]})],{type:'application/json'}));
+    a.download='ExperiAnalysis-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+}
+
 function renderResults() {
   const result = state.results;
   renderOmnibus(result);
@@ -1844,14 +1889,8 @@ function renderResults() {
       return [label,tested,up,down];
     }));
   }
-  const tested = result?.audit?.testedFeatures ?? 0;
-  $('resultOverview').textContent = `${result.sampleIds.length} 个生物样本 · ${result.featureIds.length.toLocaleString()} 个特征${result.mode === 'expression' ? ' · 仅表达探索' : ` · ${tested.toLocaleString()} 个有效检验`}。技术重复已按样本汇总，原始观测与插补标记随结果包保留。`;
+  renderEvidence(result);
   $('methodSummary').textContent = methodSummary();
-  $('resultMetrics').replaceChildren();
-  for (const [value,label] of [[result.sampleIds.length,'生物样本'],[result.featureIds.length,'输入特征'],[tested,result.mode === 'expression' ? '未进行差异检验' : '有效检验']]) {
-    const card=document.createElement('div'); const strong=document.createElement('strong'); strong.textContent=result.mode==='expression' && label==='未进行差异检验' ? '—' : Number(value).toLocaleString();
-    const caption=document.createElement('span'); caption.textContent=label; card.append(strong,caption); $('resultMetrics').append(card);
-  }
   syncNavigation();
   renderResultWarnings();
   renderQcTable();

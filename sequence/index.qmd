@@ -1,7 +1,7 @@
 ---
 title: "ExperiSequence"
-subtitle: "序列与实验资料库"
-description: "检索引物、crRNA、质粒与测序记录，追溯文献出处、样品和本地文件。"
+subtitle: "序列资料、图谱与项目管理"
+description: "整理序列、版本和关联文件，浏览图谱、区间与标注，保留序列出处。"
 body-classes: "library-home sequence-home"
 toc: false
 format:
@@ -9,7 +9,16 @@ format:
     css: ../assets/sequence/desk.css
 ---
 
-[打开序列工作台](map.qmd){.btn .btn-primary}　[线虫参考序列](map.html?panel=reference)　[构建关联](map.html?panel=construct)
+~~~{=html}
+<div class="et-module-intro" style="--etch:#175f5d">
+  <div class="et-module-copy"><strong>一份项目，串起相关序列</strong><p>把原始序列、图谱和相关记录归在一起。在图谱和序列之间切换，核对文件来源、标注与版本差异。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=sequence">整理项目 →</a><a href="../assets/lab/index.html?space=sequence&amp;panel=links">项目关系图</a><a href="../sequence/map.html">图谱工作台</a><a href="../sequence/map.html?panel=construct">构建关联</a></div>
+  </div>
+  <img src="../assets/lab/art/sequence.svg" width="720" height="340" alt="环形图谱和两个版本的线性标注轨道">
+</div>
+~~~
+
+[线虫参考序列](map.html?panel=reference)
 
 ~~~{=html}
 <section class="seq-desk" aria-label="查找序列记录">

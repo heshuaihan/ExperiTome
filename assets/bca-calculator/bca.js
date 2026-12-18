@@ -273,6 +273,18 @@
     try {await navigator.clipboard.writeText(summary);el('feedback').textContent='已复制样品结果表。';}
     catch {el('fallback').value=summary;el('fallback').hidden=false;el('fallback').select();el('feedback').textContent='请复制已选中的结果表。';}
   });
+  if(window.ExperiRecord){
+    const add=document.createElement('button');
+    add.type='button';add.id='bca-note';add.textContent='加入记录';
+    el('download').after(add);
+    add.onclick=()=>{
+      if(!full||el('results').hidden)return;
+      const settings=full.split(/\r?\n\r?\n/)[0];
+      window.ExperiRecord.capture({tool:'ExperiTool',title:'BCA · 蛋白浓度与范围检查',source:'tools/bca.html',
+        context:[settings,summary,el('diagnostics').textContent].filter(Boolean).join('\n\n'),
+        assets:[{name:'BCA-562nm.tsv',text:full}]});
+    };
+  }
   el('download').addEventListener('click',() => {
     if (!full) return;
     const url = URL.createObjectURL(new Blob(['\uFEFF',full],{type:'text/tab-separated-values;charset=utf-8'}));

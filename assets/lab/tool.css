@@ -1,0 +1,24 @@
+#boxes,#size{width:auto;max-width:min(100%,22rem)}
+.tray-scroll{overflow:auto;max-width:100%;max-height:62vh;border:1px solid #c6d7d2;border-radius:.92rem;background:#eef3ee}
+#plate{display:grid;grid-template-columns:1.65rem repeat(var(--nc),minmax(3.2rem,1fr));align-items:center;gap:.46rem;padding:1rem 1.4rem 1.4rem .74rem;width:100%;min-width:max-content}
+#plate>span{text-align:center;font-weight:650;color:var(--dim);font-size:.86rem}
+#plate button{width:100%;height:clamp(2.8rem,4.3vw,4.4rem);min-height:0;border:1px solid #cad9d1;background:#fcfffe;font-size:.82rem;padding:.15rem;color:#61736b;border-radius:.63rem;min-width:3.2rem;position:relative}
+#plate:not(.box) button:before{content:'';position:absolute;left:50%;top:50%;height:78%;max-width:96%;transform:translate(-50%,-50%);aspect-ratio:1;border:1px solid #dfe8e2;border-radius:50%;background:#f2f7f3}
+#plate button.filled{background:color-mix(in srgb,var(--group) 8%,white);color:#122d29;border-color:color-mix(in srgb,var(--group) 42%,white)}
+#plate button span{z-index:1;overflow:hidden;min-width:0;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#plate button.filled:before{background:color-mix(in srgb,var(--group) 26%,white);border-color:color-mix(in srgb,var(--group) 65%,white)}
+#plate.box button.filled{border-top:4px solid var(--group);background:color-mix(in srgb,var(--group) 20%,white)}
+#plate button[aria-pressed=true],#plate button:hover{outline:2.5px solid var(--ink);outline-offset:1px}
+#plate button[aria-pressed=true]{box-shadow:0 .25rem .5rem #23453325}
+#plate.compact{gap:.34rem}#plate.compact button{height:2.9rem;font-size:.74rem}
+.legend span{display:flex;align-items:center;gap:.37rem;padding-right:.6rem;font-size:.85rem;color:var(--dim);overflow-wrap:anywhere}
+.legend i{width:.8rem;height:.8rem;border-radius:50%;border:1px solid #0001;flex:none;background:#e4eee9}
+#slot-detail h2{overflow-wrap:anywhere}
+#slot-detail textarea{min-height:3.5rem}
+.timer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.92rem;align-items:start}
+.timer-grid output{font-size:clamp(2.1rem,4vw,3.7rem);font-weight:620;line-height:1.25;letter-spacing:.02em;color:var(--accent)}
+.timer-grid progress{width:100%;height:.7rem}
+.clock.done{background:#fff3d7;border-color:#d1a34f}
+#matched .scroll{max-height:55vh}
+#preview .scroll{max-height:15rem}
+@media(max-width:850px){#plate{padding:.82rem;gap:.36rem;grid-template-columns:1.2rem repeat(var(--nc),minmax(2.85rem,1fr))}#plate button{min-width:2.85rem;height:2.9rem;font-size:.75rem}#size{width:100%}#slot-detail .fields{grid-template-columns:1fr 1fr}}

@@ -1,0 +1,45 @@
+<svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="8.37988" y="2" width="23.2409" height="20" fill="url(#paint0_linear_938_24838)"/>
+<mask id="stroke0_938_24838" maskUnits="userSpaceOnUse" x="8.37988" y="0" width="24" height="24" fill="black">
+<rect fill="white" x="8.37988" width="24" height="24"/>
+<path d="M8.37988 2H31.6208V22H8.37988V2Z"/>
+</mask>
+<path d="M8.37988 2V4H31.6208V2V0H8.37988V2ZM31.6208 22V20H8.37988V22V24H31.6208V22Z" fill="#BF728E" mask="url(#stroke0_938_24838)"/>
+<mask id="mask0_938_24838" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="24">
+<rect x="-1.90735e-06" width="10" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask0_938_24838)">
+<path d="M8 22L2 16L2 8L8 2L11 2L11 22L8 22Z" fill="url(#paint1_linear_938_24838)"/>
+<mask id="stroke1_938_24838" maskUnits="userSpaceOnUse" x="-1.74846e-07" y="-9.61651e-07" width="13" height="24" fill="black">
+<rect fill="white" x="-1.74846e-07" y="-9.61651e-07" width="13" height="24"/>
+<path d="M8 22L2 16L2 8L8 2L11 2L11 22L8 22Z"/>
+</mask>
+<path d="M2 16L8 22L11 22L11 2L8 2L2 8L2 16Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#BF728E" mask="url(#stroke1_938_24838)"/>
+</g>
+<mask id="mask1_938_24838" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="30" y="0" width="10" height="24">
+<rect x="30.1553" width="9.84446" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask1_938_24838)">
+<path d="M32 22L38 16L38 8L32 2L29 2L29 22L32 22Z" fill="url(#paint2_linear_938_24838)"/>
+<mask id="stroke2_938_24838" maskUnits="userSpaceOnUse" x="27" y="-7.76718e-07" width="13" height="24" fill="black">
+<rect fill="white" x="27" y="-7.76718e-07" width="13" height="24"/>
+<path d="M32 22L38 16L38 8L32 2L29 2L29 22L32 22Z"/>
+</mask>
+<path d="M38 16L32 22L29 22L29 2L32 2L38 8L38 16Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#BF728E" mask="url(#stroke2_938_24838)"/>
+</g>
+<path d="M11.2479 12.8418V11.3945H14.9862V14.8164C14.6229 15.168 14.0956 15.4785 13.4042 15.748C12.7167 16.0137 12.0194 16.1465 11.3124 16.1465C10.4139 16.1465 9.63071 15.959 8.96275 15.584C8.29478 15.2051 7.79282 14.666 7.45689 13.9668C7.12095 13.2637 6.95298 12.5 6.95298 11.6758C6.95298 10.7812 7.14048 9.98633 7.51548 9.29102C7.89048 8.5957 8.43931 8.0625 9.16196 7.69141C9.71275 7.40625 10.3983 7.26367 11.2186 7.26367C12.285 7.26367 13.117 7.48828 13.7147 7.9375C14.3163 8.38281 14.703 9 14.8749 9.78906L13.1522 10.1113C13.0311 9.68945 12.8026 9.35742 12.4667 9.11523C12.1346 8.86914 11.7186 8.74609 11.2186 8.74609C10.4608 8.74609 9.85728 8.98633 9.40806 9.4668C8.96275 9.94727 8.74009 10.6602 8.74009 11.6055C8.74009 12.625 8.96665 13.3906 9.41978 13.9023C9.8729 14.4102 10.4667 14.6641 11.201 14.6641C11.5643 14.6641 11.9276 14.5938 12.2909 14.4531C12.6581 14.3086 12.9725 14.1348 13.2342 13.9316V12.8418H11.2479ZM16.5682 16V7.41016H19.1639L20.7225 13.2695L22.2635 7.41016H24.8651V16H23.2538V9.23828L21.5487 16H19.8788L18.1795 9.23828V16H16.5682ZM26.5877 16V7.41016H29.3709C30.4256 7.41016 31.1131 7.45312 31.4334 7.53906C31.9256 7.66797 32.3377 7.94922 32.6698 8.38281C33.0018 8.8125 33.1678 9.36914 33.1678 10.0527C33.1678 10.5801 33.0721 11.0234 32.8807 11.3828C32.6893 11.7422 32.4452 12.0254 32.1483 12.2324C31.8553 12.4355 31.5565 12.5703 31.2518 12.6367C30.8377 12.7188 30.2381 12.7598 29.453 12.7598H28.3221V16H26.5877ZM28.3221 8.86328V11.3008H29.2713C29.9549 11.3008 30.412 11.2559 30.6424 11.166C30.8729 11.0762 31.0526 10.9355 31.1815 10.7441C31.3143 10.5527 31.3807 10.3301 31.3807 10.0762C31.3807 9.76367 31.2889 9.50586 31.1053 9.30273C30.9217 9.09961 30.6893 8.97266 30.4081 8.92188C30.201 8.88281 29.785 8.86328 29.16 8.86328H28.3221Z" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_938_24838" x1="16.1269" y1="2" x2="16.1269" y2="22" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2757D8"/>
+<stop offset="1" stop-color="#BF728E"/>
+</linearGradient>
+<linearGradient id="paint1_linear_938_24838" x1="5" y1="2" x2="5" y2="22" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2757D8"/>
+<stop offset="1" stop-color="#BF728E"/>
+</linearGradient>
+<linearGradient id="paint2_linear_938_24838" x1="35" y1="2" x2="35" y2="22" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2757D8"/>
+<stop offset="1" stop-color="#BF728E"/>
+</linearGradient>
+</defs>
+</svg>

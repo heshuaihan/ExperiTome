@@ -77,3 +77,93 @@
   .viz-filters output { padding:0; }
   .viz-workspace #title-block-header .title { overflow-wrap:anywhere; }
 }
+/* The drawings themselves are also the selection controls. */
+#parts-demo {
+  margin-block:1rem 1.3rem;
+  padding:clamp(.75rem,2vw,1.35rem);
+  color:#1b433c;
+  background:#eff5f2;
+  border:1px solid #c8dcd4;
+  border-radius:1.1rem;
+}
+.parts-choices { display:flex; flex-wrap:wrap; gap:.3rem; margin:0 0 1rem; }
+.parts-choices button,.parts-strip button {
+  font:inherit;
+  font-size:.93rem;
+  line-height:1.4;
+  color:#254c45;
+  background:transparent;
+  border-radius:.48rem;
+  padding:.5rem .85rem;
+  border:1px solid transparent;
+  min-height:2.65rem;
+  transition:background-color .15s, border-color .15s;
+}
+.parts-choices button[aria-pressed=true] { color:white; background:#18574e; }
+.parts-choices button:hover,.parts-strip button:hover { border-color:#639a87; }
+.parts-layout { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(14.5rem,1fr); gap:.9rem; }
+.parts-paper,.parts-credit { padding:clamp(.85rem,2vw,1.4rem); border-radius:.8rem; }
+.parts-paper {
+  background-color:white;
+  background-image:radial-gradient(#e1ebe7 .7px,transparent .8px);
+  background-size:15px 15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:1.3rem;
+}
+#parts-demo .parts-paper h3 { text-align:center; font-size:clamp(1.06rem,2.1vw,1.36rem); margin:0; color:#183e36; }
+.parts-strip { display:flex; gap:clamp(.5rem,2vw,1.5rem); justify-content:center; }
+.parts-strip button {
+  display:grid; justify-items:center; gap:.6rem; position:relative;
+  flex:1; min-width:0; max-width:11rem; padding:.9rem .25rem;
+  font-size:.93rem; font-weight:550;
+}
+.parts-strip button[aria-pressed=true] {
+  background:#f2f9f4;
+  color:#15473a;
+  border-color:#327660;
+  box-shadow:0 1px 0 #327660;
+}
+.parts-strip button img { display:block; width:100%; max-width:8rem; aspect-ratio:1; }
+.parts-sequence button + button::before {
+  content:'→'; position:absolute; left:clamp(-1.5rem,-2vw,-.5rem); width:clamp(.5rem,2vw,1.5rem);
+  text-align:center; top:39%; color:#337765; font-weight:600;
+}
+.parts-credit { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; background:#fcf9ef; }
+.parts-credit>span { font-size:.83rem; color:#805023; letter-spacing:.06em; }
+#parts-demo h4 { font-size:1.37rem; margin:.4rem 0; color:#2f3e34; }
+.parts-credit p { color:#4c574e; font-size:.9rem; margin:0 0 1.1rem; }
+#parts-source { font-size:.85rem; display:inline-block; padding:.7rem 0 .2rem; }
+#parts-demo .parts-help { font-size:.83rem; color:#48665d; margin:.9rem 0 0; }
+#viz-clear { border:1px solid #96aba3; border-radius:.35rem; min-height:2.5rem; background:white; color:#245146; padding:.3rem .6rem; font-size:.86rem; }
+@media(max-width:800px) {
+  .parts-layout { grid-template-columns:minmax(0,1fr); }
+  .parts-credit { display:block; }
+  #parts-source { margin-inline:.6rem; }
+}
+@media(max-width:500px) {
+  .parts-choices button { padding:.3rem .57rem; font-size:.86rem; }
+  .parts-paper { padding-inline:.35rem; gap:1rem; }
+  .parts-strip button { font-size:.8rem; padding:.6rem .12rem; }
+  .parts-sequence button + button::before { font-size:.75rem; transform:translateX(-2px); }
+  #parts-source { margin-inline:0; display:block; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .parts-choices button,.parts-strip button { transition:none; }
+}
+/* Local SVGs keep the landing page light. Load the full catalogue on demand. */
+.viz-workspace .ev-feature {display:grid;grid-template-columns:minmax(285px,.9fr) minmax(0,1.35fr);gap:20px;align-items:center;border:1px solid #d2e4e6;background:linear-gradient(120deg,#eff9f6,#f0f6fc 70%,#fef5ec);padding:clamp(16px,2.3vw,28px);border-radius:16px;margin:1.25rem 0}
+.viz-workspace .ev-feature #ev-feature-title {padding:0;border:0;margin:0;font:700 clamp(21px,2.1vw,28px)/1.35 system-ui,sans-serif;color:#123c41}
+.viz-workspace .ev-feature p {font-size:14px;margin:7px 0 12px;color:#426068;line-height:1.65}
+.ev-feature .ev-quick {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.ev-feature .ev-quick a,.ev-feature .ev-studies a {color:#0e625f;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none}
+.ev-feature .ev-quick a:first-child {border-radius:8px;padding:8px 13px;background:#116960;color:white}
+.ev-feature .ev-quick a:hover {text-decoration:underline;text-underline-offset:.24em}
+.ev-feature .ev-studies {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ev-feature .ev-studies a {display:grid;place-items:center;border:1px solid #dde7ea;background:#fffc;padding:6px 2px 8px;gap:5px;border-radius:11px;font-size:13px;color:#244450}
+.ev-feature .ev-studies a:hover,.ev-feature .ev-studies a:focus-visible {border-color:#81b2ae;background:#fff}
+.ev-feature .ev-studies img {width:92%;max-width:90px;aspect-ratio:1;height:auto;object-fit:contain}
+@media (prefers-reduced-motion:no-preference){.ev-feature .ev-studies img {transition:transform .2s ease}.ev-feature .ev-studies a:hover img {transform:translateY(-3px) scale(1.05)}}
+@media(max-width:1150px){.viz-workspace .ev-feature{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:550px){.ev-feature .ev-studies{grid-template-columns:repeat(3,minmax(0,1fr))}.ev-feature .ev-studies img{width:58px}.ev-feature .ev-quick{gap:8px 12px}.ev-feature .ev-quick a{font-size:13px}}

@@ -14,20 +14,32 @@ format:
   <p id="gel-status" aria-live="polite" role="status">选择 PNG 或 JPEG。原图和标注在当前浏览器内处理。</p>
   <div id="gel-work" hidden>
     <div class="gel-layout">
-      <div><canvas id="gel-canvas" aria-label="胶图与泳道编号，点击泳道中心可添加标注"></canvas><p>点击胶图中的泳道中心添加标注，或直接填写横向位置。</p></div>
+      <div><canvas id="gel-canvas" aria-label="胶图与泳道编号，点击泳道中心可添加标注"></canvas><p id="gel-prompt" role="status">点击胶图中的泳道中心可添加标注，也可以修改横向位置。</p>
+        <details id="gel-bulk">
+          <summary>批量标注等间距泳道</summary>
+          <div class="gel-actions"><button id="gel-pick">在原图点首末两条泳道</button></div>
+          <div class="gel-bounds">
+            <label>首条中心 %<input id="gel-first" type="number" min="0" max="100" step=".1" value="10"></label>
+            <label>末条中心 %<input id="gel-last" type="number" min="0" max="100" step=".1" value="90"></label>
+            <label>泳道数<input id="gel-count" type="number" min="2" max="96" step="1" value="5"></label>
+          </div>
+          <label>从左到右的名称（每行一个，可留空）<textarea id="gel-names" rows="3" maxlength="8000" placeholder="可以从表格粘贴一列"></textarea></label>
+          <p id="gel-summary" role="status"></p>
+          <div class="gel-actions"><button id="gel-apply" type="button">等距放置</button></div>
+        </details></div>
       <section aria-label="泳道资料"><h2>泳道资料</h2>
         <label>已标泳道<select id="gel-lanes"></select></label>
         <label>样品或 Marker 名称<input type="text" id="gel-label" maxlength="80"></label>
         <label>泳道类型<select id="gel-kind"><option>样品</option><option>Marker</option><option>对照</option></select></label>
         <label>横向位置（原图宽度 %）<input id="gel-x" type="number" step="0.1" min="0" max="100"></label>
-        <div class="gel-actions"><button type="button" id="gel-add">添加泳道</button><button type="button" id="gel-remove">移除选中泳道</button></div>
+        <div class="gel-actions"><button type="button" id="gel-add">添加泳道</button><button type="button" id="gel-remove">移除选中泳道</button><button id="gel-undo" disabled type="button">撤销增删</button></div>
         <a href="../tools/markers.html">查 Marker 型号与条带</a>
       </section>
     </div>
-    <div class="gel-actions"><button id="gel-png">导出标注 PNG</button><button id="gel-json">保存标注 JSON</button><label class="gel-pick">恢复标注<input type="file" id="gel-open" accept=".json,application/json"></label></div>
+    <div class="gel-actions"><button id="gel-note" hidden>加入记录</button><button id="gel-png">导出标注 PNG</button><button id="gel-json">保存标注 JSON</button><label class="gel-pick">恢复标注<input type="file" id="gel-open" accept=".json,application/json"></label></div>
   </div>
 </section>
 <script defer src="../assets/experiimage/gel.js"></script>
 ~~~
 
-泳道从左到右编号。PNG 包含编号和样品图例，JSON 保存坐标及原图指纹。再次编辑时先打开同一原图，再恢复 JSON。
+泳道从左到右编号。PNG 包含编号和样品图例，JSON 保存坐标及原图指纹。再次编辑时用相同原图和 JSON 恢复。若从笔记重开，选择原图后会自动核对。等间距布置仅生成可修改的参考位置，请逐项检查。

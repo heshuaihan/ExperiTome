@@ -1,27 +1,37 @@
 ---
 title: "ExperiTool"
-subtitle: "实验小工具"
-description: "在实验台边计算配液、稀释与分装用量，按货号核对 DNA 或蛋白 Marker 条带。"
+subtitle: "实验工具箱"
+description: "样品清单、孔板与冻存盒、标签、多组计时、常用计算和实验资料查询。"
 body-classes: "library-home tool-home"
 toc: false
 ---
 
-## 实验资料库
+~~~{=html}
+<div class="et-module-intro" style="--etch:#95621c">
+  <div class="et-module-copy"><strong>实验台边的常用工具</strong><p>给样品排位置、印标签，给几项工作分别计时。计算用量、核对图卡和添加标尺，也可以从这里开始。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=tool">管理样品与孔位 →</a><a href="../assets/lab/index.html?space=tool&amp;panel=timer">多组计时</a><a href="../tools/calculators.html">计算与换算</a><a href="../tools/imaging.html">显微标尺</a><a href="../tools/markers.html">图卡</a></div>
+  </div>
+  <img src="../assets/lab/art/tool.svg" width="720" height="340" alt="标出样品位置的孔板、标签和计时器">
+</div>
+~~~
 
-[ExperiSequence](../sequence/index.qmd) 可跨库检索引物、质粒、crRNA 和测序结果。
-
-[打开随手记](../assets/notebook/index.html)　拍瓶签、记货号、保存语音。默认在本机加密保存，可导出加密备份。维护者可连接私人收件箱。
+## 样品、文件与时间
 
 ::: {.route-grid}
 ::: {.route-card}
-### [引物与序列库](sequences.qmd)
+### 从孔位到文件
 
-粘贴基因名和已有序列，查找以往的引物记录。也可以按编号、来源或类型检索。
+把一批文件名或测量表列名与库存逐项核对。检查重复、遗漏与多重匹配，为确认的样品导出设计表，或将匹配的数值列直接送到数据分析。
+
+[核对一张测量表](../assets/lab/index.html?space=tool&panel=check)
 :::
-::: {.route-card}
-### [质粒库](plasmids.qmd)
 
-按名称、编号和保存位置找质粒，可为每条记录保存来源、备注和原始序列。
+::: {.route-card}
+### 多件事分别计时
+
+分别命名计时器，逐个开始、暂停或复位，也可一起控制。重新打开项目时保留上次保存的剩余时长，计时保持暂停。
+
+[打开计时器](../assets/lab/index.html?space=tool&panel=timer)
 :::
 :::
 
@@ -77,4 +87,23 @@ toc: false
 
 [打开 Marker 图卡库](markers.qmd) · [实验路线与方法](../protocols/index.qmd) · [试剂与货号](../materials/index.qmd)
 
-此前从 Tools 书签访问组学资源的读者，可直接打开 [ExperiAtlas 公开数据与论文比对](../data/index.qmd)。
+此前从 Tools 书签访问组学资源的读者，可直接打开 [ExperiAtlas 科研数据资源库](../data/index.qmd)。
+
+## 关联资料库
+
+[ExperiSequence](../sequence/index.qmd) 可跨库检索引物、质粒、crRNA 和测序结果。
+
+[打开随手记](../assets/notebook/index.html)　拍瓶签、记货号、保存语音。默认在本机加密保存，可导出加密备份。维护者可连接私人收件箱。
+
+::: {.route-grid}
+::: {.route-card}
+### [引物与序列库](sequences.qmd)
+
+粘贴基因名和已有序列，查找以往的引物记录。也可以按编号、来源或类型检索。
+:::
+::: {.route-card}
+### [质粒库](plasmids.qmd)
+
+按名称、编号和保存位置找质粒，可为每条记录保存来源、备注和原始序列。
+:::
+:::

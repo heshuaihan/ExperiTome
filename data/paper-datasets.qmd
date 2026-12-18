@@ -14,7 +14,7 @@ format:
 
 | 研究与入口 | 组织与测量 | 可查范围 |
 |---|---|---|
-| [Li 等，eLife 2020 · 查 *cdka-1*](paper-reader.html#paper=li-2020-oxygen&gene=WBGene00011955) | 线虫氧感神经元与全虫，成虫 D1、D7，7% 或 21% O₂ | 20,160 个基因，8 个条件的 mean CPM，4 组日龄比较的 logFC、P、FDR |
+| [Li 等，eLife 2020 · 查 *atn-1*](paper-reader.html#paper=li-2020-oxygen&gene=WBGene00000228) | 线虫氧感神经元与全虫，成虫 D1、D7，7% 或 21% O₂ | 20,160 个基因，8 个条件的 mean CPM，4 组日龄比较的 logFC、P、FDR |
 | [Adler 等，Frontiers in Aging Neuroscience 2020 · 查 *Syt1*](paper-reader.html#paper=adler-2020-hippocampus&gene=Syt1) | 雄性小鼠海马，9–10 周和 44–52 周，各 12 个昼夜时间点 | 年轻组 1,426 条、中年组 1,416 条蛋白组记录，原表平均 log10 LFQ 强度 |
 | [Tsumagari 等，Scientific Reports 2023](#mouse-age) | 雄性小鼠海马，TMT 蛋白组，24 月龄对 3 月龄，每组 6 只 | 6,910 条蛋白记录，作者报告的 log₂FC、Welch 检验 q 值和工作表行号 |
 
@@ -25,23 +25,23 @@ Li 等使用带有 *npr-1(ad609)* 的 KL123 品系，用 *Pgcy-37*::GFP 标记�
 ```{=html}
 <section class="paper-preview" aria-labelledby="paper-title">
   <header class="paper-head"><span>ExperiAtlas · 论文数据</span><cite>eLife / 2020</cite></header>
-  <h3 id="paper-title"><i>cdka-1</i> 在线虫成年期的 RNA 表达</h3>
+  <h3 id="paper-title"><i>atn-1</i> 在线虫成年期的 RNA 表达</h3>
   <div class="paper-controls" hidden><fieldset><legend>培养氧浓度</legend><label><input type="radio" name="oxygen" value="21" checked>21% O₂</label><label><input type="radio" name="oxygen" value="7">7% O₂</label></fieldset></div>
   <div class="paper-graph" aria-live="polite"></div>
   <table class="paper-values"><caption>原表的平均 CPM，按氧浓度和组织列出</caption><thead><tr><th>氧浓度</th><th>样本</th><th>D1</th><th>D7</th></tr></thead>
-    <tbody><tr data-oxygen="21"><td>21%</td><th scope="row">氧感受神经元</th><td>601.3802051</td><td>122.5425176</td></tr>
-    <tr data-oxygen="21"><td>21%</td><th scope="row">全虫</th><td>11.02007679</td><td>8.057261642</td></tr>
-    <tr data-oxygen="7"><td>7%</td><th scope="row">氧感受神经元</th><td>753.1945774</td><td>44.24358633</td></tr>
-    <tr data-oxygen="7"><td>7%</td><th scope="row">全虫</th><td>10.14172652</td><td>13.57906636</td></tr></tbody>
+    <tbody><tr data-oxygen="21"><td>21%</td><th scope="row">氧感受神经元</th><td>21.29708962</td><td>17.75028446</td></tr>
+    <tr data-oxygen="21"><td>21%</td><th scope="row">全虫</th><td>148.254174</td><td>32.86584363</td></tr>
+    <tr data-oxygen="7"><td>7%</td><th scope="row">氧感受神经元</th><td>17.19150166</td><td>23.62021139</td></tr>
+    <tr data-oxygen="7"><td>7%</td><th scope="row">全虫</th><td>98.80954548</td><td>34.36153292</td></tr></tbody>
   </table>
-  <footer><span>KL123 · <i>npr-1(ad609)</i> · 平均 CPM · 对数纵轴</span><a href="paper-reader.html#paper=li-2020-oxygen&amp;gene=WBGene00011955">查看原表行</a><a href="https://elifesciences.org/articles/59711#supplementary-material">Li 等，补充文件 1 ↗</a></footer>
+  <footer><span>KL123 · <i>npr-1(ad609)</i> · 平均 CPM · 对数纵轴</span><a href="paper-reader.html#paper=li-2020-oxygen&amp;gene=WBGene00000228">查看原表行</a><a href="https://elifesciences.org/articles/59711#supplementary-material">Li 等，补充文件 1 ↗</a></footer>
 </section>
 <script defer src="../assets/paper-preview.js"></script>
 ```
 
-以 *cdka-1*（`WBGene00011955`）为例，在原 CSV 第 8001 行，21% O₂ 氧感神经元的平均 CPM 从 D1 的 601.3802051 降至 D7 的 122.5425176。该条件的 D7 对 D1 模型给出 logFC −1.964566656，FDR 0.0000743。原表的均值描述组别，模型列回答日龄差异；导出时两个口径各自保留。
+以 *atn-1*（`WBGene00000228`）为例。在原 CSV 第 193 行，21% O₂ 下全虫的平均 CPM 从 D1 的 148.254174 降至 D7 的 32.86584363。同一条件下，作者的 D7 对 D1 模型给出 logFC −2.117574449，FDR 1.55E-09。读图时可切换氧浓度。组均值用来描述读数，差异检验以原表模型为准。
 
-[核对 *cdka-1* 的八组读数](paper-reader.html#paper=li-2020-oxygen&gene=WBGene00011955){.btn .btn-primary} · [查看两个小鼠同源候选](orthology-example.qmd)
+[核对 *atn-1* 的八组读数](paper-reader.html#paper=li-2020-oxygen&gene=WBGene00000228){.btn .btn-primary} · [查看两个小鼠同源候选](orthology-example.qmd)
 
 ## 小鼠 · 海马蛋白的昼夜变化
 

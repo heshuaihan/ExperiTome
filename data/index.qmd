@@ -1,9 +1,24 @@
 ---
 title: "ExperiAtlas"
 body-classes: "atlas-home"
-subtitle: "整表比对、论文数据与跨物种映射"
-description: "导入组学差异表，与多个公开研究比较效应方向、覆盖率与来源行。"
+subtitle: "数据库、公开研究与本地数据集"
+description: "浏览生命科学数据资源，跨表检索个人数据集，回查公开研究和跨物种映射。"
 ---
+
+~~~{=html}
+<div class="et-module-intro" style="--etch:#265f93">
+  <div class="et-module-copy"><strong>把不同来源的数据放在一起看</strong><p>按主题与物种找数据库，查公开研究，也可以导入自己的多张表。沿同一标识回查原始行，核对跨物种对应关系。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=atlas">浏览数据库与本地表 →</a><a href="../atlas/index.html">跨物种映射</a><a href="../data/study-compare.html">研究对照</a><a href="../data/paper-datasets.html">参考数据</a></div>
+  </div>
+  <img src="../assets/lab/art/atlas.svg" width="720" height="340" alt="数据资源索引、物种标签和跨表检索的命中行">
+</div>
+~~~
+
+## 在数据库和自己的表格中交叉检索
+
+[浏览 30 个数据库入口](../assets/lab/index.html?space=atlas)，也可以把站内 WikiPathways 图谱目录载入多表检索，按编号或关键词查图，再回到对应的通路。导入自己的表格时，保留每份表的来源、物种和编号类型。
+
+[查看集合重叠](../assets/lab/index.html?space=atlas&view=overlap)。选择两到十二张表，查看共有、特有与重复的编号。点选矩阵中的格子可查看成员，再沿着行号回到各表。也可以把矩阵放入论文图版。
 
 ## 我的结果在哪些研究中也能看到？
 
@@ -17,7 +32,7 @@ description: "导入组学差异表，与多个公开研究比较效应方向、
 
 在 WormBase、UniProt 与 Ensembl 等资源中查询线虫、小鼠和人的基因或蛋白。输入一个标识或一份列表，查看对应的同源候选、基础注释和来源记录。
 
-[打开映射工作台](../atlas/index.html){.btn .btn-primary}　[跟着实例查 *cdka-1* 的两个小鼠候选](orthology-example.qmd)
+[打开映射工作台](../atlas/index.html){.btn .btn-primary}　[跟着实例查 *atn-1* 的两个小鼠候选](orthology-example.qmd)
 
 1. 选择来源和目标物种。可用 *snpn-1*、`WBGene00015327` 或 `O44445` 尝试查询；也支持CSV／TSV和Protein Group。
 2. 在结果中点击条目，查看“原始蛋白／组 → 来源基因 → 同源基因 → 关联蛋白”及所有候选；名称、历史别名和稳定ID分别标注。

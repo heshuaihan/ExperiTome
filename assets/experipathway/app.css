@@ -9,3 +9,24 @@ main{max-width:1440px;margin:auto;padding:clamp(1rem,2.4vw,2.2rem)}.intro,.ribbo
 @media(max-width:740px){.map-filters{grid-template-columns:1fr 1fr}.map-keywords{grid-column:1/-1}.picker>div:first-child{grid-column:auto}.picker>div,.library,.map-filters label{min-width:0}.library{padding:.8rem}.picker label{font-size:.8rem}}
 .map-filters.offline-library{grid-template-columns:minmax(8rem,1fr) minmax(12rem,3fr)}
 @media(max-width:740px){.map-filters.offline-library{grid-template-columns:1fr}.map-filters.offline-library .map-keywords{grid-column:auto}}
+
+.coverage{border:1px solid #c3d9cb;border-radius:14px;padding:15px 17px;margin:1rem 0;background:#f3f8f5}
+.coverage-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.coverage-top h2{margin:0;font-size:1.08rem;color:#184e43}
+.coverage-top button{margin-left:auto;font-size:.84rem;padding:.3rem .65rem}
+#coverage-status{font-size:.88rem;color:#435e55}
+#coverage-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;max-height:22rem;overflow:auto}
+#coverage-list:empty{display:none}
+#coverage-list:not(:empty){margin-top:.65rem}
+#coverage-list button{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.24rem;justify-content:start;text-align:left;background:white;border:1px solid #d0ded6;border-radius:.6rem;color:#21443e;padding:.66rem .8rem;line-height:1.4;white-space:normal}
+#coverage-list button[aria-pressed=true]{color:white;background:#184e43;border-color:#184e43}
+#coverage-list button:hover{border-color:#377263}
+#coverage-list button strong{font-size:.97rem;overflow-wrap:anywhere}
+#coverage-list button :is(small,span){font-size:.8rem;font-weight:450}
+#coverage-list button span{margin-top:auto}
+#active-reading:not([hidden]){display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:.65rem 0;padding:.6rem .9rem;background:#edf4ef;border-left:3px solid #366c5e;font-size:.9rem;font-variant-numeric:tabular-nums}
+#active-reading strong{color:#104d44}
+#active-reading span{overflow-wrap:anywhere}
+#save-reading{margin-left:auto;font-size:.86rem}
+@media(max-width:950px){#coverage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.coverage{padding:.75rem}#coverage-list{display:flex;scroll-snap-type:x proximity}#coverage-list button{flex:0 0 min(77%,16rem);scroll-snap-align:start}#active-reading span{flex:1 0 100%}}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ExperiTome · 科研工具</title>
+<link rel="icon" href="../experitome-mark.svg">
+<link rel="stylesheet" href="work.css">
+<script defer src="catalog.js"></script>
+<script defer src="core.js"></script>
+<script defer src="../research-record.js"></script>
+<script defer src="../project-return.js"></script>
+<script defer src="shell.js"></script>
+</head><body>
+<a class="skip" href="#main">到主要内容</a>
+<header class="mast">
+ <div class="mast-inner">
+ <a class="brand" id="brand" href="../../index.html"><img src="../experitome-mark.svg" width="33" height="33" alt="">ExperiTome</a>
+ <span class="sep"></span>
+ <details class="jump" id="jump"><summary><img id="logo" width="27" height="27" alt=""><span id="brand-label">选择工作区</span></summary><nav id="jump-list" aria-label="八个工作区"></nav></details>
+ <nav id="related" aria-label="同一板块"></nav>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+ <div class="main-head">
+  <div><h1 id="title">打开工作区</h1><div id="intro"></div></div>
+  <div class="row actions" inert>
+   <button id="example">载入示例</button><button id="blank" class="soft">新建</button>
+   <button id="load">打开项目</button><input type="file" id="project-file" accept="application/json,.json" hidden>
+   <button id="save">保存项目</button><button id="record" class="primary">加入记录</button>
+  </div>
+ </div>
+ <noscript>请启用 JavaScript 使用本地工作区。</noscript>
+ <div id="state-line"><span id="origin">准备中</span><span id="status" role="status" aria-live="polite"></span></div>
+ <div id="workspace" aria-busy="true"></div>
+ <div id="printout"></div>
+ <footer><span>数据只在本机处理。关闭或切换前请保存项目，导出文件未经加密。</span><a id="back" href="../../index.html">返回工具目录</a></footer>
+</main>
+<dialog id="confirm"><form method="dialog"><h2 id="confirm-title">更换项目</h2><p id="question"></p><div class="row end"><button value="cancel" autofocus>取消</button><button id="confirm-yes" value="yes" class="primary">继续</button></div></form></dialog>
+<dialog id="editor"><button id="dialog-close" aria-label="关闭窗口" class="round">×</button><div id="dialog-body"></div></dialog>
+</body></html>

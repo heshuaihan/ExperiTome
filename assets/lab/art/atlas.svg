@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="subject">
+<title id="subject">数据资源索引、物种标签和跨表检索的命中行</title>
+<defs><filter id="shadow" x="-40%" y="-45%" width="185%" height="205%">
+ <feDropShadow dx="1.4" dy="3" stdDeviation="2" flood-color="#28443f" flood-opacity=".09"/>
+ <feDropShadow dx="5" dy="12" stdDeviation="10" flood-color="#19332e" flood-opacity=".14"/>
+ </filter><radialGradient id="glow" r=".68"><stop stop-color="#fffffb" offset="0"/><stop stop-color="#dfecf4" offset="1"/></radialGradient></defs>
+<rect x="0" y="0" width="720" height="340" fill="url(#glow)" rx="0" stroke="none"></rect>
+<g transform="translate(128 35) rotate(-7 174.5 133.5)">
+<rect x="0" y="0" width="349" height="267" fill="#2f647e" rx="11" stroke="none" filter="url(#shadow)"></rect>
+<rect x="24" y="-14" width="94" height="38" fill="#d89d50" rx="6" stroke="none"></rect>
+<rect x="121" y="-14" width="94" height="38" fill="#7cbab0" rx="6" stroke="none"></rect>
+<rect x="218" y="-14" width="94" height="38" fill="#7b9bc5" rx="6" stroke="none"></rect>
+<rect x="9" y="8" width="331" height="249" fill="#fffaf1" rx="10" stroke="none"></rect>
+<text x="40" y="56" fill="#123d3f" font-size="14" font-weight="650" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="1.75">DATA   INDEX</text>
+<rect x="27" y="74" width="289" height="46" fill="#f3f4ec" rx="6" stroke="none"></rect>
+<rect x="47" y="93" width="5" height="14" fill="#167b70" rx="1.4" stroke="none"></rect>
+<rect x="55" y="87" width="5" height="20" fill="#167b70" rx="1.4" stroke="none"></rect>
+<rect x="63" y="93" width="5" height="14" fill="#167b70" rx="1.4" stroke="none"></rect>
+<text x="90" y="104" fill="#123d3f" font-size="21" font-weight="600" text-anchor="start" font-family="Arial,sans-serif">Expression</text>
+<rect x="224" y="88" width="65" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="224" y="101" width="43" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="27" y="129" width="289" height="46" fill="#f3f4ec" rx="6" stroke="none"></rect>
+<rect x="47" y="148" width="5" height="14" fill="#467ab2" rx="1.4" stroke="none"></rect>
+<rect x="55" y="142" width="5" height="20" fill="#467ab2" rx="1.4" stroke="none"></rect>
+<rect x="63" y="148" width="5" height="14" fill="#467ab2" rx="1.4" stroke="none"></rect>
+<text x="90" y="159" fill="#123d3f" font-size="21" font-weight="600" text-anchor="start" font-family="Arial,sans-serif">Proteins</text>
+<rect x="224" y="143" width="65" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="224" y="156" width="43" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="27" y="184" width="289" height="46" fill="#f3f4ec" rx="6" stroke="none"></rect>
+<rect x="47" y="203" width="5" height="14" fill="#ce674d" rx="1.4" stroke="none"></rect>
+<rect x="55" y="197" width="5" height="20" fill="#ce674d" rx="1.4" stroke="none"></rect>
+<rect x="63" y="203" width="5" height="14" fill="#ce674d" rx="1.4" stroke="none"></rect>
+<text x="90" y="214" fill="#123d3f" font-size="21" font-weight="600" text-anchor="start" font-family="Arial,sans-serif">Imaging</text>
+<rect x="224" y="198" width="65" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="224" y="211" width="43" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+</g>
+<g transform="translate(429 72) rotate(7 91.5 105.0)">
+<rect x="0" y="0" width="183" height="210" fill="#fffef9" rx="10" stroke="none" filter="url(#shadow)"></rect>
+<text x="22" y="33" fill="#123d3f" font-size="14" font-weight="650" text-anchor="start" font-family="Arial,sans-serif" letter-spacing="1.75">SOURCES</text>
+<circle cx="33" cy="64" r="9" fill="#167b70" stroke="none" stroke-width="1"></circle>
+<rect x="56" y="58" width="102" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="56" y="69" width="78" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<circle cx="33" cy="107" r="9" fill="#467ab2" stroke="none" stroke-width="1"></circle>
+<rect x="56" y="101" width="88" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="56" y="112" width="66" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<circle cx="33" cy="150" r="9" fill="#ce674d" stroke="none" stroke-width="1"></circle>
+<rect x="56" y="144" width="74" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+<rect x="56" y="155" width="54" height="4" fill="#c2d2cb" rx="2" stroke="none"></rect>
+</g>
+<g transform="translate(436 205) rotate(-7)">
+<path d="M39 44L104 112" stroke="#20536a" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M51 56L60 66" stroke="#e4aa61" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="0" cy="0" r="66" fill="#ecf7f4" stroke="#123d3f" stroke-width="7"></circle>
+<circle cx="0" cy="0" r="58" fill="none" stroke="#98c1b4" stroke-width="2"></circle>
+<path d="M-35 -19v12c0 16 70 16 70 0v-12" stroke="#167b70" stroke-width="1.5" fill="#89c6b1" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="0" cy="-19" rx="35" ry="11" fill="#c9e5d9" stroke="#167b70" stroke-width="1.4"></ellipse>
+<path d="M-35 0v12c0 16 70 16 70 0v-12" stroke="#167b70" stroke-width="1.5" fill="#509f97" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="0" cy="0" rx="35" ry="11" fill="#c9e5d9" stroke="#167b70" stroke-width="1.4"></ellipse>
+<path d="M-35 19v12c0 16 70 16 70 0v-12" stroke="#167b70" stroke-width="1.5" fill="#28857a" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="0" cy="19" rx="35" ry="11" fill="#c9e5d9" stroke="#167b70" stroke-width="1.4"></ellipse>
+</g>
+</svg>

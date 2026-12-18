@@ -15,6 +15,17 @@
       mark.setAttribute('aria-hidden', 'true');
       mark.setAttribute('focusable', 'false');
       mark.setAttribute('class', 'work-mark');
+      if (image.closest('[data-space="pathway"]')) {
+        // Reuse the fork geometry. The static mark always stays visible behind the pulse.
+        for (const dy of [-30, 30]) {
+          const route = document.createElementNS(mark.namespaceURI, 'path');
+          route.setAttribute('d', 'M-39 0H-14C6 0 -6 '+dy+' 16 '+dy+'H41');
+          route.setAttribute('class', 'wm-signal');
+          route.setAttribute('pathLength', '100');
+          route.setAttribute('opacity', '0');
+          mark.append(route);
+        }
+      }
       image.replaceWith(mark);
     } catch {
       // The static mark remains available if an inline copy cannot be loaded.

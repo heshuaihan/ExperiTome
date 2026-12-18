@@ -1,0 +1,31 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="8.37988" y="2" width="7.24094" height="20" fill="#07C9D3"/>
+<mask id="stroke0_938_24869" maskUnits="userSpaceOnUse" x="8.37988" y="0" width="8" height="24" fill="black">
+<rect fill="white" x="8.37988" width="8" height="24"/>
+<path d="M8.37988 2H15.6208V22H8.37988V2Z"/>
+</mask>
+<path d="M8.37988 2V4H15.6208V2V0H8.37988V2ZM15.6208 22V20H8.37988V22V24H15.6208V22Z" fill="#0052AF" mask="url(#stroke0_938_24869)"/>
+<mask id="mask0_938_24869" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="24">
+<rect x="-1.90735e-06" width="10" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask0_938_24869)">
+<path d="M8 22L2 16L2 8L8 2L11 2L11 22L8 22Z" fill="#07C9D3"/>
+<mask id="stroke1_938_24869" maskUnits="userSpaceOnUse" x="-1.74846e-07" y="-9.61651e-07" width="13" height="24" fill="black">
+<rect fill="white" x="-1.74846e-07" y="-9.61651e-07" width="13" height="24"/>
+<path d="M8 22L2 16L2 8L8 2L11 2L11 22L8 22Z"/>
+</mask>
+<path d="M2 16L8 22L11 22L11 2L8 2L2 8L2 16Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#0052AF" mask="url(#stroke1_938_24869)"/>
+</g>
+<mask id="mask1_938_24869" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="14" y="0" width="10" height="24">
+<rect x="14.1553" width="9.84446" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask1_938_24869)">
+<path d="M16 22L22 16L22 8L16 2L13 2L13 22L16 22Z" fill="#07C9D3"/>
+<mask id="stroke2_938_24869" maskUnits="userSpaceOnUse" x="11" y="-7.76718e-07" width="13" height="24" fill="black">
+<rect fill="white" x="11" y="-7.76718e-07" width="13" height="24"/>
+<path d="M16 22L22 16L22 8L16 2L13 2L13 22L16 22Z"/>
+</mask>
+<path d="M22 16L16 22L13 22L13 2L16 2L22 8L22 16Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#0052AF" mask="url(#stroke2_938_24869)"/>
+</g>
+<path d="M6.48931 16V7.41016H8.22368V10.791H11.6221V7.41016H13.3565V16H11.6221V12.2441H8.22368V16H6.48931ZM15.9311 11.2582V9.91875H14.5811V8.99414H15.9311V7.65469H16.8311V8.99414H18.1846V9.91875H16.8311V11.2582H15.9311Z" fill="white"/>
+</svg>

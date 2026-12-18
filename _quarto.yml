@@ -65,6 +65,7 @@
       "materials/reagents/MAT-102_identity.qmd",
       "materials/reagents/MAT-103_identity.qmd",
       "materials/reagents/MAT-104_identity.qmd",
+      "note/index.qmd",
       "pathway/index.qmd",
       "profile/index.qmd",
       "protocols/index.qmd",
@@ -136,8 +137,7 @@
       "visualization/compose.qmd",
       "visualization/elements.qmd",
       "visualization/index.qmd",
-      "visualization/schematic.qmd",
-      "note/index.qmd"
+      "visualization/schematic.qmd"
     ],
     "resources": [
       "atlas/**",
@@ -170,40 +170,41 @@
     "favicon": "assets/experitome-mark.svg",
     "search": true,
     "navbar": {
+      "pinned": true,
       "collapse-below": "xl",
       "logo": "assets/experitome-mark.svg",
       "logo-alt": "ExperiTome",
       "left": [
         {
-          "text": "ExperiProtocol",
+          "text": "实验方法",
           "href": "protocols/index.qmd"
         },
         {
-          "text": "ExperiTool",
+          "text": "工具箱",
           "href": "tools/index.qmd"
         },
         {
-          "text": "ExperiSequence",
+          "text": "序列",
           "href": "sequence/index.qmd"
         },
         {
-          "text": "ExperiAtlas",
-          "href": "data/index.qmd"
-        },
-        {
-          "text": "ExperiImage",
+          "text": "图像",
           "href": "image/index.qmd"
         },
         {
-          "text": "ExperiAnalysis",
+          "text": "分析",
           "href": "analysis/index.qmd"
         },
         {
-          "text": "ExperiPathway",
+          "text": "数据资源",
+          "href": "data/index.qmd"
+        },
+        {
+          "text": "通路",
           "href": "pathway/index.qmd"
         },
         {
-          "text": "ExperiVisualization",
+          "text": "科研绘图",
           "href": "visualization/index.qmd"
         }
       ],
@@ -272,6 +273,10 @@
           {
             "text": "实验路线与模板",
             "href": "protocols/index.qmd"
+          },
+          {
+            "text": "方法版本对照",
+            "href": "assets/lab/index.html?space=protocol"
           },
           {
             "text": "自定义实验流程",
@@ -367,6 +372,10 @@
         "style": "docked",
         "contents": [
           "tools/index.qmd",
+          {
+            "text": "样品、孔位与计时",
+            "href": "assets/lab/index.html?space=tool"
+          },
           "tools/calculators.qmd",
           "tools/bca.qmd",
           "tools/loading.qmd",
@@ -380,6 +389,10 @@
         "style": "docked",
         "contents": [
           "sequence/index.qmd",
+          {
+            "text": "序列项目库",
+            "href": "assets/lab/index.html?space=sequence"
+          },
           "sequence/map.qmd",
           "tools/sequences.qmd",
           "tools/plasmids.qmd"
@@ -391,8 +404,12 @@
         "style": "docked",
         "contents": [
           {
-            "text": "科研绘图成图库",
+            "text": "科研可视化",
             "href": "visualization/index.qmd"
+          },
+          {
+            "text": "论文图版排版",
+            "href": "assets/lab/index.html?space=visualization"
           },
           {
             "text": "实验设计图",
@@ -430,6 +447,10 @@
             "href": "data/index.qmd"
           },
           {
+            "text": "数据库与多表检索",
+            "href": "assets/lab/index.html?space=atlas"
+          },
+          {
             "text": "整表比对",
             "href": "data/study-compare.html"
           },
@@ -450,8 +471,12 @@
         "collapse-level": 1,
         "contents": [
           {
-            "text": "组学分析",
+            "text": "数据分析",
             "href": "analysis/index.qmd"
+          },
+          {
+            "text": "数据探索与样本检查",
+            "href": "assets/lab/index.html?space=analysis"
           },
           {
             "text": "工作台使用指南",
@@ -475,12 +500,16 @@
         "style": "docked",
         "contents": [
           {
-            "text": "图像阅片指南",
+            "text": "图像处理与分析",
             "href": "image/index.qmd"
+          },
+          {
+            "text": "图像测量与标注",
+            "href": "assets/lab/index.html?space=image"
           },
           "image/gel.qmd",
           {
-            "text": "批量阅图工作台",
+            "text": "批量处理与判读",
             "href": "assets/experiimage/index.html"
           }
         ]
@@ -493,6 +522,10 @@
           {
             "text": "通路与数据来源",
             "href": "pathway/index.qmd"
+          },
+          {
+            "text": "检索与集合比较",
+            "href": "assets/lab/index.html?space=pathway"
           },
           {
             "text": "通路图对照",
@@ -546,6 +579,7 @@
       "toc-depth": 2,
       "lang": "zh",
       "link-external-newwindow": true,
+      "link-external-filter": "^https?://(heshuaihan[.]github[.]io/ExperiTome/|(127[.]0[.]0[.]1|localhost)(:[0-9]+)?/)",
       "callout-appearance": "simple",
       "callout-icon": false,
       "smooth-scroll": false,

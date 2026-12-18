@@ -192,7 +192,7 @@ function parseScatter(text, options) {
     const read = key => numeric(row[key], {allowMissing: true, label: '第 ' + (index + 2) + ' 行 ' + header[key]});
     const a = read(x), b = read(y);
     if (a !== null && b !== null) {
-      points.push({x: a, y: b, label: (idIndex >= 0 && row[idIndex]) || 'Row ' + (index + 2)});
+      points.push({x: a, y: b, ...(options.trackSources?{traceRow:index+2}:{}), label: (idIndex >= 0 && row[idIndex]) || 'Row ' + (index + 2)});
     }
   }
   if (points.length < 2) throw Error('至少需要两行同时具有横轴和纵轴数值的观测。');
@@ -380,6 +380,7 @@ function parseGroups(text, options = {}) {
     const subjects = [];
     const groupSet = new Set();
     const subjectSet = new Set();
+    const sources=options.trackSources?new Map():null;
     const valuesBySubject = new Map();
     const distributionsByGroup = new Map();
     const idsByGroup = new Map();
@@ -414,6 +415,7 @@ function parseGroups(text, options = {}) {
         label: '组间分布表第 ' + (rowIndex + 2) + ' 行 value',
       });
       if (value == null) explicitMissing++;
+      if(sources)sources.set(JSON.stringify([sample,group]),rowIndex+2);
       byGroup.set(group, value);
       distributionsByGroup.get(group).push(value);
       idsByGroup.get(group).push(sample);
@@ -438,6 +440,7 @@ function parseGroups(text, options = {}) {
         paired,
         observationIds: rows.map((row) => String(row[sampleIndex] ?? '')),
         observationIdsByGroup,
+        ...(sources?{traceRows:groups.map((g,i)=>observationIdsByGroup[i].map(s=>sources.get(JSON.stringify([s,g]))))}:{}),
         validCounts,
         missingCells,
         format: 'long',
@@ -461,6 +464,7 @@ function parseGroups(text, options = {}) {
       design: groups.map((group) => ({ run: group, sample: group, group, exclude: false })),
       paired,
       observationIds: subjects,
+      ...(sources?{traceRows:groups.map(g=>subjects.map(s=>sources.get(JSON.stringify([s,g]))))}:{}),
       validCounts,
       missingCells,
       format: 'long',

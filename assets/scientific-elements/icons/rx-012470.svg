@@ -1,0 +1,19 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M34 68C52.7777 68 68 52.7777 68 34C68 15.2223 52.7777 0 34 0C15.2223 0 0 15.2223 0 34C0 52.7777 15.2223 68 34 68Z" fill="#72C6CC"/>
+<mask id="stroke0_938_24573" fill="white">
+<path d="M34 68C52.7777 68 68 52.7777 68 34C68 15.2223 52.7777 0 34 0C15.2223 0 0 15.2223 0 34C0 52.7777 15.2223 68 34 68Z"/>
+</mask>
+<path d="M68 34C68 52.7777 52.7777 68 34 68C15.2223 68 0 52.7777 0 34C0 15.2223 15.2223 0 34 0C52.7777 0 68 15.2223 68 34Z" stroke-width="8.09487" stroke-miterlimit="10" stroke="#0F82BC" mask="url(#stroke0_938_24573)"/>
+<use xlink:href="#stroke1_938_24573" fill="url(#paint0_radial_938_24573)"/>
+<mask id="stroke2_938_24573" fill="white">
+<use xlink:href="#stroke1_938_24573"/>
+</mask>
+<path d="M67.9999 34C67.9999 52.7777 52.7776 68 33.9999 68C15.2222 68 0 52.7776 0 34C0 15.2224 15.2223 12.1431 34 12.1431C52.7777 12.1431 67.9999 15.2223 67.9999 34Z" stroke-width="4.04744" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#0F82BC" mask="url(#stroke2_938_24573)"/>
+<defs>
+<radialGradient id="paint0_radial_938_24573" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-1.78866 27.1581) scale(67.9685 67.9685)">
+<stop stop-color="#A88D61"/>
+<stop offset="1" stop-color="#EFDAA0"/>
+</radialGradient>
+<path id="stroke1_938_24573" d="M67.9999 34C67.9999 52.7777 52.7776 68 33.9999 68C15.2222 68 0 52.7776 0 34C0 15.2224 15.2223 12.1431 34 12.1431C52.7777 12.1431 67.9999 15.2223 67.9999 34Z"/>
+</defs>
+</svg>

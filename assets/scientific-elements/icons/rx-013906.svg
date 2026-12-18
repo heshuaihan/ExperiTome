@@ -1,0 +1,31 @@
+<svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_938_24670" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="24">
+<rect width="10" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask0_938_24670)">
+<path d="M2 12C2 12 6.04738 5.90524 8 2H10V22H8C6.04738 18.0948 2 12 2 12Z" fill="#185454"/>
+<mask id="stroke0_938_24670" maskUnits="userSpaceOnUse" x="0" y="0" width="12" height="24" fill="black">
+<rect fill="white" width="12" height="24"/>
+<path d="M2 12C2 12 6.04738 5.90524 8 2H10V22H8C6.04738 18.0948 2 12 2 12Z"/>
+</mask>
+<path d="M8 2C6.04738 5.90524 2 12 2 12C2 12 6.04738 18.0948 8 22H10V2H8Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#1C7F7D" mask="url(#stroke0_938_24670)"/>
+</g>
+<mask id="mask1_938_24670" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="30" y="0" width="10" height="24">
+<rect x="30" y="-8.74228e-07" width="10" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask1_938_24670)">
+<path d="M38 12C38 12 33.9526 5.90524 32 2H30V22H32C33.9526 18.0948 38 12 38 12Z" fill="#185454"/>
+<mask id="stroke1_938_24670" maskUnits="userSpaceOnUse" x="28" y="0" width="12" height="24" fill="black">
+<rect fill="white" x="28" width="12" height="24"/>
+<path d="M38 12C38 12 33.9526 5.90524 32 2H30V22H32C33.9526 18.0948 38 12 38 12Z"/>
+</mask>
+<path d="M32 2C33.9526 5.90524 38 12 38 12C38 12 33.9526 18.0948 32 22H30V2H32Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#1C7F7D" mask="url(#stroke1_938_24670)"/>
+</g>
+<mask id="path-5-outside-1_938_24670" maskUnits="userSpaceOnUse" x="8" y="0" width="24" height="24" fill="black">
+<rect fill="white" x="8" width="24" height="24"/>
+<path d="M8 2H32V22H8V2Z"/>
+</mask>
+<path d="M8 2H32V22H8V2Z" fill="#185454"/>
+<path d="M8 2V4H32V2V0H8V2ZM32 22V20H8V22V24H32V22Z" fill="#1C7F7D" mask="url(#path-5-outside-1_938_24670)"/>
+<path d="M11.1348 16V8.86328H8.58594V7.41016H15.4121V8.86328H12.8691V16H11.1348ZM16.543 16V7.41016H18.2773V10.791H21.6758V7.41016H23.4102V16H21.6758V12.2441H18.2773V16H16.543ZM25.2207 16V7.41016H31.1094V8.86328H26.9551V10.8965H30.541V12.3496H26.9551V16H25.2207Z" fill="white"/>
+</svg>

@@ -2,6 +2,15 @@
 (() => {
   const get = key => document.getElementById('ep-'+key);
   const examples = globalThis.ExperiPlotExamples;
+  // Existing bookmarks keep their query string and fragment. The legacy editor
+  // can still be opened explicitly for an old session with ?legacy=1.
+  const here=new URL(location.href);
+  if(here.searchParams.get('legacy')!=='1'){
+    const next=new URL('plot.html',here);
+    next.search=here.search;next.hash=here.hash;
+    if(!Object.hasOwn(examples,next.searchParams.get('kind')))next.searchParams.set('kind','upset');
+    location.replace(next);return;
+  }
   const drafts = new Map();
   const reader = globalThis.ExperiPathwayCore.readTable;
   let current, svg = '', headers = [], origin = '', readVersion = 0;

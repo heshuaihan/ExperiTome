@@ -234,12 +234,12 @@
     $('mapMeta').replaceChildren(node('span',activeMap.title+' · '+activeMap.id+' · '+C.speciesNames[activeMap.species]+' · '+activeMap.version+' · '+activeMap.nodes.length+' 个可匹配分子 · '),
       link('查看 WikiPathways 原图',activeMap.source));
     if (!activeMap.localFile) {
-      const url=new URL(location.href);url.searchParams.set('map',activeMap.id);url.hash='';
+      const url=new URL(location.href);url.searchParams.set('map',activeMap.id);url.searchParams.delete('node');url.hash='';
       $('mapMeta').append(document.createTextNode(' · '),link('此图的工作台链接',url.href));
     }
     $('nodeSearch').value='';
     if (!activeMap.nodes.some(n=>n.key===state.selected)) state.selected='';
-    updateNodes(); paint(); applyZoom();
+    updateNodes(); paint(); applyZoom();markCoverage();
   }
   function updateNodes() {
     const q=C.keyOf($('nodeSearch').value);
@@ -287,7 +287,17 @@
   function detail() {
     const box=$('detail'), n=activeMap.nodes.find(x=>x.key===state.selected);
     box.replaceChildren(node('h2',n ? n.label : '节点读数')); $('focusNode').disabled=!n;
+    const strip=$('active-reading');strip.replaceChildren();strip.hidden=!n;
     if (!n) { box.append(node('p','点图中分子，或从节点列表选择。')); return; }
+    strip.append(node('strong',n.label));
+    for(const side of sides){
+      const src=matched[side]?.hits.get(n.key)||[],r=src[0];
+      const value=!r?'未匹配':src.length>1?src.length+' 条 · 需复核':
+        'log₂FC '+(r.value==null?'缺测':Number(r.value.toPrecision(4)))+' · 来源行 '+r.line;
+      const line=node('span',(side==='left'?'左表':'右表')+'　'+value); strip.append(line);
+    }
+    const add=node('button','加入记录');add.id='save-reading';add.onclick=evidenceNote;
+    if(window.ExperiRecord)strip.append(add);
     box.append(node('p','标识　'+n.aliases.join(' · ')));
     for (const s of sides) {
       const records=matched[s]?.hits.get(n.key) || [];
@@ -319,7 +329,7 @@
       vp.scrollTop+=rect.top+rect.height/2-box.top-vp.clientHeight/2;
     }
   }
-  $('mapSelect').onchange=()=>{if($('mapSelect').value) switchMap($('mapSelect').value);};
+  $('mapSelect').onchange=()=>{if($('mapSelect').value){pinned=true;switchMap($('mapSelect').value);}};
   $('nodeSearch').oninput=()=>{if(activeMap){const ns=updateNodes();chooseNode(ns.length===1?ns[0].key:'');}};
   $('nodeSelect').onchange=()=>{chooseNode($('nodeSelect').value); focus();};
   $('focusNode').onclick=focus;
@@ -336,7 +346,104 @@
     b.scrollTop=(b.scrollHeight-b.clientHeight)*a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight);
     requestAnimationFrame(()=>{syncFrame=false;});
   });
-  function rebuildData(next,restoredMap=null) {
+  const coverageIndexes=new Map();
+  let coverageGeneration=0, pinned=false,coverageList=[],shownMaps=4;
+  async function coverageIndex(species) {
+    if(!coverageIndexes.has(species)){
+      const load=(async()=>{
+        if(!globalThis.ExperiCoverage?.[species])await loadScript('coverage-'+species+'.js');
+        return unzipJSON(globalThis.ExperiCoverage[species]);
+      })();
+      coverageIndexes.set(species,load);
+      load.catch(()=>coverageIndexes.delete(species));
+    }
+    return coverageIndexes.get(species);
+  }
+  function markCoverage() {
+    for(const b of $('coverage-list').children)b.setAttribute('aria-pressed',String(b.dataset.id===state.map));
+  }
+  function showCoverage(){
+    const list=$('coverage-list');list.replaceChildren();
+    for(const row of coverageList.slice(0,shownMaps)){
+      const button=node('button');button.type='button';button.dataset.id=row.map.id;
+      button.append(node('small',row.map.id+' · '+C.speciesNames[row.map.species]),
+        node('strong',row.map.displayName||row.map.title),
+        node('span','左 '+row.left+'　右 '+row.right+'　共同 '+row.both));
+      button.title=row.numeric+' 个节点两侧均有数值。点击定位到图中。';
+      button.onclick=async()=>{
+        pinned=true;
+        const g=coverageGeneration;
+        if(await switchMap(row.map.id,{selected:row.first})&&g===coverageGeneration){
+          if(state.selected)focus();
+          $('detail').scrollIntoView({block:'nearest',behavior:'instant'});
+        }
+      };
+      list.append(button);
+    }
+    markCoverage();
+    $('coverage-more').hidden=coverageList.length<=4;
+    $('coverage-more').textContent=shownMaps<coverageList.length?'再看 '+Math.min(8,coverageList.length-shownMaps)+' 张':'收起候选';
+  }
+  $('coverage-more').onclick=()=>{shownMaps=shownMaps<coverageList.length?shownMaps+8:4;showCoverage()};
+  async function refreshCoverage(recommend=false){
+    const g=++coverageGeneration,box=$('coverage'),status=$('coverage-status');
+    coverageList=[];shownMaps=4;
+    $('coverage-list').replaceChildren();$('coverage-more').hidden=true;
+    const pair=datasets;
+    box.hidden=!['manual','atlas'].includes(state.mode)||!(pair.left.length||pair.right.length);
+    if(box.hidden)return;
+    const species=[...new Set([...pair.left,...pair.right].map(r=>r.species).filter(k=>Object.hasOwn(C.speciesNames,k)))];
+    status.textContent='正在核对离线图谱中的唯一匹配节点…';
+    const ranked=[];let checked=0;
+    try{
+      for(const name of species){
+        const index=await coverageIndex(name);
+        if(g!==coverageGeneration)return;
+        const score=C.coverageRanker(pair,name);
+        let tick=performance.now();
+        for(const m of bundled){
+          if(m.species!==name)continue;
+          const entry=index[m.id];
+          if(!entry||entry[0]!==m.version||entry[1].length!==m.nodeCount)throw Error('索引版本不符');
+          const nodes=entry[1].map(([key,label,...aliases])=>({key,label,aliases}));
+          const result=score(nodes);checked++;
+          if(pair.left.length?result.left:result.right)ranked.push({...result,map:m});
+          if(performance.now()-tick>22){
+            status.textContent='已核对 '+checked+' 张离线图…';
+            await new Promise(res=>setTimeout(res,0));if(g!==coverageGeneration)return;
+            tick=performance.now();
+          }
+        }
+      }
+      if(g!==coverageGeneration)return;
+      ranked.sort((a,b)=>b.both-a.both||b.numeric-a.numeric||b.left-a.left||b.right-a.right||a.map.id.localeCompare(b.map.id));
+      coverageList=ranked;
+      status.textContent=checked+' 张同物种离线图中，'+ranked.length+' 张能定位'+(pair.left.length?'左':'右')+'表，'+ranked.filter(x=>x.both).length+' 张有共同节点。'+
+        (ranked.length?'各侧只计唯一匹配。覆盖度仅用于选图。':'请核对物种和标识，也可以直接选择图谱。');
+      showCoverage();
+      if(recommend&&!pinned&&ranked.length&&ranked[0].map.id){
+        const top=ranked[0];
+        await switchMap(top.map.id,{selected:top.first});
+      }
+    }catch(err){
+      if(g===coverageGeneration)status.textContent='当前无法计算覆盖度。已保留导入表和手动选图。'+err.message;
+    }
+  }
+  function evidenceNote() {
+    const n=activeMap?.nodes.find(x=>x.key===state.selected);if(!n||!window.ExperiRecord)return;
+    const rows=[activeMap.id+' · '+activeMap.version+' · '+activeMap.title,C.speciesNames[activeMap.species]+' · '+n.label];
+    for(const side of sides){
+      const sources=matched[side].hits.get(n.key)||[];
+      rows.push(pairName(side)+' · '+(sources.length===0?'未匹配':sources.length>1?'多条记录，需复核':'唯一匹配'));
+      for(const r of sources.slice(0,10))rows.push('来源行 '+r.line+' · '+(r.origin||r.ids.join(' / '))+' · log₂FC '+(r.value??'缺测')+' · q '+(r.q??'缺测'));
+      if(sources.length>10)rows.push('共 '+sources.length+' 行，仅显示前 10 行。');
+    }
+    if(state.mode==='demo')rows.push('合成示例，不是实验结果。');
+    window.ExperiRecord.capture({tool:'ExperiPathway',title:n.label+' · '+activeMap.id,source:'assets/experipathway/index.html'+(activeMap.localFile?'':'?map='+activeMap.id),context:rows.join('\n'),
+      assets:[{name:'ExperiPathway-'+activeMap.id+'.json',text:JSON.stringify({format:'ExperiPathway',version:1,reference:activeMap.version,rawDigest:activeMap.digest,state})}]});
+  }
+
+  function rebuildData(next,restoredMap=null,recommend=false) {
     let pair={left:[],right:[]}, choices=new Map();
     if (next.mode==='atlas') {
       choices=C.atlasTable(next.atlas.text);
@@ -346,6 +453,7 @@
       for (const s of sides) if (next[s].text) pair[s]=C.tableRows(next[s].text,next[s].name,next[s].species);
     }
     state=next; comparisons=choices; datasets=pair;
+    refreshCoverage(recommend);
     $('contrastField').hidden=choices.size<1;
     $('contrast').replaceChildren(...[...choices.keys()].map(x=>option(x,x)));
     if (next.atlas) $('contrast').value=next.atlas.contrast;
@@ -363,7 +471,7 @@
     const next=newMode('atlas'); next.atlas={name,text,contrast:''};
     const rows=C.readTable(text).rows, species=rows.find(r=>r.match_status==='matched')?.species || rows[0].species;
     if (activeMap?.species!==species) next.map=maps.find(m=>m.species===species)?.id || state.map;
-    rebuildData(next); message(name+' 已读入。原物种、输入标识与论文原表行可在节点详情查看。');
+    rebuildData(next,null,true); message(name+' 已读入。原物种、输入标识与论文原表行可在节点详情查看。');
   }
   function fileAction(id,fn,max=datasetLimit) {
     $(id).onchange=async()=>{
@@ -382,7 +490,7 @@
   fileAction('externalFile',async (raw,name,generation)=>{
     const species=$('mapSpecies').value,m=await userMap(raw,species,name);
     if(generation!==inputGeneration)return;
-    registerMap(m);state.custom={raw,name,species};await switchMap(m.id);
+    pinned=true;registerMap(m);state.custom={raw,name,species};await switchMap(m.id);
     message('已读入 '+m.title+'，共 '+m.nodes.length+' 个可匹配分子。图的物种使用你的选择。');
   },6*1024*1024);
   for (const s of sides) {
@@ -397,7 +505,7 @@
       }
     };
   }
-  $('contrast').onchange=()=>{state.atlas.contrast=$('contrast').value;datasets=comparisons.get(state.atlas.contrast);if(activeMap)paint();};
+  $('contrast').onchange=()=>{state.atlas.contrast=$('contrast').value;datasets=comparisons.get(state.atlas.contrast);if(activeMap)paint();refreshCoverage(true);};
   $('clear').onclick=()=>{inputGeneration++;rebuildData(newMode('empty'));message('已清空两组数据。');};
   $('demo').onclick=()=>{inputGeneration++;rebuildData(newMode('demo'));message('显示合成数值，用于核对颜色和读数。');};
   $('save').onclick=()=>{
@@ -430,6 +538,7 @@
       restoredMap=diagram;
     }
     if(imported)registerMap(imported);
+    pinned=true;
     if(await rebuildData(next,restoredMap)!==false)message('已恢复会话。');
   },datasetLimit*3);
   let catalogPromise, speciesDb={}, displayed=[], visible=0, searchGeneration=0;
@@ -449,7 +558,7 @@
   function nextResults() {
     for (const r of displayed.slice(visible,visible+25)) {
       const li=node('li','');
-      if(r.wiki){const b=node('button',r.name); b.onclick=()=>switchMap(r.id,{query:r.query,scroll:true});li.append(b);}
+      if(r.wiki){const b=node('button',r.name); b.onclick=()=>{pinned=true;switchMap(r.id,{query:r.query,scroll:true})};li.append(b);}
       else li.append(link(r.name,'https://reactome.org/PathwayBrowser/#/'+r.id));
       li.append(node('small',r.wiki?'WikiPathways · '+(r.online?'联网原图':'离线可用')+' · '+r.id:'Reactome v97 · '+r.id+' · '+r.members.length+' 个成员'));$('results').append(li);
     }
@@ -490,7 +599,17 @@
   };
   const url=new URL(location.href);
   state.map=maps.find(m=>m.id===url.searchParams.get('map'))?.id || maps.find(m=>m.species==='mouse')?.id || maps[0].id;
-  rebuildData({...state,mode:'demo'});
+  pinned=maps.some(m=>m.id===url.searchParams.get('map'));
+  if(pinned && url.searchParams.get('view')==='members'){
+    const node=url.searchParams.get('node')||'';
+    const species=maps.find(m=>m.id===state.map).species;
+    const next={...state,mode:'manual',selected:node,left:{...blank(),species},right:{...blank(),species}};
+    Promise.resolve(rebuildData(next)).then(()=>{
+      if(state.map!==next.map)return;
+      if(node&&state.selected===node)focus();
+      message('浏览原图，未载入数值。'+(node&&!state.selected?'此节点在当前版本中无法定位。':''))
+    });
+  }else rebuildData({...state,mode:'demo'});
   if (url.hash==='#atlas') try {
     const t=sessionStorage.getItem('experitome.pathway.atlas.tsv');
     if(t){applyAtlas(t,'Atlas 比对');sessionStorage.removeItem('experitome.pathway.atlas.tsv');}

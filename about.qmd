@@ -3,11 +3,30 @@ title: "About ExperiTome"
 description: "项目定位、维护者与内容范围。"
 ---
 
-ExperiTome 是何帅涵维护的生命科学实验与分析手册。它从线虫实验、TurboID 和蛋白质组分析中积累方法，也为第一次使用这些资源的研究者提供实验路线、公开数据查询和可复画的示例。
+~~~{=html}
+<section class="et-origin" aria-labelledby="origin-title">
+  <div class="et-name">
+    <div><small>名字的由来</small><h2 id="origin-title" aria-label="Experi 加 Tome">Experi <i>+</i> <span>Tome</span></h2></div>
+    <p lang="en">Built on experience.<br>Made for discovery.</p>
+  </div>
+  <div class="et-definition">
+    <section><h3>Experi</h3><p>来自 <em lang="en">Experiment</em>（实验）和 <em lang="en">Experience</em>（经验）。实验告诉我们做了什么，经验留下那些容易从正式步骤里省去的判断。</p></section>
+    <section><h3>Tome</h3><p>一本厚书。每次修订、每张图和每一份数据都有出处，后来的人能翻到那一页，读懂当时的选择，接着往下写。</p></section>
+  </div>
+</section>
+~~~
 
-## 名称与标识
+## 从一本实验记录到开放的工具箱
 
-Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。主标取实验记录本的三层折页组成字母 E。八个工作区各有独立的标识和入口。[查看标识与下载](assets/brand-guide.html)
+ExperiTome 最初是何帅涵整理个人实验方法的地方。把发表的方法和实际做法并排放在一起，才看得清改了哪一步、当时为什么改。把方法分享给同事时，同一份有版本、有出处的记录，也让大家有了可以一起讨论的起点。
+
+后来，实验中反复用到的工具也陆续收进来。今天，从一个样品、一份序列或一张图出发，都可以在这里找到合适的工具，留下结果和依据。我们希望一位研究者积累的经验，也能成为另一位研究者开展工作的起点。
+
+## 最初的封面和今天的标识
+
+![ExperiTome 最初的封面。实验本里的记录延伸为方法、分析与数据。](assets/experitome-hero.webp){width=100%}
+
+主标取实验记录本的三层折页组成字母 E。八个工作区各有独立的标识和入口。[查看标识与下载](assets/brand-guide.html)
 
 ## 怎样复用本站内容
 
@@ -19,18 +38,20 @@ Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。
 
 有愿意分享的实验方法，或想补充某一步的操作条件，可以向维护者投稿。页面提供方法模板和公开投稿入口。[提交实验方法](protocols/submit.qmd)
 
-| 入口 | 内容 | 当前状态 |
+| 工作区 | 适合做什么 | 可以从这里开始 |
 |---|---|---|
-| [ExperiProtocol](protocols/index.qmd) | 按样品和实验目标选择路线、操作模块与记录模板 | 同一份模板提供 Word、Markdown 和 PDF；方法页保留各自的验证状态 |
-| [ExperiTool](tools/index.qmd) | 配液、分装、按样品浓度计算上样量 | 可复制逐样体积，按货号查询生工 59 款 DNA 或蛋白 Marker 的厂家资料 |
-| [ExperiSequence](sequence/index.qmd) | 管理序列、图谱标注与构建关系 | 支持导入 FASTA、GenBank、ApE 和 SnapGene DNA，可查线虫参考序列 |
-| [ExperiAtlas](data/index.qmd) | 整表比较发表研究，也可查看单个基因 | 显示可比覆盖、方向与来源行，提供跨物种身份及同源资源 |
-| [ExperiAnalysis](analysis/index.qmd) | 变异、转录组和蛋白质组数据分析 | 质控、组间比较、富集和分析报告 |
-| [ExperiImage](image/index.qmd) | 多图判读、ROI 测量、像素标定 | 可恢复判读记录，也可凭已知尺度换算视野并另存带标尺的 PNG |
-| [ExperiPathway](pathway/index.qmd) | 按通路与分子查图，比较两份组学结果 | 节点携带各自的测量值、缺失状态和数据来源 |
-| [ExperiVisualization](visualization/index.qmd) | 选择统计图型、绘制实验设计图 | 提供十四种统计图及示例表，可搜索开放 SVG 素材、组合画布并导出随图署名 |
+| [ExperiProtocol](protocols/index.qmd) | 记录、比较、修订和分享实验方法 | [对照两个版本，留下每处修改的理由](assets/lab/index.html?space=protocol) |
+| [ExperiTool](tools/index.qmd) | 管理样品、安排时间、计算用量、查阅资料 | [为样品分配位置，制作标签](assets/lab/index.html?space=tool) |
+| [ExperiSequence](sequence/index.qmd) | 管理序列、图谱、标注和文件之间的关系 | [把不同来源与不同版本收进项目](assets/lab/index.html?space=sequence) |
+| [ExperiImage](image/index.qmd) | 查看、处理、标注与定量分析图像，支持批量操作 | [选择通道，在原图上测量多个区域](assets/lab/index.html?space=image) |
+| [ExperiAnalysis](analysis/index.qmd) | 从数值表和样本设计，到质量检查、统计比较与报告 | [检查分组、重复测量和缺失值](assets/lab/index.html?space=analysis) |
+| [ExperiAtlas](data/index.qmd) | 查找公共数据库、公开研究与本地数据集 | [筛选资源，按标识查回多张表的原始行](assets/lab/index.html?space=atlas) |
+| [ExperiPathway](pathway/index.qmd) | 查找通路，比较成员，把测量值带回图谱 | [比较两张图的交集和差异](assets/lab/index.html?space=pathway) |
+| [ExperiVisualization](visualization/index.qmd) | 制作统计图、科学插画与可编辑的组合图 | [按出版尺寸安排面板与图注](assets/lab/index.html?space=visualization) |
 
-当前以线虫蛋白质组学、TurboID 及相关制样为起点，后续根据实际研究需要增加内容。页面主体先维护中文，英文版在中文内容确定后逐步同步。
+[ExperiNote](note/index.qmd) 是下一步的桌面工作站设想。它将围绕研究者自己的笔记，把方法、资料、工具与结果保存在一起。现在可以体验网页原型。
+
+方法库从线虫蛋白质组学、TurboID 及相关制样起步，通用工具面向更广泛的生命科学研究。页面主体先维护中文，英文版在中文内容确定后逐步同步。
 
 ## 维护者
 
@@ -44,7 +65,7 @@ Experi 取自 *experiment* 和 *experience*，*tome* 指积累成册的知识。
 
 ## 使用与引用
 
-本版为 **ExperiTome v0.9.0**。引用本站原创整理时，请注明 Shuaihan He、条目名、版本与访问日期。复用实验方法、数据表、通路图或绘图素材时，请一并注明条目所列原始来源，并保留素材所需的署名与许可。[版本记录](maintenance/index.qmd) · [引用文件](CITATION.cff) · [项目仓库](https://github.com/heshuaihan/ExperiTome)
+已发布的稳定版本为 **ExperiTome v0.9.0**。引用本站原创整理时，请注明 Shuaihan He、条目名、版本与访问日期。复用实验方法、数据表、通路图或绘图素材时，请一并注明条目所列原始来源，并保留素材所需的署名与许可。[版本记录](maintenance/index.qmd) · [引用文件](CITATION.cff) · [项目仓库](https://github.com/heshuaihan/ExperiTome)
 
 [许可范围](licensing/index.qmd)
 

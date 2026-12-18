@@ -15,9 +15,19 @@ format:
 <div class="en-vision">
 <header class="en-cover">
   <div class="en-brand"><img src="../assets/experinote/mark.svg" width="56" height="56" alt=""><span>ExperiNote</span></div>
-  <div class="en-intro"><div><p class="en-status">桌面软件 · 产品愿景</p><h1>个人实验工作站</h1>
-  <p class="en-lead">一张发表的图，往往浓缩了几年的工作。我们希望在图之外，也能读到这项研究是怎样走到这里的。最初想回答什么，哪次观察改变了方向，哪些疑问至今留着。</p></div>
-  <div class="en-cover-note"><span>本地优先</span><p>设计从研究者自己的电脑出发。项目与附件可离线查阅、备份和迁移，由你决定哪些记录适合交给合作者或公开分享。</p></div></div>
+  <div class="en-intro"><div><p class="en-status">浏览器原型可试用 · 桌面版规划中</p><h1>个人实验工作站</h1>
+  <p class="en-lead">一张发表的图，往往浓缩了几年的工作。我们希望在图之外，也能读到这项研究是怎样走到这里的。最初想回答什么，哪次观察改变了方向，哪些疑问至今留着。</p><p class="en-actions"><a href="../assets/experinote/workbench.html">试用本地工作站 →</a><a download href="../assets/experinote/ExperiNote-offline.zip">下载离线版 ZIP ↓</a></p></div>
+  <fieldset class="en-comparison">
+    <legend>比较图 2 两次测量的选区与读数</legend>
+    <div class="en-field-caption"><span>图 2　/　合成示例</span><span>绿色通道均值</span></div>
+    <input type="radio" name="en-position" id="en-original" checked><label for="en-original">原位置 <b>81.570</b></label>
+    <input type="radio" name="en-position" id="en-shift"><label for="en-shift">左移 10 px <b>83.657</b></label>
+    <div class="en-field-view">
+      <img src="../assets/experiimage/field-2.png" width="640" height="384" alt="合成图 2。测量框左上角从 (312, 124) 移至 (302, 124)，大小保持 124 × 104 像素。">
+      <svg viewBox="0 0 640 384" fill="none" aria-hidden="true"><rect class="en-before" x="312" y="124" width="124" height="104" stroke="#effffb" stroke-width="2" stroke-dasharray="5 5"/><rect class="en-now" x="312" y="124" width="124" height="104" stroke="#ffd67d" stroke-width="3"/></svg>
+    </div>
+    <a href="../assets/experinote/workbench.html?sample=paired">从配对图回到两次测量的原图 →</a>
+  </fieldset></div>
 </header>
 <section class="en-section">
   <h2>一份能接着做下去的研究档案</h2>
@@ -46,7 +56,7 @@ format:
         <tr><td>凝胶原图.tif</td><td>采集原件</td><td>样品 A、B</td></tr><tr><td>泳道标注.svg</td><td>标注副本</td><td>凝胶原图</td></tr></tbody></table></div>
         <div class="en-pane en-week"><small>示例项目 / 从日志摘录 / 草稿</small><h3>本周实验进展</h3>
         <dl><dt>已完成</dt><dd>完成样品 A、B 的凝胶成像并标记泳道。</dd><dt>待复核</dt><dd>确认样品 B 的泳道标签后再纳入结果图。</dd><dt>记录来源</dt><dd>周三 · 两份样品的凝胶成像</dd></dl>
-        <p>计划支持逐条选择日报或周报的内容，编辑后导出，并保留回到实验记录的引用。</p></div>
+        <p>在工作站中选择要汇报的条目，编辑摘录，再预览并导出。摘录的改动不会覆盖原记录。</p></div>
       </div>
     </fieldset>
   </div>
@@ -56,7 +66,15 @@ format:
   <div><h3>在数据面前</h3><p>序列图谱可以连到对应的测序文件，胶图和显微图可以保留标注，组学分析可以关联热图、通路和参考文献。回看结果时，每张图都有自己的来源。</p></div>
   <div><h3>在交流和写作时</h3><p>组会要讲什么由研究者选择。可以把有把握的结果编入周报，把互相矛盾的观察留下讨论。以后整理成论文图或方法说明，还能沿用同一批有来源的材料。</p></div>
 </div></section>
-<footer class="en-foot"><p><strong>项目进度</strong>　目前开放愿景和界面示意，桌面安装包尚在规划中。</p>
+<section class="en-section">
+  <h2>把记录带回自己的电脑</h2>
+  <div class="en-directions">
+    <div><h3>从网页接续</h3><p>在方法、图像或绘图页面选“暂存到 ExperiNote”，可在同一标签页带入来源和摘要。勾选项目附件后，能从记录中直接重开当时的图表或标注。原图需另行保留。要换设备或转到离线版，请先下载记录文件。</p></div>
+    <div><h3>在离线版继续写</h3><p>解压后双击 ExperiNote.html，选择“打开文件”读入备份。它不需要联网，也不会自动同步网页草稿。可按日期查找、并排对照两条记录，也能同时打开多份备份只读查看。部分浏览器还可以把备份直接存入指定文件夹。</p></div>
+    <div><h3>只分享选中的部分</h3><p>先选项目，再勾选当天或本周的记录。汇报默认只放入标题、日期和观察。你可以删改摘录，选择要附带的图片预览。导出前逐项核对，完整备份留给自己。</p></div>
+  </div>
+</section>
+<footer class="en-foot"><p><strong>本地优先</strong>　可离线打开记录本，按项目检查备份，选取要分享的文字和图像。只有你选中的内容才会进入汇报。网页版能从记录重开配套工具，单文件离线版可查看并导出附件。</p><p><strong>项目进度</strong>　工作站原型可在浏览器中使用。记录由当前标签页暂存，关页前请下载备份。备份可选口令加密，请另行妥善保存口令。独立桌面安装包和团队交流功能仍在规划中。</p>
 <p>现在可以使用网站上的 <a href="../assets/notebook/index.html">加密随手记</a>、<a href="../assets/experiimage/index.html">ExperiImage 图像工具</a> 和 <a href="../visualization/index.html">ExperiVisualization 科研绘图</a>。</p></footer>
 </div>
 ~~~

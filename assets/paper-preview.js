@@ -17,7 +17,8 @@
     const rows = Array.from(table.tBodies[0].rows).filter(row => row.dataset.oxygen === oxygen);
     const svg = element('svg', {viewBox: '0 0 420 159', role: 'img', 'aria-labelledby': 'paper-description'});
     const descriptions = [];
-    const y = value => 111 - Math.log10(value) * 32;
+    const y = value => 112 - Math.log10(value) * 32;
+    const separation = [2,3].map(col=>rows.map(r=>y(Number(r.cells[col].textContent))));
     [1,10,100,1000].forEach(tick => {
       svg.append(element('line', {x1: 48, x2: 275, y1: y(tick), y2: y(tick), class: 'paper-grid'}));
       svg.append(element('text', {x: 40, y: y(tick) + 4, 'text-anchor': 'end', class: 'paper-tick'}, tick));
@@ -34,8 +35,9 @@
                               element('circle', {cx: x, cy: y(value), r: 4.2});
         group.append(point);
         const label = value.toFixed(1);
-        if (!i) group.append(element('text', {x: x + 4, y: y(value) - 9, class: 'paper-reading'}, label));
-        else group.append(element('text', {x: x + 11, y: y(value) + 4, class: 'paper-reading'}, name + '  ' + label));
+        const [y0,y1]=separation[i],shift=Math.abs(y0-y1)<18 ? ((index?y1>y0:y0>=y1)?1:-1)*(18-Math.abs(y0-y1))/2 : 0;
+        if (!i) group.append(element('text', {x: x + 4, y: y(value) - 9+shift, class: 'paper-reading'}, label));
+        else group.append(element('text', {x: x + 11, y: y(value) + 4+shift, class: 'paper-reading'}, name + '  ' + label));
       });
       svg.append(group);
     });

@@ -51,7 +51,7 @@
     const reconnect = !state && !initializing && persistent;
     button.setAttribute('aria-label', busy ? '正在保存' : reconnect ? '重新连接计数服务' : saved.pending ? '重试保存点赞' : state?.liked ? '取消点赞' : '点赞');
     label.textContent = busy ? '保存中' : reconnect ? '重新连接' : saved.pending ? '重试' : state?.liked ? '已点赞' : '点赞';
-    if (disclosure) disclosure.textContent = '所有访客共享新增浏览与点赞；同一浏览器每天访问计一次。显示值含历史初始基数，口径见About。';
+    if (disclosure) disclosure.textContent = '同一浏览器每日访问计一次。总数含未核验的初始展示值（浏览 1,280，点赞 86），详见网站说明。';
   }
   async function request(action, extra = {}) {
     const ticket = ++sequence;

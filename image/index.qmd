@@ -1,15 +1,36 @@
 ---
 title: "ExperiImage"
-subtitle: "显微图像判读、ROI 测量与胶图标注"
-description: "批量打开本地图片，逐图标注观察结果，测量指定区域的灰度或颜色通道。"
+subtitle: "图像处理、测量与标注"
+description: "在原始像素坐标上管理多个选区，查看通道、直方图与强度剖面，批量判读和导出。"
 body-classes: "image-home"
 ---
 
+~~~{=html}
+<div class="et-module-intro" style="--etch:#714894">
+  <div class="et-module-copy"><strong>看原图，也看测量依据</strong><p>在多通道图像上标出区域，查看强度分布与线剖面。还可以批量处理图像、标注胶图，为每张图留下复核记录。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=image">打开图像工作室 →</a><a href="../assets/experiimage/index.html">批量处理</a><a href="../image/gel.html">胶图标注</a><a href="../assets/experiimage/tour.html">英文导览</a></div>
+  </div>
+  <img src="../assets/lab/art/image.svg" width="720" height="340" alt="多通道图像、标注区域与通道强度曲线">
+</div>
+~~~
+
+## 一组选区，测量多张图
+
+[在工作室试用三张教学图](../assets/lab/index.html?space=image&panel=series)。左上角的「批量测量」可把当前框、椭圆、多边形和线段用于同尺寸图像。每张图按原像素坐标测量，先核对位置与拍摄条件，再把已确认的均值矩阵送到数据分析。也可下载含跳过原因、坐标、文件指纹和复核说明的全部明细。
+
+## 批量图像与结果清单
+
 把一个批次的图像加入队列，可逐张判读、框选 ROI，并导出含文件名、原图坐标和测量值的表格。数据在当前浏览器处理。已有原图、图像编号和实验分组仍由你管理。
 
-[打开图像判读工作台](../assets/experiimage/index.html){.btn .btn-primary}　[标注胶图泳道](gel.qmd){.btn .btn-outline-primary}
+[用三张教学图试批量测量](../assets/experiimage/index.html?demo=fields){.btn .btn-primary}　[打开空白工作台](../assets/experiimage/index.html){.btn .btn-outline-primary}　[标注胶图泳道](gel.qmd){.btn .btn-outline-primary}
 
 给显微图加标尺，或从像素换算视野和矩形面积，可直接使用[显微标尺与测量](../tools/imaging.qmd)。工具另存标注副本，可同时下载标定依据。
+
+## 从同一批图拿到读数和预览副本
+
+教学图是同一幅合成图中的三个裁片。打开“测量结果表”，每行可以返回对应图片。点击“批量导出图片”，选择保留全图或裁剪各自的 ROI，再设定通道和长边上限。编号 PNG 用于浏览，ZIP 清单逐张列出原图指纹、选区、位深、输出尺寸和跳过原因。
+
+在“保存与续读”中下载 JSON。下次先选择原图，再打开标注。文件改名后会按内容指纹重新匹配。内容重复时需要手动确认。旧记录缺少指纹时按原文件信息查找，请人工核对。头部的三张教学图也可从保存的标注载入。
 
 ## 用合成图核对第一次测量
 

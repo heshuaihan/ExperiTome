@@ -1,9 +1,18 @@
 ---
 title: "ExperiAnalysis"
-subtitle: "基因组、转录组与蛋白组的浏览器分析工作台"
-description: "使用已有 VCF、RNA-seq counts 或 DIA-NN 定量结果做质控、比较、制图和报告。"
+subtitle: "数据探索、统计分析与报告"
+description: "查看数值表、样本信息与缺失情况，使用同一条可配置的分析流程处理已有数据。"
 body-classes: "analysis-home"
 ---
+
+~~~{=html}
+<div class="et-module-intro" style="--etch:#b55235">
+  <div class="et-module-copy"><strong>先读懂数据，再比较结果</strong><p>先查缺失、分布与样本关系。按生物学样本编号核对技术重复，查看共同实测行、差值和原始读数。再到分析工作台完成比较和报告。</p>
+    <div class="et-module-links"><a href="../assets/lab/index.html?space=analysis">探索数据表 →</a><a href="../analysis/app/index.html">分析工作台</a><a href="../analysis/practice-cases.html">分析实例</a></div>
+  </div>
+  <img src="../assets/lab/art/analysis.svg" width="720" height="340" alt="带样本分组的热图及各列的分布与缺失概览">
+</div>
+~~~
 
 ## ExperiAnalysis 浏览器工作台
 

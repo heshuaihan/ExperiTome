@@ -301,6 +301,14 @@
       manual.select();
     }
   });
+  if(window.ExperiRecord){
+    const toNote=makeElement('button','','加入记录');
+    toNote.type='button';toNote.id='bc-note';
+    byId('bc-copy').after(toNote);
+    const sync=()=>{toNote.disabled=byId('bc-copy').disabled;};sync();
+    new MutationObserver(sync).observe(byId('bc-copy'),{attributes:true,attributeFilter:['disabled']});
+    toNote.onclick=()=>{if(copyText&&!byId('bc-copy').disabled)window.ExperiRecord.capture({tool:'ExperiTool',title:copyText.split('\n')[0],source:'tools/calculators.html#'+mode,context:copyText});};
+  }
   window.addEventListener('hashchange', activate);
   activate();
 })();

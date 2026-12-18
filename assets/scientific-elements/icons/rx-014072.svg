@@ -1,0 +1,44 @@
+<svg width="60" height="24" viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_938_22925" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="8" height="24">
+<rect width="8" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask0_938_22925)">
+<path d="M2 12C2 12 6.04738 5.90524 8 2V22C6.04738 18.0948 2 12 2 12Z" fill="#EA9A00"/>
+<mask id="stroke0_938_22925" maskUnits="userSpaceOnUse" x="0" y="-1" width="10" height="26" fill="black">
+<rect fill="white" y="-1" width="10" height="26"/>
+<path d="M2 12C2 12 6.04738 5.90524 8 2V22C6.04738 18.0948 2 12 2 12Z"/>
+</mask>
+<path d="M8 2C6.04738 5.90524 2 12 2 12C2 12 6.04738 18.0948 8 22V2Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#946BE6" mask="url(#stroke0_938_22925)"/>
+</g>
+<mask id="path-3-outside-1_938_22925" maskUnits="userSpaceOnUse" x="8" y="0" width="20" height="24" fill="black">
+<rect fill="white" x="8" width="20" height="24"/>
+<path d="M8 2H28V22H8V2Z"/>
+</mask>
+<path d="M8 2H28V22H8V2Z" fill="#EA9A00"/>
+<path d="M8 2V4H28V2V0H8V2ZM28 22V20H8V22V24H28V22Z" fill="#946BE6" mask="url(#path-3-outside-1_938_22925)"/>
+<path d="M11.1328 16V8.86328H8.58398V7.41016H15.4102V8.86328H12.8672V16H11.1328ZM16.5586 16V7.41016H18.293V11.2246L21.7969 7.41016H24.1289L20.8945 10.7559L24.3047 16H22.0605L19.6992 11.9688L18.293 13.4043V16H16.5586ZM25.1543 16V7.41016H26.8887V16H25.1543Z" fill="white"/>
+<mask id="mask1_938_22925" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="28" y="0" width="32" height="24">
+<path d="M28 24L60 24L60 -8.90181e-07L28 1.90735e-06L28 24Z" fill="white"/>
+</mask>
+<g mask="url(#mask1_938_22925)">
+<path d="M58 12C58 12 53.9526 18.0948 52 22L28 21.9999L28 2L52 2C53.9526 5.90524 58 12 58 12Z" fill="#946BE6"/>
+<mask id="stroke1_938_22925" maskUnits="userSpaceOnUse" x="26" y="-1.74846e-07" width="34" height="24" fill="black">
+<rect fill="white" x="26" y="-1.74846e-07" width="34" height="24"/>
+<path d="M58 12C58 12 53.9526 18.0948 52 22L28 21.9999L28 2L52 2C53.9526 5.90524 58 12 58 12Z"/>
+</mask>
+<path d="M52 22C53.9526 18.0948 58 12 58 12C58 12 53.9526 5.90524 52 2L28 2L28 21.9999L52 22Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#946BE6" mask="url(#stroke1_938_22925)"/>
+<path d="M37 22V14H40.3071C41.1387 14 41.743 14.0718 42.1199 14.2155C42.4968 14.3592 42.7984 14.6148 43.0249 14.9822C43.2514 15.3496 43.3647 15.7698 43.3647 16.2428C43.3647 16.843 43.193 17.3388 42.8497 17.7298C42.5064 18.1209 41.9933 18.3675 41.3103 18.4693C41.6501 18.6731 41.9305 18.8968 42.1517 19.1405C42.3728 19.3842 42.671 19.8172 43.0461 20.4393L43.9963 22H42.1172L40.9812 20.2592C40.5778 19.6371 40.3017 19.2451 40.1531 19.0832C40.0044 18.9214 39.847 18.8104 39.6807 18.7504C39.5144 18.6904 39.2507 18.6603 38.8898 18.6603H38.5713V22H37ZM38.5713 17.3834H39.7338C40.4875 17.3834 40.9583 17.3506 41.1458 17.2851C41.3333 17.2196 41.4802 17.1068 41.5864 16.9468C41.6925 16.7867 41.7456 16.5866 41.7456 16.3465C41.7456 16.0773 41.6758 15.8599 41.536 15.6944C41.3962 15.5289 41.1989 15.4243 40.9441 15.3806C40.8167 15.3625 40.4345 15.3533 39.7975 15.3533H38.5713V17.3834Z" fill="white"/>
+<path d="M43.9961 21.9999L46.0291 19.0149L44.0811 16.2046H45.9018L46.8998 17.798L47.9509 16.2046H49.7027L47.7917 18.9495L49.8778 22H48.0464L46.8998 20.2047L45.7426 21.9999H43.9961Z" fill="white"/>
+<mask id="mask2_938_22925" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="28" y="0" width="8" height="24">
+<rect x="28" width="8" height="24" fill="white"/>
+</mask>
+<g mask="url(#mask2_938_22925)">
+<path d="M34 12C34 12 29.9526 5.90524 28 2V22C29.9526 18.0948 34 12 34 12Z" fill="#EA9A00"/>
+<mask id="stroke2_938_22925" maskUnits="userSpaceOnUse" x="26" y="-1" width="10" height="26" fill="black">
+<rect fill="white" x="26" y="-1" width="10" height="26"/>
+<path d="M34 12C34 12 29.9526 5.90524 28 2V22C29.9526 18.0948 34 12 34 12Z"/>
+</mask>
+<path d="M28 2C29.9526 5.90524 34 12 34 12C34 12 29.9526 18.0948 28 22V2Z" stroke-width="4" stroke-miterlimit="3.99933" stroke-linejoin="round" stroke="#946BE6" mask="url(#stroke2_938_22925)"/>
+</g>
+</g>
+</svg>
